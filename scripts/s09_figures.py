@@ -676,7 +676,7 @@ def tables(sel, exp, val, tr, summ, fp):
     write_tex("table2_experiments", "\n".join(lines))
 
     # Tablo 3
-    lines = [r"\begin{tabular}{@{}lrrrrl@{}}", r"\toprule", r"Pipeline & Val. MAE & Val. RMSE & Bias & Ort. süre (ms) & Seçim \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}lrrrrl@{}}", r"\toprule", r"Pipeline & \shortstack{Validation\\MAE} & \shortstack{Validation\\RMSE} & \shortstack{Validation\\Bias} & \shortstack{Ortalama\\süre (ms)} & Seçim \\", r"\midrule"]
     for _, r in val.iterrows():
         name = r.Pipeline.replace(" (referans, aday değil)", r"$^{\dagger}$")
         lines.append(f"{tex_escape(name) if '$' not in name else name.replace('$^{\\dagger}$', '') + '$^{\\dagger}$'} & {fmt(r['Validation MAE'])} & {fmt(r['Validation RMSE'])} & "
@@ -686,7 +686,7 @@ def tables(sel, exp, val, tr, summ, fp):
 
     # Tablo 4
     lines = [r"\begin{tabular}{@{}lccrrrrr@{}}", r"\toprule",
-             r"Kare & Blok & $t$ & Gerçek & Baseline & Nihai & $|e|_{\mathrm{BL}}$ & $|e|_{\mathrm{N}}$ \\", r"\midrule"]
+             r"Kare & Blok & $t$ & \shortstack{Gerçek\\sayı} & \shortstack{Baseline\\tahmini} & \shortstack{Nihai\\tahmin} & \shortstack{Baseline\\mutlak hata} & \shortstack{Nihai\\mutlak hata} \\", r"\midrule"]
     for i, (_, r) in enumerate(tr.iterrows()):
         if i and i % 5 == 0:
             lines.append(r"\midrule")
@@ -698,7 +698,7 @@ def tables(sel, exp, val, tr, summ, fp):
     write_tex("table4_test_frames", "\n".join(lines))
 
     # Tablo 5
-    lines = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule", r"Yöntem & MAE & RMSE & Bias & Exact Acc. & Süre (ms) \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule", r"Yöntem & MAE & RMSE & Bias & \shortstack{Exact-count\\Accuracy} & \shortstack{Ortalama\\süre (ms)} \\", r"\midrule"]
     for _, r in summ.iterrows():
         lines.append(f"{r['Yöntem']} & {fmt(r['MAE'])} & {fmt(r['RMSE'])} & {r['Bias']:+.2f} & {r['Exact-count Accuracy']:.2f} & {r['Ortalama süre (ms)']:.0f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]

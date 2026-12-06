@@ -65,3 +65,8 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 ### 19:30 — §20 akademik/deneysel kurallar kontrolü
 - 10 madde kanıtla kontrol edildi: `docs/KURAL_UYUM_20.md`.
 - Taranmamış üç varsayılan parametre (watershed σ=2, disk SE, HE 256 bin) için yalnız dev üzerinde kilit sonrası duyarlılık analizi (`s12_sensitivity.py`): üçü de en iyi değer; nihai pipeline değişmedi. Rapor §IV'e bir paragraf eklendi.
+
+### 19:40 — Yönergenin tüm başlıklarına göre yeniden kontrol (§1–§21)
+- `docs/YONERGE_UYUM_KONTROLU.md`: her başlık için kanıtlı uyum tablosu.
+- Düzeltmeler: Tablo 3–5 sütun adları yönergedeki adlarla birebir yapıldı (Validation MAE/RMSE, Ortalama süre, Gerçek sayı, Baseline tahmini, Nihai tahmin, Baseline/Nihai mutlak hata, Exact-count Accuracy); ekteki dört şekil (deney grafikleri, ısı haritası, log/trace, konsol) metinde anılmıyordu → 'Ek şekillerin yorumu' paragrafı eklendi; README'ye yazılım sürümleri tablosu; Tablo 4 taşması ve kilit paragrafındaki boşluk düzeltildi.
+- Açık: GitHub push/bağlantı (kullanıcı uygun ağa geçince).

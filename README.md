@@ -30,6 +30,23 @@ Seçim algoritması (`src/cellcount/selection.py`): tek `numpy.random.default_rn
 10 geliştirme (doğrulamaya en az 5 kare uzaklıkta, |Δt| ≥ 6) ve 3 test bloğu (çakışmaz, aralarında ≥ 5 kare) çekilir;
 koşul sağlanmazsa aynı üreteçle deterministik yeniden çekiliş yapılır (bu seed ile ilk denemede sağlandı).
 
+### Yazılım sürümleri (sonuçların üretildiği ortam)
+
+| Bileşen | Sürüm |
+|---|---|
+| Python | 3.12.10 (Windows 10) |
+| NumPy | 2.5.5 |
+| SciPy | 1.18.1 |
+| OpenCV (opencv-python-headless) | 5.1.0.95 |
+| scikit-image | 0.26.0 |
+| Matplotlib | 3.11.2 |
+| pandas | 3.1.2 |
+| tifffile / imagecodecs | 2026.11.26 / 2026.11.11 |
+| Plotly | 7.2.0 |
+| LaTeX | tectonic 0.17.0 (XeTeX), IEEEtran conference |
+
+Her koşunun tam ortam bilgisi (paket sürümleri, git commit, seed) `logs/runs/<koşu>/meta.json` içinde kayıtlıdır.
+
 ## Kurulum
 
 ```bash

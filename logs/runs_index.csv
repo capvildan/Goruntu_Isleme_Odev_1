@@ -44,3 +44,4 @@ run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
 20261206-191133_s09_figures,s09_figures,2026-12-06T19:11:33,39.298,ok,2e793e8,39,0,31027
 20261206-191215_s10_log_dashboard,s10_log_dashboard,2026-12-06T19:12:15,0.974,ok,2e793e8,3,0,31027
 20261206-192122_s12_sensitivity,s12_sensitivity,2026-12-06T19:21:22,78.245,ok,9eaf8c6,13,0,31027
+20261206-192702_s09_figures,s09_figures,2026-12-06T19:27:02,39.196,ok,bd621cf,39,0,31027

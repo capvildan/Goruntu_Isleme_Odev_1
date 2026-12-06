@@ -312,8 +312,9 @@ eşitleme, adaptif Gauss eşik ($b=151$, $c=0.05$), açma ($r=3$), delik doldurm
 \section{BAĞIMSIZ TEST SONUÇLARI}
 % =============================================================================
 \subsection{Kilit prosedürü}
-Doğrulamadan sonra nihai pipeline ve baseline \texttt{final\_pipeline.json}'a yazılmış, 15 test karesinin tahminleri referanslar
-okunmadan \texttt{test\_predictions\_locked.csv}'ye kaydedilmiş ve algoritma kaynak kodunun da SHA-256 özetini içeren manifestle
+Doğrulamadan sonra nihai pipeline ile baseline'ın tüm adımları ve parametreleri
+\texttt{final\_\allowbreak pipeline.json} dosyasına yazılmış, 15 test karesinin tahminleri referanslar
+okunmadan \texttt{test\_\allowbreak predictions\_\allowbreak locked.csv}'ye kaydedilmiş ve algoritma kaynak kodunun da SHA-256 özetini içeren manifestle
 birlikte \emph{ayrı} bir commit ile kilitlenmiştir. Değerlendirme betiği önce bu özetleri ve git durumunu doğrulamış, ardından Seq~02
 referanslarını okumuştur. Kilitli tahminler değiştirilmemiş; pipeline yeniden çalıştırıldığında 30/30 tahminin birebir aynı çıktığı
 doğrulanmıştır.
@@ -330,7 +331,7 @@ görünmektedir).
 \caption{On beş test karesine ait gerçek ve tahmin edilen hücre sayıları}
 \label{tab:testframes}
 \centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3pt}
 \input{generated/table4_test_frames}
 \end{table}
 
@@ -447,6 +448,21 @@ Bu ekteki grafikler, deneyler sırasında otomatik olarak kaydedilen CSV sonuçl
 listelenmiştir; etkileşimli log paneli \texttt{figures/charts/dashboard.html}'dedir. Uygulamalar \texttt{main.ipynb} ve
 \texttt{scripts/} altındaki numaralı betiklerle (\texttt{s00}--\texttt{s10}) baştan sona yeniden üretilebilir; yazılım
 sürümleri \texttt{requirements.txt} ve her koşunun \texttt{meta.json} dosyasında kayıtlıdır~\cite{harris2020,virtanen2020,vanderwalt2014,bradski2000,hunter2007}.
+
+\textbf{Ek şekillerin yorumu.} \tabref{tab:params} nihai pipeline'ın sekiz adımını ve tüm parametrelerini listeler.
+\figref{fig:seltime} seçilen karelerin zaman eksenindeki dağılımını, \figref{fig:eda} ise Seq~02'nin sistematik olarak daha
+düşük parlaklığını ve çekirdek parlaklığındaki geniş dağılımı gösterir; bu iki gözlem Bölüm~VI'daki alan kayması tartışmasının
+dayanağıdır. \figref{fig:sweeps}'daki taramalarda Gauss kernel boyutu arttıkça hata monoton, kapama yarıçapı arttıkça ise hızla artarken açma
+yarıçapı, watershed min.\ mesafesi ve min.\ alan için belirgin bir optimum vardır. \figref{fig:expcharts}, 45 kontrollü deneyin 28'inde
+hatanın eksik sayımdan (negatif Bias) kaynaklandığını ve HE sonrası konfigürasyonların sıfır Bias'a yaklaştığını
+gösterir; nesne düzeyi F1 ile Count MAE her zaman aynı yönde değişmemektedir. \figref{fig:devreview} ve \figref{fig:heatmap},
+hatanın karelere düzgün dağıldığını, belirli bir karede yoğunlaşmadığını ve kalan hataların büyük kısmının aynı sönük
+çekirdeklerden kaynaklandığını gösterir. \figref{fig:generalization}, doğrulamadan teste MAE artışını, testteki fazla sayımın
+parçalanma kaynaklı olduğunu ve nihai pipeline'ın ardışık karelerde daha küçük sıçramalar ürettiğini özetler. Log/trace
+görselleri (\figref{fig:logs}) hesaplama süresinin büyük kısmının adaptif eşik ve watershed adımlarında harcandığını ve nesne
+sayısının morfolojik açma adımında yaklaşık 33\,000 gürültü bileşeninden (test karesi medyanı) yaklaşık 50 bileşene indiğini; koşu zaman çizelgesi ise düzeltilen
+tek hatalı koşu dahil tüm adımların kaydını gösterir. \figref{fig:console}, seçim, doğrulama ve kilitli test değerlendirmesi
+adımlarının gerçek konsol çıktılarıdır.
 
 \begin{table}[!h]
 \caption{Nihai pipeline'ın sabitlenmiş tüm adımları ve parametreleri}
