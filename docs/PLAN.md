@@ -74,15 +74,15 @@ Her faz: amaç → işler (checklist) → kabul kriterleri (`docs/ACCEPTANCE_CRI
 - [x] `main.ipynb` (tüm adımları sırayla çağırır; çıktılar temiz)
 - [x] `README.md` (§18.3 içeriği)
 - [x] e2e testler
-- [ ] Commit
+- [x] Commit (`13b6f0c`)
 
 ## F10 — IEEE rapor (§16–§17)
 - [x] `report/main.tex` (IEEEtran conference), 7 bölüm + kaynakça + ek, Tablo 1–5, Şekil 1–6
 - [x] PDF derleme (gövde 7 sayfa, kaynakça s. 8, ekler s. 9–16)
-- [ ] Commit
+- [x] Commit
 
 ## F11 — Son review
-- [ ] `reviewer.md` kriterleriyle tam inceleme
-- [ ] Gereksinim matrisi tüm satırlar ☑
-- [ ] Yeniden üretim kontrolü (notebook uçtan uca + pytest)
-- [ ] Son commit
+- [x] `reviewer.md` kriterleriyle tam inceleme
+- [x] Gereksinim matrisi tüm satırlar ☑ (R-19.2 GitHub push kullanıcıda)
+- [x] Yeniden üretim kontrolü (notebook uçtan uca + pytest 35/35)
+- [x] Son commit

@@ -53,3 +53,8 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 ### 18:30–18:45 — F10 IEEE rapor
 - `report/main.tex` (IEEEtran conference, Türkçe), tablolar `report/generated/` altından otomatik; XeTeX için TeX Gyre Termes.
 - Gövde 7 sayfa (6–8 sınırı içinde), kaynakça s. 8, ekler s. 9–16 (log/trace görselleri, konsol çıktıları dahil).
+
+### 19:15 — F11 Son review
+- Notebook uçtan uca (nbconvert) hatasız; pytest 35/35; s04/s05/s06 doğrulama modlarında kayıtlı sonuçlar birebir yeniden üretildi.
+- reviewer.md tüm maddeler kontrol edildi (sonuç tablosu dosyada). Açık: raporda bölüm adı (yer tutucu), GitHub push (kullanıcı).
+- Rapor PDF'i veri görüntüsü içerdiğinden git dışı (report/main.pdf); kaynak main.tex ve otomatik tablolar repoda.

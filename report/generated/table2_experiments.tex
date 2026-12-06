@@ -1,61 +1,61 @@
-\begin{tabular}{@{}l l l l l l p{3.9cm} r r r@{}}
+\begin{tabular}{@{}l l l l l l l r r r l@{}}
 \toprule
-ID & Aşama & Yoğunluk & Filtre & Segment. & Morfoloji / Ayırma & Param. & Count MAE & RMSE & Bias \\
+Deney ID & Yoğunluk & Filtre & Segment. & Morfoloji & Ayırma & Param. & Count MAE & RMSE & Bias & Aşama \\
 \midrule
-E00 & Baseline & Yok & Yok & Otsu & Yok & ; min alan=50 & 5.80 & 6.75 & -3.60 \\
+E00 & Orj. & -- & Otsu & -- & CCL & A=50 & 5.80 & 6.75 & -3.60 & Baseline \\
 \midrule
-E01 & Yoğunluk & Yok & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=5 & 9.90 & 10.33 & -9.90 \\
-E02 & Yoğunluk & Kontrast germe & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & contrast\_stretch: p\_low=1.0, p\_high=99.5; gaussian: ksize=5 & 7.50 & 8.23 & -7.50 \\
-E03 & Yoğunluk & Histogram eşitleme & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=5 & \textbf{3.70} & 4.39 & +3.70 \\
-E04 & Yoğunluk & CLAHE & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & clahe: clip\_limit=0.01, kernel\_size=128; gaussian: ksize=5 & 5.60 & 6.23 & -5.60 \\
-E05 & Yoğunluk & Histogram eşleme & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & HM ref 01/t036; gaussian: ksize=5 & 10.70 & 11.02 & -10.70 \\
-E06 & Yoğunluk & Gamma & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gamma: gamma=0.5; gaussian: ksize=5 & 5.70 & 6.22 & -5.70 \\
+E01 & Orj. & G5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 9.90 & 10.33 & -9.90 & Yoğunluk \\
+E02 & KG & G5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 7.50 & 8.23 & -7.50 & Yoğunluk \\
+E03 & HE & G5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & \textbf{3.70} & 4.39 & +3.70 & Yoğunluk \\
+E04 & CLAHE & G5 & Otsu & A3$\rightarrow$DD & CCL & clip=0.01; A=100 & 5.60 & 6.23 & -5.60 & Yoğunluk \\
+E05 & HM & G5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 10.70 & 11.02 & -10.70 & Yoğunluk \\
+E06 & Gamma & G5 & Otsu & A3$\rightarrow$DD & CCL & $\gamma$=0.5; A=100 & 5.70 & 6.22 & -5.70 & Yoğunluk \\
 \midrule
-E07 & Filtre & Histogram eşitleme & Yok & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma &  & \textbf{1.80} & 2.19 & -0.40 \\
-E08 & Filtre & Histogram eşitleme & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=3 & 2.20 & 2.61 & +2.20 \\
-E09 & Filtre & Histogram eşitleme & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=5 & 3.70 & 4.39 & +3.70 \\
-E10 & Filtre & Histogram eşitleme & Gauss & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=9 & 2.40 & 2.90 & +2.00 \\
-E11 & Filtre & Histogram eşitleme & Medyan & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & median: ksize=3 & 24.60 & 33.31 & +24.60 \\
-E12 & Filtre & Histogram eşitleme & Medyan & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & median: ksize=5 & 82.10 & 86.65 & +82.10 \\
-E13 & Filtre & Histogram eşitleme & Bilateral & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & bilateral: d=9, sigma\_color=0.25, sigma\_space=5.0 & 3.70 & 4.64 & +3.50 \\
-E14 & Filtre & Histogram eşitleme & Laplace keskinleştirme & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & laplacian\_sharpen: alpha=1.0 & 3.00 & 3.58 & -3.00 \\
-E15 & Filtre & Histogram eşitleme & Gauss $\rightarrow$ Unsharp mask & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma & gaussian: ksize=5; unsharp\_mask: ksize=15, amount=1.0 & 4.10 & 4.44 & +4.10 \\
+E07 & HE & -- & Otsu & A3$\rightarrow$DD & CCL & A=100 & \textbf{1.80} & 2.19 & -0.40 & Filtre \\
+E08 & HE & G3 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 2.20 & 2.61 & +2.20 & Filtre \\
+E09 & HE & G5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 3.70 & 4.39 & +3.70 & Filtre \\
+E10 & HE & G9 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 2.40 & 2.90 & +2.00 & Filtre \\
+E11 & HE & M3 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 24.60 & 33.31 & +24.60 & Filtre \\
+E12 & HE & M5 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 82.10 & 86.65 & +82.10 & Filtre \\
+E13 & HE & Bil. & Otsu & A3$\rightarrow$DD & CCL & A=100 & 3.70 & 4.64 & +3.50 & Filtre \\
+E14 & HE & Lap. & Otsu & A3$\rightarrow$DD & CCL & A=100 & 3.00 & 3.58 & -3.00 & Filtre \\
+E15 & HE & G5+USM15 & Otsu & A3$\rightarrow$DD & CCL & A=100 & 4.10 & 4.44 & +4.10 & Filtre \\
 \midrule
-E16 & Segmentasyon & Histogram eşitleme & Yok & Sabit eşik & Açma(r=3) $\rightarrow$ Delik doldurma & fixed: t=0.78 & 1.40 & 1.73 & -1.20 \\
-E17 & Segmentasyon & Histogram eşitleme & Yok & Otsu & Açma(r=3) $\rightarrow$ Delik doldurma &  & 1.80 & 2.19 & -0.40 \\
-E18 & Segmentasyon & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=gaussian & \textbf{1.10} & 1.45 & -0.10 \\
-E19 & Segmentasyon & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=mean & 1.50 & 1.82 & -0.90 \\
-E20 & Segmentasyon & Histogram eşitleme & Yok & K-means & Açma(r=3) $\rightarrow$ Delik doldurma & kmeans: k=3, fg\_clusters=2 & 10.20 & 14.50 & -9.00 \\
-E21 & Segmentasyon & Histogram eşitleme & Yok & Üçgen (Triangle) & Açma(r=3) $\rightarrow$ Delik doldurma &  & 1.80 & 2.19 & -0.40 \\
-E22 & Segmentasyon & Histogram eşitleme & Yok & Li (min. çapraz entropi) & Açma(r=3) $\rightarrow$ Delik doldurma &  & 1.80 & 2.19 & -0.40 \\
+E16 & HE & -- & Sabit & A3$\rightarrow$DD & CCL & t=0.78; A=100 & 1.40 & 1.73 & -1.20 & Segmentasyon \\
+E17 & HE & -- & Otsu & A3$\rightarrow$DD & CCL & A=100 & 1.80 & 2.19 & -0.40 & Segmentasyon \\
+E18 & HE & -- & Adap.-G & A3$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & \textbf{1.10} & 1.45 & -0.10 & Segmentasyon \\
+E19 & HE & -- & Adap.-O & A3$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & 1.50 & 1.82 & -0.90 & Segmentasyon \\
+E20 & HE & -- & K-ort. & A3$\rightarrow$DD & CCL & k=3; A=100 & 10.20 & 14.50 & -9.00 & Segmentasyon \\
+E21 & HE & -- & Triangle & A3$\rightarrow$DD & CCL & A=100 & 1.80 & 2.19 & -0.40 & Segmentasyon \\
+E22 & HE & -- & Li & A3$\rightarrow$DD & CCL & A=100 & 1.80 & 2.19 & -0.40 & Segmentasyon \\
 \midrule
-E23 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Yok & adaptive: block\_size=151, c=0.05, method=gaussian & 175.70 & 181.51 & +175.70 \\
-E24 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Erozyon(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 3.60 & 4.17 & -3.40 \\
-E25 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Genişleme(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 22.00 & 22.06 & -22.00 \\
-E26 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 1.10 & 1.45 & -0.10 \\
-E27 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=7) & adaptive: block\_size=151, c=0.05, method=gaussian & 3.50 & 4.06 & -2.90 \\
-E28 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Kapama(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 22.00 & 22.06 & -22.00 \\
-E29 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Kapama(r=7) & adaptive: block\_size=151, c=0.05, method=gaussian & 22.00 & 22.06 & -22.00 \\
-E30 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Kapama(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 1.40 & 2.05 & +0.20 \\
-E31 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Kapama(r=3) $\rightarrow$ Açma(r=3) & adaptive: block\_size=151, c=0.05, method=gaussian & 21.20 & 21.44 & -21.20 \\
-E32 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=gaussian & \textbf{1.10} & 1.45 & -0.10 \\
-E33 & Morfoloji & Histogram eşitleme & Yok & Adaptif eşik & Kapama(r=3) $\rightarrow$ Açma(r=5) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=gaussian & 21.70 & 21.79 & -21.70 \\
+E23 & HE & -- & Adap.-G & -- & CCL & b=151, c=0.05; A=100 & 175.70 & 181.51 & +175.70 & Morfoloji \\
+E24 & HE & -- & Adap.-G & E3 & CCL & b=151, c=0.05; A=100 & 3.60 & 4.17 & -3.40 & Morfoloji \\
+E25 & HE & -- & Adap.-G & D3 & CCL & b=151, c=0.05; A=100 & 22.00 & 22.06 & -22.00 & Morfoloji \\
+E26 & HE & -- & Adap.-G & A3 & CCL & b=151, c=0.05; A=100 & 1.10 & 1.45 & -0.10 & Morfoloji \\
+E27 & HE & -- & Adap.-G & A7 & CCL & b=151, c=0.05; A=100 & 3.50 & 4.06 & -2.90 & Morfoloji \\
+E28 & HE & -- & Adap.-G & K3 & CCL & b=151, c=0.05; A=100 & 22.00 & 22.06 & -22.00 & Morfoloji \\
+E29 & HE & -- & Adap.-G & K7 & CCL & b=151, c=0.05; A=100 & 22.00 & 22.06 & -22.00 & Morfoloji \\
+E30 & HE & -- & Adap.-G & A3$\rightarrow$K3 & CCL & b=151, c=0.05; A=100 & 1.40 & 2.05 & +0.20 & Morfoloji \\
+E31 & HE & -- & Adap.-G & K3$\rightarrow$A3 & CCL & b=151, c=0.05; A=100 & 21.20 & 21.44 & -21.20 & Morfoloji \\
+E32 & HE & -- & Adap.-G & A3$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & \textbf{1.10} & 1.45 & -0.10 & Morfoloji \\
+E33 & HE & -- & Adap.-G & K3$\rightarrow$A5$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & 21.70 & 21.79 & -21.70 & Morfoloji \\
 \midrule
-E34 & Ayırma & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=gaussian & 1.10 & 1.45 & -0.10 \\
-E35 & Ayırma & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis… & 2.70 & 3.56 & +2.70 \\
-E36 & Ayırma & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis… & 1.20 & 1.61 & +0.80 \\
-E37 & Ayırma & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis… & \textbf{1.00} & 1.26 & +0.60 \\
-E38 & Ayırma & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + h-maksima watershed & adaptive: block\_size=151, c=0.05, method=gaussian; hmax\_waters… & 1.50 & 1.97 & +1.30 \\
+E34 & HE & -- & Adap.-G & A3$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & 1.10 & 1.45 & -0.10 & Ayırma \\
+E35 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=11; A=100 & 2.70 & 3.56 & +2.70 & Ayırma \\
+E36 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=17; A=100 & 1.20 & 1.61 & +0.80 & Ayırma \\
+E37 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=100 & \textbf{1.00} & 1.26 & +0.60 & Ayırma \\
+E38 & HE & -- & Adap.-G & A3$\rightarrow$DD & hWS & b=151, c=0.05; h=2; A=100 & 1.50 & 1.97 & +1.30 & Ayırma \\
 \midrule
-E39 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=25 & 18.10 & 18.75 & +18.10 \\
-E40 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=50 & 6.70 & 7.11 & +6.70 \\
-E41 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=100 & \textbf{1.00} & 1.26 & +0.60 \\
-E42 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=200 & 1.40 & 1.90 & -1.20 \\
-E43 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=400 & 3.80 & 4.00 & -3.80 \\
-E44 & Min. alan & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=800 & 5.00 & 5.16 & -5.00 \\
+E39 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=25 & 18.10 & 18.75 & +18.10 & Min. alan \\
+E40 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=50 & 6.70 & 7.11 & +6.70 & Min. alan \\
+E41 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=100 & \textbf{1.00} & 1.26 & +0.60 & Min. alan \\
+E42 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=200 & 1.40 & 1.90 & -1.20 & Min. alan \\
+E43 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=400 & 3.80 & 4.00 & -3.80 & Min. alan \\
+E44 & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=800 & 5.00 & 5.16 & -5.00 & Min. alan \\
 \midrule
-PA & Aday & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & adaptive: block\_size=151, c=0.05, method=gaussian; ws: min\_dis…; min alan=100 & 1.00 & 1.26 & +0.60 \\
-PB & Aday & Histogram eşitleme & Yok & Adaptif eşik & Açma(r=3) $\rightarrow$ Delik doldurma & adaptive: block\_size=151, c=0.05, method=gaussian; min alan=100 & 1.10 & 1.45 & -0.10 \\
-PC & Aday & Histogram eşitleme & Yok & Sabit eşik & Açma(r=3) $\rightarrow$ Delik doldurma + Mesafe dönüşümü + watershed & fixed: t=0.78; ws: min\_distance=25; min alan=100 & 1.20 & 1.61 & -1.00 \\
+PA & HE & -- & Adap.-G & A3$\rightarrow$DD & WS & b=151, c=0.05; md=25; A=100 & 1.00 & 1.26 & +0.60 & Aday \\
+PB & HE & -- & Adap.-G & A3$\rightarrow$DD & CCL & b=151, c=0.05; A=100 & 1.10 & 1.45 & -0.10 & Aday \\
+PC & HE & -- & Sabit & A3$\rightarrow$DD & WS & t=0.78; md=25; A=100 & 1.20 & 1.61 & -1.00 & Aday \\
 \bottomrule
 \end{tabular}

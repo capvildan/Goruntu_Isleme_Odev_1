@@ -1,0 +1,545 @@
+\documentclass[conference,a4paper]{IEEEtran}
+% -----------------------------------------------------------------------------
+% Görüntü İşleme Yüksek Lisans Ara Sınav Projesi — teknik rapor (IEEE conference)
+% Derleme: tools\tectonic\tectonic.exe report\main.tex
+% Tablolardaki sayılar scripts/s09_figures.py tarafından report/generated/ altına üretilir.
+% -----------------------------------------------------------------------------
+\IEEEoverridecommandlockouts
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{amsmath,amssymb}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+  \usepackage{amsmath,amssymb}
+\fi
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2.5em}
+\graphicspath{{../figures/}}
+\renewcommand{\thetable}{\arabic{table}}
+\addto\captionsturkish{\renewcommand{\figurename}{Şekil}\renewcommand{\tablename}{Tablo}}
+\input{generated/macros}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\newcommand{\figref}[1]{Şekil~\ref{#1}}
+\newcommand{\tabref}[1]{Tablo~\ref{#1}}
+\hyphenation{seg-men-tas-yon mor-fo-lo-jik pipe-line wa-ter-shed his-to-gram}
+
+\begin{document}
+
+\title{Klasik Görüntü İşleme Yöntemleriyle Mikroskobik Görüntülerde Hücre Segmentasyonu, Sayımı ve Zamansal Analizi}
+
+\author{\IEEEauthorblockN{Vildan ÇAP}
+\IEEEauthorblockA{Öğrenci No: 29001 \\
+\textit{[Bölüm / Program adı]} \\
+Görüntü İşleme Dersi --- Yüksek Lisans Ara Sınav Projesi}}
+
+\maketitle
+
+\begin{abstract}
+Bu çalışmada Cell Tracking Challenge Fluo-N2DH-GOWT1 floresan mikroskobi veri setinde, yalnızca klasik görüntü işleme
+yöntemleriyle kare bazında hücre sayımı yapan bir sistem geliştirilmiştir. Öğrenci numarasından türetilen seed
+(\Seed) ile Seq~01'den 10 geliştirme ve 5 doğrulama, Seq~02'den 3$\times$5 ardışık test karesi seçilmiştir.
+Otsu eşikleme ve bağlı bileşen etiketlemesinden oluşan bir baseline ile başlanmış; yoğunluk dönüşümleri, uzamsal filtreler,
+segmentasyon yöntemleri, morfolojik işlemler ve temas eden hücrelerin ayrılması \NumExp{} kontrollü deneyde tek faktör
+değiştirilerek karşılaştırılmıştır. Üç aday pipeline doğrulama kümesinde değerlendirilmiş, en düşük doğrulama MAE değerine
+sahip \FinalName{} (histogram eşitleme, adaptif Gauss eşikleme, açma, delik doldurma, mesafe dönüşümü + watershed) seçilmiş
+ve test tahminleri referanslar okunmadan ayrı bir git commit'i ile kilitlenmiştir. Bağımsız testte nihai pipeline
+MAE~=~\FPTestMAE{} (baseline \BLTestMAE), RMSE~=~\FPTestRMSE{} (baseline \BLTestRMSE) elde etmiş; ancak doğrulama
+MAE'sine (\FPValMAE) göre belirgin bir bozulma ve sistematik fazla sayım (Bias~=~\FPTestBias) gözlenmiştir. Hatalar nesne
+düzeyinde analiz edilerek Seq~02'deki düşük parlaklıktan kaynaklanan alan kaymasıyla ilişkilendirilmiştir.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hücre sayımı, floresan mikroskobi, histogram eşitleme, adaptif eşikleme, morfoloji, watershed, Cell Tracking Challenge
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{GİRİŞ VE PROBLEM TANIMI}
+% =============================================================================
+Zaman atlamalı (time-lapse) floresan mikroskobide hücre sayısının kare kare izlenmesi; çoğalma, ölüm ve ilaç yanıtı gibi
+biyolojik süreçlerin nicel analizinin temelidir~\cite{meijering2012}. Sayım için önce hücrelerin (bu veri setinde
+çekirdeklerin) arka plandan ayrılması (segmentasyon), ardından birbirine temas eden hücrelerin ayrıştırılıp nesnelerin
+sayılması gerekir. Düzensiz arka plan, düşük sinyal-gürültü oranı, hücreler arası parlaklık farkları ve temas eden çekirdekler
+problemi zorlaştırır.
+
+\textbf{Amaç.} Çalışmanın amacı yalnızca çalışan bir sayım algoritması geliştirmek değil, farklı klasik yöntemlerin ve
+parametrelerin sayım hatasına etkisini kontrollü deneylerle ölçmek, doğrulama verisine dayanarak en uygun algoritma zincirini
+seçmek ve seçilen yöntemin genelleme başarısını bağımsız test görüntülerinde, test sızıntısı olmadan değerlendirmektir.
+
+\textbf{Yaklaşımlar.} Yoğunluk dönüşümleri (kontrast germe, histogram eşitleme, CLAHE~\cite{zuiderveld1994,pizer1987},
+histogram eşleme, gamma), uzamsal filtreler (Gauss, medyan, bilateral~\cite{tomasi1998}, Laplace ve unsharp-mask
+keskinleştirme~\cite{gonzalez2018}), eşikleme tabanlı segmentasyon (sabit, Otsu~\cite{otsu1979}, Triangle~\cite{zack1977},
+Li~\cite{li1993}, adaptif yerel eşik, K-ortalamalar~\cite{sezgin2004}), ikili morfoloji (erozyon, genişleme, açma,
+kapama~\cite{soille2003}) ve mesafe dönüşümü tabanlı watershed~\cite{vincent1991,malpica1997} incelenmiştir.
+
+\textbf{Kapsam.} Derin öğrenme ve önceden eğitilmiş modeller kullanılmamıştır. Başarı ölçütü kare bazında hücre sayımıdır;
+piksel düzeyinde maske üretimi zorunlu değildir. Bireysel hücre takibi yapılmamış, üç test bloğunda sayımın zamansal
+değişimi incelenmiştir. Tüm kod, konfigürasyon, CSV sonuçları ve log/trace kayıtları git deposunda tutulmaktadır.
+
+% =============================================================================
+\section{VERİ SETİ VE DENEYSEL TASARIM}
+% =============================================================================
+\subsection{Veri setinin özellikleri}
+Fluo-N2DH-GOWT1, GFP ile işaretlenmiş GOWT1 fare kök hücre çekirdeklerinin 2B floresan görüntülerinden
+oluşur~\cite{ulman2017,maska2023}. Yalnızca resmî \emph{eğitim} arşivi kullanılmıştır. İki sekansın her biri 92 kare
+(t000--t091), 1024$\times$1024 piksel ve 8 bit (uint8, LZW sıkıştırmalı TIFF) görüntüden oluşur. Piksellerin yaklaşık
+\%57 (Seq~01) ve \%62'si (Seq~02) tam olarak 0'dır. Seq~02 belirgin biçimde daha karanlıktır: kare başına 99. persentil
+ortalaması \SeqOneP{} (Seq~01) ve \SeqTwoP{} (Seq~02), ortalama Otsu eşiği \SeqOneOtsu{} ve \SeqTwoOtsu'tür (Ek, \figref{fig:eda}).
+Seq~01 SEG anotasyonlarında medyan çekirdek alanı $\approx$2850~px (5.--95. persentil 2160--4690~px), ortalama parlaklık ise
+çok heterojendir (medyan 13.6; 5.--95. persentil 4.9--77.2). Bu heterojenlik, tek bir global eşiğin sönük çekirdekleri
+kaçıracağını gösterir. SEG anotasyonlu hücrelerin yaklaşık \%49'u başka bir hücreye 2 piksel mesafede temas etmektedir.
+Görsel incelemede temel zorluklar şunlardır: (i) sönük, düşük kontrastlı çekirdekler; (ii) çekirdek içi doku ve parlak
+çekirdekçikler nedeniyle homojen olmayan iç yapı; (iii) tuz-biber benzeri foton gürültüsü; (iv) birbirine yakın/temas eden
+çekirdekler; (v) bölünme sırasında küçülen hücreler ve (vi) sekanslar arası parlaklık farkı (alan kayması).
+
+\subsection{Rastgele seçim ve veri grupları}
+Seed, öğrenci numarasının son beş hanesi ile 2026'nın toplamıdır: $29001+2026=\Seed$. Tek bir
+\texttt{numpy.random.default\_rng(\Seed)} üreteci sırasıyla (1) Seq~01'den 5 doğrulama karesi, (2) doğrulama karelerine en
+az 5 kare uzaklıktaki ($|\Delta t|\geq 6$) kareler arasından 10 geliştirme karesi ve (3) Seq~02'de çakışmayan, aralarında
+en az 5 kare bulunan 3 başlangıç noktası çekmek için kullanılmıştır. Koşullar sağlanmazsa aynı üreteçle deterministik
+yeniden çekiliş öngörülmüş; bu seed ile tüm koşullar ilk denemede sağlanmıştır. Seçim, hiçbir algoritma yazılmadan önce
+yapılıp ayrı bir commit ile kaydedilmiştir (\tabref{tab:selection}, Ek \figref{fig:seltime}).
+
+\begin{table}[!t]
+\caption{Rastgele seçilen görüntüler ve veri grupları}
+\label{tab:selection}
+\centering\footnotesize
+\input{generated/table1_selection}
+\end{table}
+
+\subsection{Referans sayımlar ve grupların kullanımı}
+Referans sayı, ilgili karenin TRA takip etiket görüntüsündeki (\texttt{01\_GT/TRA} ve \texttt{02\_GT/TRA}) sıfır hariç
+benzersiz pozitif kimliklerin sayısıdır. Görsel kontrolde GOWT1 TRA etiketlerinin çekirdeği kaplayan maskeler olduğu, kenara değen hücre
+bulunmadığı ve tüm seçilen karelerin etiketli olduğu doğrulanmıştır; üç karede (dev t050, val t016, t025) bölünmeye ait
+küçük ($<500$~px) işaretçiler bulunmaktadır. Geliştirme referansları 20--25, doğrulama referansları 20--24 aralığındadır.
+\emph{Geliştirme} kümesi tüm yöntem/parametre deneylerinde, \emph{doğrulama} kümesi yalnızca aday pipeline seçiminde,
+\emph{test} kümesi ise yalnızca kilitlenmiş nihai pipeline'ın değerlendirilmesinde kullanılmıştır. Seq~02 referanslarını okuyan
+kod, kilit dosyalarının SHA-256 özetleri ve git durumu doğrulanmadan çalışmayacak şekilde korunmuştur.
+
+% =============================================================================
+\section{YÖNTEM VE PIPELINE TASARIMI}
+% =============================================================================
+\subsection{Pipeline motoru}
+Her pipeline, sıralı işlem adımlarının JSON listesi olarak tanımlanır (\texttt{config/candidates.json},
+\texttt{final\_pipeline.json}). Motor; gri görüntüyü [0,1] aralığına ölçekler, yoğunluk dönüşümü $\rightarrow$ filtre
+$\rightarrow$ segmentasyon $\rightarrow$ morfoloji $\rightarrow$ ayırma $\rightarrow$ sayım sırasını uygular ve her adımın süresini
+ve ara istatistiklerini (ön plan oranı, bileşen sayısı, ortalama nesne alanı) \texttt{trace.jsonl} dosyasına yazar. İşlem süresi
+yalnızca hesaplamayı kapsar (disk okuma hariç).
+
+\subsection{Alternatif işlemler}
+\textbf{Yoğunluk:} orijinal; kontrast germe (p1--p99.5 $\rightarrow$ [0,1]); global histogram eşitleme (HE, 256 bin); CLAHE
+(\texttt{equalize\_adapthist}, kırpma 0.01, 128~px karo); geliştirme kümesinden seçilen bir referansa histogram eşleme
+(ortalama yoğunluğu medyan olan dev karesi t036); gamma ($\gamma=0.5$). \textbf{Filtre:} yok; Gauss $3\times3$, $5\times5$,
+$9\times9$ (\texttt{cv2.GaussianBlur}, $\sigma$ kernel boyutundan); medyan $3\times3$, $5\times5$; bilateral; Laplace keskinleştirme
+($f-\nabla^2 f$, $3\times3$ çekirdekle konvolüsyon); Gauss + unsharp mask. \textbf{Segmentasyon:} sabit eşik ($t$ dev üzerinde
+taranır); Otsu (sınıflar arası varyansı maksimize eder); Triangle; Li (minimum çapraz entropi); adaptif yerel eşik
+$T(x,y)=\mu_{b}(x,y)+c$ ($\mu_b$: $b\times b$ Gauss ağırlıklı veya düz yerel ortalama; \texttt{threshold\_local});
+yoğunluk uzayında deterministik 1-B K-ortalamalar ($k=3$, en parlak iki küme ön plan). \textbf{Morfoloji:} disk yapılandırma
+elemanıyla erozyon, genişleme, açma, kapama ($r=3$ ve $r=7$), farklı sıralar ve delik doldurma. \textbf{Ayırma:} 8-komşu bağlı
+bileşen etiketleme (CCL); Öklid mesafe dönüşümünün ($\sigma=2$ ile yumuşatılmış) yerel maksimumları işaretçi alınarak $-D$ üzerinde
+watershed (\texttt{min\_distance} $\in\{11,17,25\}$); h-maksima işaretçili watershed. \textbf{Sayım:} min.\ alan eşiğinden
+küçük nesneler atılır.
+
+\subsection{Baseline}
+Baseline, yönergede tanımlandığı gibi gri seviye okuma $\rightarrow$ Otsu eşikleme $\rightarrow$ 8-komşu CCL $\rightarrow$ sayım
+adımlarından oluşur. Minimum nesne alanı yalnızca geliştirme kümesinde $\{0,10,25,50,100,200,400,800\}$ değerleri taranarak
+50~px olarak belirlenmiş (dev MAE 5.80) ve sonrasında sabit tutulmuştur. Eşiksiz (0~px) durumda tek pikselli gürültü nedeniyle
+ortalama +820 fazla sayım oluşmaktadır.
+
+\subsection{Aday pipeline'lar ve nihai akış}
+Deneylerden kurala dayalı üç aday türetilmiştir: \textbf{Pipeline A}, kademeli aramada her aşamanın en iyisidir;
+\textbf{Pipeline B}, A'nın watershed ayırması olmadan hâlidir (ayırmanın katkısını sınar); \textbf{Pipeline C}, A ile aynı
+ön/son işlemleri kullanır ancak segmentasyon adımında farklı aileden (global) en iyi yöntemi, sabit eşik $t=0.78$'i kullanır.
+Doğrulama sonucunda seçilen nihai pipeline'ın akış diyagramı \figref{fig:flow}'de verilmiştir.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{diagrams/fig1_final_pipeline_flow.pdf}
+\caption{Nihai görüntü işleme pipeline'ının (Pipeline A) akış diyagramı. Her kutu bir işlem adımını ve sabitlenmiş
+parametrelerini gösterir: histogram eşitleme (256 bin), adaptif Gauss eşik (blok $b=151$~px, ofset $c=0.05$), disk açma
+($r=3$), delik doldurma, mesafe dönüşümü + watershed (\texttt{min\_distance}=25) ve min.\ alan 100~px ile CCL sayımı.}
+\label{fig:flow}
+\end{figure*}
+
+% =============================================================================
+\section{DENEYSEL KARŞILAŞTIRMALAR VE PARAMETRE ANALİZİ}
+% =============================================================================
+\subsection{Deney tasarımı}
+Deneyler tek faktör değiştirme ilkesiyle, kademeli olarak yürütülmüştür: başlangıç referansı R0 = (orijinal, Gauss
+$5\times5$, Otsu, açma $r=3$ + delik doldurma, CCL, min.\ alan 100~px) olup her aşamada yalnızca bir bileşen değiştirilmiş,
+aşamanın en iyi konfigürasyonu (dev MAE; eşitlikte RMSE, süre, adım sayısı) sonraki aşamanın referansı olmuştur. Toplam
+\NumExp{} kontrollü deney ve 3 aday pipeline \tabref{tab:experiments}'de verilmiştir. Ek olarak 12 parametre taraması
+(sweep) yapılmıştır (Ek \figref{fig:sweeps}). Her pipeline'ın sayısal sonuçlarının yanında TRA eşleştirmeli nesne düzeyi
+hata türleri (kaçırma, birleşme, parçalanma, gürültü) hesaplanmış; tüm geliştirme görüntüleri görsel olarak incelenmiş,
+raporda temsilî örnekler sunulmuştur (Ek \figref{fig:devreview}). MAE ve RMSE'si birebir eşit seçeneklerin eşitliği ölçülen süreyle
+bozulmuştur (morfoloji aşamasında E26/E32, sabit eşikte $t\in\{0.76,0.78,0.80\}$); süre ölçümü gürültülü olduğundan bu
+kararlar \texttt{config/frozen\_decisions.json} ile dondurulmuş ve deneylerin yeniden koşulduğunda aynı sonuçları verdiği
+doğrulanmıştır.
+
+\begin{table*}[!t]
+\caption{Deneysel konfigürasyonların yöntem, parametre ve performans karşılaştırması (geliştirme kümesi, 10 kare). Her aşamada
+seçilen konfigürasyonun Count MAE değeri kalın yazılmıştır.}
+\label{tab:experiments}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.92}
+\input{generated/table2_experiments}\\[2pt]
+\parbox{\textwidth}{\scriptsize Kısaltmalar: Orj.\ orijinal, KG kontrast germe, HE histogram eşitleme, HM histogram eşleme;
+G$k$ Gauss $k\times k$, M$k$ medyan, Bil.\ bilateral, Lap.\ Laplace keskinleştirme, USM unsharp mask; Adap.-G/O adaptif Gauss/ortalama
+eşik ($b$ blok, $c$ ofset), K-ort.\ K-ortalamalar; E/D/A/K erozyon/genişleme (dilation)/açma/kapama ve disk yarıçapı, DD delik doldurma;
+CCL bağlı bileşen, WS mesafe dönüşümü + watershed (md: min.\ mesafe), hWS h-maksima watershed; A min.\ nesne alanı (px).
+Bias = ortalama (tahmin $-$ gerçek).}
+\end{table*}
+
+\subsection{Yoğunluk dönüşümleri}
+\figref{fig:intensity}, aynı dev karesi üzerinde dönüşümleri ve histogramlarını gösterir. Orijinal görüntüde Otsu eşiği parlak
+çekirdeklere göre belirlendiğinden sönük çekirdekler kaybolur (E01: MAE 9.90, Bias $-$9.90). Kontrast germe yalnızca doğrusal
+ölçekleme yaptığı için Otsu'nun göreli konumunu değiştirmez (7.50). Histogram eşitleme en büyük iyileşmeyi sağlamıştır
+(E03: 3.70): görüntünün \%57'sini oluşturan sıfır piksellerini tek bir düzeye ($\approx$0.55) toplayıp sıfır olmayan tüm
+düzeyleri üst aralığa yaydığından, sonraki eşikler pratikte ``ham yoğunluk $\geq$ 1'' sınırına düşer ve sönük çekirdekler de
+ön plana alınır. Bunun bedeli arka plandaki tuz-biber gürültüsünün de ön plana geçmesidir; bu nedenle morfolojik açma zorunlu
+hâle gelir. CLAHE (5.60) ve gamma (5.70) sönük hücreleri kısmen kazandırmış, histogram eşleme ise (10.70) referans karenin
+düşük kontrastını aktardığı için en kötü sonucu vermiştir. CLAHE kırpma limiti ve gamma taramaları da HE'nin altında kalmıştır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{private/fig2_intensity_transforms.png}
+\caption{Orijinal görüntü ve farklı yoğunluk dönüşümlerinin sonuçları (Seq~01 t036, geliştirme). Üst satır aynı kırpılmış
+bölgeyi, alt satır tam görüntünün log ölçekli histogramını gösterir. HE, sıfır baskın histogramı ayrık düzeylere yayarak sönük
+çekirdekleri görünür kılar; histogram eşleme referansı yalnızca geliştirme kümesinden (t036) seçilmiştir.}
+\label{fig:intensity}
+\end{figure*}
+
+\subsection{Filtre ve kernel karşılaştırmaları}
+HE sonrasında filtre uygulanmaması en iyi sonucu vermiştir (E07: 1.80). Gauss filtresi her kernel boyutunda hatayı artırmıştır
+(G3 2.20, G5 3.70, G9 2.40); nihai konfigürasyon üzerindeki taramada hata kernel boyutuyla monoton biçimde artmaktadır
+(Ek \figref{fig:sweeps}). Yumuşatma, arka plandaki gürültü piksellerini birbirine bağlayıp
+açmadan sağ çıkan küçük bloklar oluşturduğu için Bias pozitife kaymaktadır. Medyan filtre bu etkinin en uç örneğidir
+(M3 24.6, M5 82.1): HE ile ikili hâle gelen gürültüde medyan, yoğun gürültü bölgelerini dolu lekelere dönüştürür. Bilateral
+filtre (3.70) kenarları korusa da benzer biçimde gürültü kümelerini birleştirmiştir. Konvolüsyon tabanlı Laplace keskinleştirme
+(3.00, Bias $-$3.0) sönük çekirdeklerin iç dokusunu parçalayarak eksik sayıma, Gauss + unsharp mask (4.10) ise fazla sayıma yol
+açmıştır. Sonuç olarak, bu veri setinde gürültü bastırma görevini filtre yerine morfolojik açmanın üstlenmesi daha iyi
+kenar koruma ve hücre ayrımı sağlamıştır.
+
+\subsection{Segmentasyon yöntemi karşılaştırmaları}
+Adaptif Gauss eşikleme ($b=151$, $c=0.05$; E18: 1.10) en başarılı yöntem olmuştur. Yerel ortalamaya göre eşiklediği için
+komşu parlak çekirdeklerin arasındaki dar arka planı daha iyi korur. Blok boyutu taramasında $b=151$~px ($\approx$2.5 çekirdek
+çapı) optimumdur; daha küçük bloklar (51, 101~px) büyük çekirdeklerin iç kısmını arka plan sayarak eksik sayıma yol açar
+(MAE 3.6 ve 2.8). Ofset taramasında $c=0.05$ en iyidir; daha küçük değerlerde MAE 1.4--1.6, $c=0.08$'de ise sönük çekirdek
+kaybı nedeniyle 2.5'tir (Bias $-$2.5). Sabit eşik ($t=0.78$) 1.40 ile ikinci olmuştur; ancak HE görüntüye özgü bir
+eşleme olduğundan bu ``sabit'' eşik dolaylı olarak uyarlamalıdır. Otsu, Triangle ve Li aynı sonucu (1.80) vermiştir; HE sonrası
+histogramda sıfır düzeyi ile ilk sıfır olmayan düzey arasında geniş bir boşluk bulunduğundan üç eşik de bu boşluğa düşmekte ve
+aynı maskeyi üretmektedir (t036 için 0.548, 0.550, 0.692). K-ortalamalar (10.20) sönük çekirdekleri arka plan kümesine
+atamıştır. \figref{fig:segmorph} üst satırı yöntemlerin maskelerini aynı bölgede karşılaştırır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{private/fig3_segmentation_morphology.png}
+\caption{Farklı segmentasyon ve morfolojik işlem çıktılarının karşılaştırılması (Seq~01 t036, HE ön işlemesi). Üst: sabit eşik
+($t=0.78$), Otsu, adaptif Gauss ($b=151$, $c=0.05$), K-ortalamalar ($k=3$) ve açma sonrası CCL ile mesafe dönüşümü + watershed
+(md=25) etiketleri. Alt: adaptif maske üzerinde morfoloji yok, erozyon/genişleme/açma/kapama ($r=3$) ve açma$\rightarrow$kapama.}
+\label{fig:segmorph}
+\end{figure*}
+
+\subsection{Morfolojik işlem karşılaştırmaları}
+Morfoloji uygulanmadığında gürültü bileşenleri nedeniyle hata 175.7'ye çıkmaktadır (E23). Açma ($r=3$) gürültüyü temizleyip
+çekirdek şeklini koruyarak 1.10'a indirmiştir. Yapılandırma elemanı büyütüldüğünde ($r=7$, 3.50; tarama: optimum $r=3$) küçük ve
+sönük çekirdekler silinir (Bias $-$2.9). Erozyon (3.60) benzer biçimde eksik sayıma yol açar. Genişleme ve kapama ($r=3$ ve
+$r=7$; $\approx$22.0) gürültü piksellerini kaynaştırarak görüntüyü tek dev bileşene dönüştürür (F1 $\approx$0.08). İşlem sırası
+belirleyicidir: açma$\rightarrow$kapama 1.40 iken kapama$\rightarrow$açma 21.2'dir; gürültü önce açma ile temizlenmezse kapama onu
+çekirdeklerle birleştirir. Delik doldurma sayımı değiştirmemiştir (E26 = E32); eşitlik ölçülen süreyle E32 lehine
+bozulmuş ve bu karar dondurulmuştur. Delik doldurma, çekirdekçik kaynaklı iç boşlukları kapatarak nesne şekillerini düzeltir.
+
+\subsection{Temas eden hücrelerin ayrılması ve min.\ alan}
+Mesafe dönüşümü + watershed'de küçük \texttt{min\_distance} (11) tek çekirdeği birden fazla parçaya bölerek fazla sayıma
+(2.70), 25 ise en düşük hataya (1.00) yol açmıştır. Nesne düzeyi analiz, geliştirme ve doğrulama karelerinde birleşme
+(merge) hatası hiç gözlenmediğini göstermektedir: HE + adaptif eşik + açma zinciri temas eden çekirdekleri zaten ayırmaktadır.
+Watershed'in Count MAE kazancı, sönük hücrelerin kaçırılmasından doğan eksik sayımın, büyük dokulu çekirdeklerin bölünmesiyle
+oluşan fazla sayım tarafından dengelenmesinden kaynaklanmaktadır; nitekim nesne düzeyi F1 0.859'dan 0.841'e düşmüştür.
+Bu, yalnızca sayım hatasına dayalı seçimin hata telafisini ödüllendirebileceğini gösteren önemli bir bulgudur. Min.\ alan
+taramasında 100~px optimum olmuştur; daha küçük eşikler gürültüyü, daha büyükleri bölünme evresindeki küçük hücreleri kaybettirir.
+
+% =============================================================================
+\section{DOĞRULAMA VE NİHAİ YÖNTEMİN BELİRLENMESİ}
+% =============================================================================
+Üç aday, beş doğrulama karesinde değerlendirilmiştir (\tabref{tab:validation}; süreler üç tekrarın medyanı). Pipeline A,
+MAE~=~\FPValMAE{} ve RMSE~=~\FPValRMSE{} ile eşitlik olmadan en düşük doğrulama hatasını vermiş ve seçim kuralı (en düşük MAE;
+eşitlikte RMSE, süre, adım sayısı) gereği nihai pipeline olarak belirlenmiştir. B ve C aynı MAE'yi (1.80) paylaşmakta, C daha
+düşük RMSE'ye sahiptir. A'nın geliştirmedeki üstünlüğü (1.00) doğrulamada da korunmuştur; geliştirme--doğrulama farkının küçük
+olması aşırı uyumun sınırlı olduğunu gösterir. Baseline doğrulamada 2.40 MAE ile adayların gerisindedir. A, watershed nedeniyle
+B ve C'den 1.6--1.8 kat yavaştır (640~ms); bu süre çevrim dışı sayım için kabul edilebilir bulunmuştur.
+Seçilen bütün parametreler \figref{fig:flow}, \texttt{final\_pipeline.json} ve Ek \tabref{tab:params}'da açıkça verilmiştir.
+Bu noktada nihai pipeline ve baseline sabitlenmiştir. \figref{fig:stages}, nihai pipeline'ın aşama aşama çıktılarını gösterir.
+
+\begin{table}[!t]
+\caption{Aday pipeline'ların doğrulama performansları (5 kare)}
+\label{tab:validation}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/table3_validation}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{private/fig4_final_pipeline_stages.png}
+\caption{Örnek bir geliştirme görüntüsü (Seq~01 t036) üzerinde nihai pipeline'ın aşama aşama çıktıları: orijinal, histogram
+eşitleme, adaptif Gauss eşik ($b=151$, $c=0.05$), açma ($r=3$), delik doldurma, mesafe dönüşümü + watershed (md=25) ve min.\ alan
+100~px ile sayım. Alt satır temas eden çekirdeklerin bulunduğu bölgeyi büyütür.}
+\label{fig:stages}
+\end{figure*}
+
+% =============================================================================
+\section{BAĞIMSIZ TEST SONUÇLARI}
+% =============================================================================
+\subsection{Kilit prosedürü}
+Doğrulamadan sonra nihai pipeline ve baseline \texttt{final\_pipeline.json}'a yazılmış, 15 test karesinin tahminleri referanslar
+okunmadan \texttt{test\_predictions\_locked.csv}'ye kaydedilmiş ve algoritma kaynak kodunun da SHA-256 özetini içeren manifestle
+birlikte \emph{ayrı} bir commit ile kilitlenmiştir. Değerlendirme betiği önce bu özetleri ve git durumunu doğrulamış, ardından Seq~02
+referanslarını okumuştur. Kilitli tahminler değiştirilmemiş; pipeline yeniden çalıştırıldığında 30/30 tahminin birebir aynı çıktığı
+doğrulanmıştır.
+
+\subsection{Sayım performansı}
+\tabref{tab:testframes} kare bazında sonuçları, \tabref{tab:testsummary} özet metrikleri verir. Nihai pipeline MAE'yi
+\BLTestMAE'ten \FPTestMAE'e (\%40), RMSE'yi \BLTestRMSE'den \FPTestRMSE'e düşürmüş, tam doğru sayım oranını
+\BLTestExact'dan \FPTestExact'e çıkarmıştır. Nesne düzeyinde de nihai pipeline daha iyidir (F1 0.77'ye karşı 0.62, duyarlılık
+0.83'e karşı 0.64). Buna karşın nihai pipeline 15 karenin 13'ünde fazla saymış (Bias~\FPTestBias), baseline ise B1--B2'de eksik,
+B3'te büyük ölçüde fazla sayarak işaret değiştiren, kararsız bir hata göstermiştir (Bias~\BLTestBias{} bu telafiden dolayı küçük
+görünmektedir).
+
+\begin{table}[!t]
+\caption{On beş test karesine ait gerçek ve tahmin edilen hücre sayıları}
+\label{tab:testframes}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/table4_test_frames}
+\end{table}
+
+\begin{table}[!t]
+\caption{Baseline ve nihai pipeline'ın test performans metrikleri}
+\label{tab:testsummary}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/table5_test_summary}
+\end{table}
+
+\subsection{Doğrulama ile karşılaştırma ve hata örnekleri}
+Nihai pipeline'ın MAE'si doğrulamada \FPValMAE{} iken testte \FPTestMAE'tür (Ek \figref{fig:generalization}). Hata
+analizinde 15 test karesinde 66 kaçırma, 106 parçalanma ve 26 gürültü kaynaklı fazla nesne bulunmuş, birleşme hiç
+gözlenmemiştir. Başarılı örnekte (\figref{fig:examples}, t00\SuccessFrame) sayı doğru olmakla birlikte bu doğruluk kısmen 3
+kaçırmanın 3 parçalanma ile telafisinden kaynaklanmaktadır. Hatalı örnekte (t0\FailureFrame, +9) sönük ve dokulu çekirdeklerin
+adaptif eşikle çok sayıda küçük parçaya ayrılması fazla sayıma yol açmıştır. Zorlayıcı örnekte (t0\ChallengeFrame) baseline,
+düşük Otsu eşiği nedeniyle gürültüyü nesne sayarak +12 hata yaparken nihai pipeline +4 hata yapmıştır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{charts/fig5_temporal_counts.pdf}
+\caption{Üç test bloğu (Seq~02; B1: t3--7, B2: t30--34, B3: t45--49) için gerçek (TRA), baseline ve nihai pipeline hücre
+sayılarının zamansal değişimi. Başlıklarda blok bazında MAE verilmiştir.}
+\label{fig:temporal}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{private/fig6_success_failure_examples.png}
+\caption{Başarılı (t00\SuccessFrame), hatalı (t0\FailureFrame) ve zorlayıcı (t0\ChallengeFrame) test sayım örneklerinin
+karşılaştırılması; üst satır nihai pipeline, alt satır baseline. Renkli bölgeler tahmin nesneleri, beyaz konturlar TRA referansları,
+yeşil daireler bulunan, kırmızı çarpılar kaçırılan hücrelerdir.}
+\label{fig:examples}
+\end{figure*}
+
+\subsection{Zamansal analiz}
+\figref{fig:temporal}, üç bloğu ayrı zamansal segmentler olarak gösterir. B1'de gerçek sayı 24--25 arasında sabittir; nihai
+pipeline bu kararlılığı izler (MAE 1.4, iki karede tam doğru), baseline ise sönük hücreleri kaçırarak 16--22 arasında dalgalanır.
+B2'de gerçek sayı 25'te sabitken nihai tahmin 26$\rightarrow$34 arasında yükselir; ardışık karelerde $+5$'e varan sıçramalar
+biyolojik değil, parçalanma kaynaklıdır. Baseline'da t33$\rightarrow$t34 geçişindeki +13'lük sıçrama, görüntüye özgü Otsu eşiğinin o karede
+düşük kalıp gürültü kümelerini nesne saymasıyla uyumludur (\figref{fig:examples}'deki zorlayıcı örneğe benzer). B3'te gerçek sayı bölünmelerle 26$\rightarrow$30'a çıkar; nihai pipeline artış eğilimini
+yakalasa da sistematik olarak +4--9 fazladır, baseline 32--45 arasında düzensizdir. Ardışık değişimlerin gerçek değişimlerden
+ortalama sapması nihai pipeline için 1.75/3.00/2.25, baseline için 2.50/4.25/8.25'tir (B1/B2/B3); nihai pipeline zamansal olarak
+daha tutarlıdır.
+
+% =============================================================================
+\section{TARTIŞMA VE SONUÇ}
+% =============================================================================
+\textbf{Başlıca bulgular.} (1) Yoğunluk dönüşümleri arasında histogram eşitleme, sönük çekirdekleri kazandırarak en büyük ölçülebilir
+iyileşmeyi sağlamıştır (dev MAE 9.90$\rightarrow$3.70). (2) HE sonrasında yumuşatma filtreleri ve büyük kerneller hatayı artırmış,
+medyan filtre ise gürültüyü lekelere çevirerek başarısız olmuştur; gürültü bastırmada morfolojik açma daha etkilidir. (3) Adaptif
+Gauss eşikleme global eşiklerden daha başarılıdır; HE sonrasında Otsu/Triangle/Li aynı maskeye yakınsamıştır. (4) Morfolojide
+işlem sırası ve yapılandırma elemanı boyutu kritik olup açma ($r=3$) önce gelmelidir; kapama/genişleme gürültüyü kaynaştırır.
+(5) Ölçülebilir iyileşmeyi HE, filtrenin kaldırılması, adaptif eşik ve açma sağlamıştır; watershed ve min.\ alanın katkısı küçüktür.
+
+\textbf{Genelleme.} Doğrulamada başarılı olan yöntem testte de baseline'dan iyi sonuç vermiş, ancak hatası yaklaşık dört kat
+artmıştır. Bunun temel nedeni Seq~02'nin Seq~01'e göre yaklaşık iki kat daha karanlık olmasıdır: HE ve sabit $c$ ofsetli adaptif
+eşik, düşük sinyalde çekirdek içi dokuyu ve gürültüyü ayrı nesneler olarak ön plana çıkarmıştır. Geliştirme ve doğrulama kümelerinin
+yalnızca Seq~01'den gelmesi bu alan kaymasının seçim sırasında görülmesini engellemiştir; yönerge gereği test verisi parametre
+ayarında kullanılmadığından bu durum dürüstçe raporlanmıştır.
+
+\textbf{Avantajlar ve sınırlamalar.} Seçilen yöntem tamamen otomatik, eğitim gerektirmeyen, yorumlanabilir ve görüntü başına
+$\approx$0.65~s'de çalışan bir zincirdir; baseline'a göre testte hem sayım hem nesne düzeyinde daha iyidir. Sınırlamaları: (i) sayım
+temelli seçim, kaçırma ve parçalanma hatalarının birbirini telafi etmesini ödüllendirebilir; (ii) parametreler (blok 151~px,
+md=25, min.\ alan 100~px) GOWT1 çekirdek boyutuna bağlıdır; (iii) HE'nin etkinliği sıfır baskın arka plana (kamera ofsetine)
+dayanır, farklı edinim koşullarında davranışı değişebilir; (iv) yoğun ve üst üste binen hücreler, faz kontrast gibi başka
+modaliteler veya farklı büyütmeler için yöntem yeniden ayarlanmalıdır.
+
+\textbf{Hatalı sayımların nedenleri.} Test hatalarının \%54'ü parçalanma (dokulu ve sönük çekirdeklerin birden çok bileşene
+ayrılması), \%33'ü kaçırma (çok sönük çekirdekler), \%13'ü gürültü kaynaklı nesnelerdir; mitoz sırasındaki küçük hücreler ve
+yakın çekirdekler ek belirsizlik yaratmaktadır.
+
+\textbf{Geliştirilebilecek yönler.} Parlaklığa duyarsız normalizasyon (ör.\ arka plan gürültüsüne göre ölçeklenen ofset), histerezis
+eşikleme, yoğunluk tabanlı işaretçilerle watershed, çekirdek boyutuna göre ölçeklenen parametreler, sayım yanında nesne düzeyi
+F1'in de seçim ölçütüne katılması ve ardışık kareler arasında zamansal yumuşatma hatayı azaltabilir.
+
+\textbf{Sonuç.} Sistematik ve kontrollü deneylerle seçilen klasik pipeline, bağımsız testte baseline'a göre MAE'yi \%40 azaltmış
+ve zamansal olarak daha tutarlı sayımlar üretmiştir. Bulunan alan kayması, klasik yöntemlerde ön işleme adımlarının veri
+dağılımına duyarlılığını ve doğrulama kümesinin temsil gücünün önemini göstermektedir.
+
+% =============================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{ulman2017} V.~Ulman \emph{et al.}, ``An objective comparison of cell-tracking algorithms,'' \emph{Nature Methods}, vol.~14, no.~12, pp.~1141--1152, 2017.
+\bibitem{maska2023} M.~Maška \emph{et al.}, ``The Cell Tracking Challenge: 10 years of objective benchmarking,'' \emph{Nature Methods}, vol.~20, pp.~1010--1020, 2023.
+\bibitem{otsu1979} N.~Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Syst., Man, Cybern.}, vol.~9, no.~1, pp.~62--66, 1979.
+\bibitem{pizer1987} S.~M.~Pizer \emph{et al.}, ``Adaptive histogram equalization and its variations,'' \emph{Comput. Vis. Graph. Image Process.}, vol.~39, no.~3, pp.~355--368, 1987.
+\bibitem{zuiderveld1994} K.~Zuiderveld, ``Contrast limited adaptive histogram equalization,'' in \emph{Graphics Gems IV}, Academic Press, 1994, pp.~474--485.
+\bibitem{gonzalez2018} R.~C.~Gonzalez and R.~E.~Woods, \emph{Digital Image Processing}, 4th~ed. Pearson, 2018.
+\bibitem{tomasi1998} C.~Tomasi and R.~Manduchi, ``Bilateral filtering for gray and color images,'' in \emph{Proc. ICCV}, 1998, pp.~839--846.
+\bibitem{zack1977} G.~W.~Zack, W.~E.~Rogers, and S.~A.~Latt, ``Automatic measurement of sister chromatid exchange frequency,'' \emph{J. Histochem. Cytochem.}, vol.~25, no.~7, pp.~741--753, 1977.
+\bibitem{li1993} C.~H.~Li and C.~K.~Lee, ``Minimum cross entropy thresholding,'' \emph{Pattern Recognit.}, vol.~26, no.~4, pp.~617--625, 1993.
+\bibitem{sezgin2004} M.~Sezgin and B.~Sankur, ``Survey over image thresholding techniques and quantitative performance evaluation,'' \emph{J. Electron. Imaging}, vol.~13, no.~1, pp.~146--165, 2004.
+\bibitem{soille2003} P.~Soille, \emph{Morphological Image Analysis: Principles and Applications}, 2nd~ed. Springer, 2003.
+\bibitem{vincent1991} L.~Vincent and P.~Soille, ``Watersheds in digital spaces: An efficient algorithm based on immersion simulations,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~13, no.~6, pp.~583--598, 1991.
+\bibitem{malpica1997} N.~Malpica \emph{et al.}, ``Applying watershed algorithms to the segmentation of clustered nuclei,'' \emph{Cytometry}, vol.~28, no.~4, pp.~289--297, 1997.
+\bibitem{meijering2012} E.~Meijering, ``Cell segmentation: 50 years down the road,'' \emph{IEEE Signal Process. Mag.}, vol.~29, no.~5, pp.~140--145, 2012.
+\bibitem{vanderwalt2014} S.~van~der~Walt \emph{et al.}, ``scikit-image: Image processing in Python,'' \emph{PeerJ}, vol.~2, e453, 2014.
+\bibitem{bradski2000} G.~Bradski, ``The OpenCV library,'' \emph{Dr. Dobb's J. Softw. Tools}, 2000.
+\bibitem{harris2020} C.~R.~Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol.~585, pp.~357--362, 2020.
+\bibitem{virtanen2020} P.~Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol.~17, pp.~261--272, 2020.
+\bibitem{hunter2007} J.~D.~Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Comput. Sci. Eng.}, vol.~9, no.~3, pp.~90--95, 2007.
+\bibitem{ctcdata} Cell Tracking Challenge, ``Fluo-N2DH-GOWT1 training dataset,'' [Online]. Available: \url{https://celltrackingchallenge.net/2d-datasets/}
+\end{thebibliography}
+
+% =============================================================================
+\clearpage
+\appendices
+\section{EK GRAFİKLER, LOG/TRACE GÖRSELLERİ VE TEKRARLANABİLİRLİK}
+Bu ekteki grafikler, deneyler sırasında otomatik olarak kaydedilen CSV sonuçlarından ve log/trace dosyalarından
+(\texttt{logs/runs/<zaman>\_<adım>/\{run.log, events.jsonl, trace.jsonl, meta.json\}}, dizin: \texttt{logs/runs\_index.csv})
+üretilmiştir. Hangi log/trace kaynağının hangi grafiğe dönüştüğü depodaki \texttt{docs/LOG\_GORSEL\_ESLEME.md} dosyasında
+listelenmiştir; etkileşimli log paneli \texttt{figures/charts/dashboard.html}'dedir. Uygulamalar \texttt{main.ipynb} ve
+\texttt{scripts/} altındaki numaralı betiklerle (\texttt{s00}--\texttt{s10}) baştan sona yeniden üretilebilir; yazılım
+sürümleri \texttt{requirements.txt} ve her koşunun \texttt{meta.json} dosyasında kayıtlıdır~\cite{harris2020,virtanen2020,vanderwalt2014,bradski2000,hunter2007}.
+
+\begin{table}[!h]
+\caption{Nihai pipeline'ın sabitlenmiş tüm adımları ve parametreleri}
+\label{tab:params}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/table_final_params}
+\end{table}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\columnwidth]{charts/selection_timeline.pdf}
+\caption{Seed \Seed{} ile seçilen geliştirme, doğrulama ve test karelerinin zaman çizelgesi (\texttt{selected\_frames.csv}).}
+\label{fig:seltime}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{charts/eda_intensity_timeline.pdf}\hfill
+\includegraphics[width=0.25\textwidth]{charts/eda_histograms.pdf}\hfill
+\includegraphics[width=0.25\textwidth]{charts/eda_seq01_counts.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{charts/eda_cell_morphology.pdf}
+\caption{Ön inceleme: kare başına ortalama yoğunluk, 99. persentil ve Otsu eşiği (Seq~01 ve Seq~02), ortalama histogramlar,
+Seq~01 TRA sayım zaman çizelgesi ve Seq~01 SEG çekirdeklerinin alan, parlaklık ve eksantriklik dağılımları
+(\texttt{results/eda/}).}
+\label{fig:eda}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{charts/parameter_sweeps.pdf}
+\caption{Geliştirme kümesinde 12 parametre taraması: her panelde Count MAE (mavi) ve Bias (kesikli); halka seçilen değeri gösterir
+(\texttt{results/sweeps/*.csv}).}
+\label{fig:sweeps}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{charts/experiments_mae_bar.pdf}\\[2pt]
+\includegraphics[width=0.62\textwidth]{charts/experiments_bias_f1.pdf}\hfill
+\includegraphics[width=0.36\textwidth]{charts/experiments_error_types.pdf}
+\caption{Deney sonuçlarının görselleştirilmesi (\texttt{experiments.csv}): aşama renkli Count MAE ($\star$ aşamada seçilen), Bias--MAE
+ve nesne düzeyi F1--MAE ilişkisi, aşama en iyilerinin hata türleri (kaçırma, birleşme, parçalanma, gürültü).}
+\label{fig:expcharts}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{private/dev_review/dev_all_final.png}
+\caption{Tüm geliştirme görüntülerinin görsel incelemesi (\S10.6): nihai pipeline etiketleri, TRA referans merkezleri
+(yeşil: bulunan, kırmızı: kaçırılan). Kare başına baseline/nihai karşılaştırmalı panolar \texttt{figures/private/dev\_review/}
+altındadır; sönük çekirdeklerin sistematik olarak kaçırıldığı ve dokulu çekirdeklerin parçalandığı görülmektedir.}
+\label{fig:devreview}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{charts/experiments_error_heatmap.pdf}
+\caption{Deney $\times$ geliştirme karesi işaretli sayım hatası ısı haritası (\texttt{results/experiments/per\_image.csv}).}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.66\textwidth]{charts/validation_comparison.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{charts/validation_per_image.pdf}\\[2pt]
+\includegraphics[width=0.33\textwidth]{charts/generalization_mae.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{charts/test_scatter.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{charts/test_error_types.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{charts/test_summary_metrics.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{charts/temporal_deltas.pdf}
+\caption{Doğrulama ve test analizleri: adayların doğrulama MAE/RMSE/süre karşılaştırması ve kare bazında hataları; kümeler arası
+MAE (genelleme); test gerçek--tahmin saçılımı; test hata türleri; özet metrikler ve bloklarda ardışık sayım değişimleri
+(\texttt{validation\_results.csv}, \texttt{test\_results.csv}, \texttt{results/test/}).}
+\label{fig:generalization}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.33\textwidth]{charts/log_step_timing.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{charts/log_object_flow.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{charts/log_test_step_time.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{charts/log_runs_timeline.pdf}
+\caption{Log ve trace görselleştirmeleri: işlem adımı süre dağılımları (s05 \texttt{trace.jsonl}), nihai pipeline adımları boyunca
+bileşen/nesne sayısı akışı ve test karesi başına adım süreleri (s07 \texttt{trace.jsonl}), tüm koşuların zaman çizelgesi
+(\texttt{logs/runs\_index.csv}; kırmızı çubuk düzeltilen hatalı koşudur).}
+\label{fig:logs}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{charts/console_s02_selection.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{charts/console_s06_validation.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{charts/console_s08_test.pdf}
+\caption{Kod çalıştırma çıktıları: seçim (s02), doğrulama ve nihai seçim (s06), kilit doğrulaması ve test metrikleri (s08)
+adımlarının gerçek \texttt{run.log} kayıtları.}
+\label{fig:console}
+\end{figure*}
+
+\end{document}
