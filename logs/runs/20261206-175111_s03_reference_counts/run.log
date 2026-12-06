@@ -1,0 +1,18 @@
+2026-12-06 17:51:12 | INFO    | Koşu başladı: 20261206-175111_s03_reference_counts (seed=31027, commit=a2c4a8e)
+2026-12-06 17:51:12 | INFO    |       group  frame  ref_count  min_marker_area
+development      0         23             1125
+development      4         23             1062
+development     36         24              935
+development     37         24              962
+development     42         24              891
+development     46         24              726
+development     47         25              621
+development     50         23              437
+development     79         20             1277
+development     80         20             1245
+ validation     16         23              145
+ validation     25         24              415
+ validation     57         21             1005
+ validation     72         21              889
+ validation     91         20             1040
+2026-12-06 17:51:21 | INFO    | Koşu bitti: durum=ok, süre=9.60 s, olay=19, iz=0
