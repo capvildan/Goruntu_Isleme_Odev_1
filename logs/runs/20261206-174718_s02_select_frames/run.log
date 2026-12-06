@@ -1,0 +1,4 @@
+2026-12-06 17:47:19 | INFO    | Koşu başladı: 20261206-174718_s02_select_frames (seed=31027, commit=08f1d86)
+2026-12-06 17:47:19 | INFO    | selected_frames.csv yazıldı
+2026-12-06 17:47:19 | INFO    | {"seed": 31027, "validation": [16, 25, 57, 72, 91], "development": [0, 4, 36, 37, 42, 46, 47, 50, 79, 80], "test_blocks": [[3, 4, 5, 6, 7], [30, 31, 32, 33, 34], [45, 46, 47, 48, 49]], "attempts": {"dev_val": 1, "test": 1}, "n_rejected": 0}
+2026-12-06 17:47:19 | INFO    | Koşu bitti: durum=ok, süre=0.99 s, olay=4, iz=0

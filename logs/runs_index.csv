@@ -1,0 +1,4 @@
+run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
+20261206-174536_s00_download,s00_download,2026-12-06T17:45:36,4.115,ok,08f1d86,9,0,31027
+20261206-174553_s01_eda,s01_eda,2026-12-06T17:45:53,21.434,ok,08f1d86,6,184,31027
+20261206-174718_s02_select_frames,s02_select_frames,2026-12-06T17:47:18,0.993,ok,08f1d86,4,0,31027
