@@ -1,6 +1,8 @@
 {
   "student_name": "Vildan ÇAP",
   "student_number": "29001",
+  "university": "Üsküdar Üniversitesi",
+  "program": "Yapay Zeka Mühendisliği Yüksek Lisans Programı",
   "seed_formula": "last5(student_number) + 2026",
   "seed": 31027,
   "dataset": {

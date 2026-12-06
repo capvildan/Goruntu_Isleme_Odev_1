@@ -1,6 +1,6 @@
 # Klasik Görüntü İşleme ile Mikroskobik Görüntülerde Hücre Segmentasyonu, Sayımı ve Zamansal Analizi
 
-Görüntü İşleme dersi yüksek lisans ara sınav projesi — **Vildan ÇAP** (öğrenci no 29001).
+Görüntü İşleme dersi yüksek lisans ara sınav projesi — **Vildan ÇAP** (öğrenci no 29001), Üsküdar Üniversitesi, Yapay Zeka Mühendisliği Yüksek Lisans Programı.
 
 Repository: <https://github.com/capvildan/Goruntu_Isleme_Odev_1>
 
