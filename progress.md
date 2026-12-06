@@ -57,4 +57,7 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 ### 19:15 — F11 Son review
 - Notebook uçtan uca (nbconvert) hatasız; pytest 35/35; s04/s05/s06 doğrulama modlarında kayıtlı sonuçlar birebir yeniden üretildi.
 - reviewer.md tüm maddeler kontrol edildi (sonuç tablosu dosyada). Açık: raporda bölüm adı (yer tutucu), GitHub push (kullanıcı).
-- Rapor PDF'i veri görüntüsü içerdiğinden git dışı (report/main.pdf); kaynak main.tex ve otomatik tablolar repoda.
+- Rapor kaynağı main.tex ve otomatik tablolar repoda.
+
+### 19:20 — Rapor PDF'inin repoya eklenmesi
+- Kullanıcı kararıyla `report/main.pdf` .gitignore'dan çıkarılıp versiyon kontrolüne eklendi. §18.5 yalnız orijinal görüntüleri, referans maskeleri ve kopyalarını açıkça yasaklıyor; PDF için doğrudan yasak yok. Veri görüntüsü içeren tekil şekil dosyaları (`figures/private/`) ve veri seti git dışında kalmaya devam ediyor.
