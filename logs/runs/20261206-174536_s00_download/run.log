@@ -1,0 +1,10 @@
+2026-12-06 17:45:40 | INFO    | Koşu başladı: 20261206-174536_s00_download (seed=31027, commit=08f1d86)
+2026-12-06 17:45:40 | INFO    | Veri mevcut: C:\Users\sinanduman\Desktop\Vildan Görüntü İşleme\data\Fluo-N2DH-GOWT1
+2026-12-06 17:45:40 | INFO    | Arşiv SHA-256: 1a7bd9a7d1d10c4122c7782427b437246fb69cc3322a975485c04e206f64fc2c
+2026-12-06 17:45:40 | INFO    | 01         -> var (92 tif)
+2026-12-06 17:45:40 | INFO    | 02         -> var (92 tif)
+2026-12-06 17:45:40 | INFO    | 01_GT/TRA  -> var (92 tif)
+2026-12-06 17:45:40 | INFO    | 02_GT/TRA  -> var (92 tif)
+2026-12-06 17:45:40 | INFO    | 01_GT/SEG  -> var (30 tif)
+2026-12-06 17:45:40 | INFO    | 02_GT/SEG  -> var (20 tif)
+2026-12-06 17:45:40 | INFO    | Koşu bitti: durum=ok, süre=4.11 s, olay=9, iz=0
