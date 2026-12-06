@@ -152,12 +152,12 @@ Durum: ✅ tamam · ⏳ kullanıcı adımı (yönerge gereği ama teknik olarak 
 | 18.5 Notebook'ta görüntü çıktısı yok | ✅ | `main.ipynb` çıktısız (0 çıktı) |
 | Repo bağlantısı / push | ⏳ | kullanıcı uygun ağa geçince yapacak |
 
-Not (§18.5): Kullanıcı kararıyla `report/main.pdf` repoya eklendi. Yönerge PDF'i açıkça yasaklamıyor; ancak "orijinal görüntüler üzerinde oluşturulan örnek görseller teknik raporda ve dersin özel teslim ortamında sunulacaktır" ifadesi nedeniyle, PDF içindeki veri görüntülü şekiller (Şekil 2–4, 6, 11) GitHub'da da görünür olacaktır. Tekil görüntü dosyaları repoda değildir.
+Not (§18.5): Rapor PDF'i veri görüntülerinden üretilmiş şekiller (Şekil 2–4, 6, 11) içerdiği için yönergeye uygun olarak repoya eklenmez; PDF dersin özel teslim ortamında teslim edilir. Daha önce yerelde eklenen PDF, push öncesi git geçmişinden de çıkarıldı.
 
 ## §19 Teslim
 | Beklenti | Durum | Kanıt |
 |---|---|---|
-| 1 Teknik rapor (PDF) | ✅ | `report/main.pdf` |
+| 1 Teknik rapor (PDF) | ✅ | `report/main.pdf` (yerelde; özel teslim ortamına yüklenecek, repoda yalnız `main.tex` ve otomatik tablolar) |
 | 2 GitHub repository bağlantısı | ⏳ | push sonrası kullanıcı |
 | 3 Notebook repo üzerinden erişilebilir | ✅ | `main.ipynb` (push sonrası) |
 | 4 Deneysel sonuçlar CSV | ✅ | kökteki 6 CSV + `results/` |

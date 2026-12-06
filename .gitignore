@@ -33,3 +33,7 @@ report/*.blg
 
 # LaTeX ara çıktısı
 report/*.xdv
+
+# Derlenmiş rapor PDF'i veri seti görüntülerinden üretilmiş şekiller içerir; yönerge §18.5 gereği
+# bu görseller yalnız raporda ve dersin özel teslim ortamında sunulur -> GitHub'a yüklenmez
+report/main.pdf

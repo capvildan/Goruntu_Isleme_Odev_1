@@ -70,3 +70,7 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 - `docs/YONERGE_UYUM_KONTROLU.md`: her başlık için kanıtlı uyum tablosu.
 - Düzeltmeler: Tablo 3–5 sütun adları yönergedeki adlarla birebir yapıldı (Validation MAE/RMSE, Ortalama süre, Gerçek sayı, Baseline tahmini, Nihai tahmin, Baseline/Nihai mutlak hata, Exact-count Accuracy); ekteki dört şekil (deney grafikleri, ısı haritası, log/trace, konsol) metinde anılmıyordu → 'Ek şekillerin yorumu' paragrafı eklendi; README'ye yazılım sürümleri tablosu; Tablo 4 taşması ve kilit paragrafındaki boşluk düzeltildi.
 - Açık: GitHub push/bağlantı (kullanıcı uygun ağa geçince).
+
+### 19:45 — PDF'in repodan çıkarılması ve GitHub hazırlığı
+- Kullanıcı 'yönergede ne isteniyorsa' dedi: §18.5 gereği veri görüntülü şekiller içeren `report/main.pdf` repodan çıkarıldı; henüz push edilmemiş son üç commit'ten de `git filter-branch` ile silindi (kilit ve değerlendirme commit'leri değişmedi). Yerel yedek dal: `backup/pdf-oncesi-yedek` (push edilmez).
+- Depo: capvildan/Goruntu-Isleme-Odev-1 (public, kullanıcı isteği).
