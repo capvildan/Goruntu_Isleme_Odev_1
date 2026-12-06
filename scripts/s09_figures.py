@@ -154,7 +154,9 @@ def fig2_intensity(dev_frame, hm_key, crop):
         h.set_xlabel("yoğunluk", fontsize=6)
     fig.suptitle(f"Seq 01 t{dev_frame:03d} (dev) — yoğunluk dönüşümleri (üst: aynı kırpılmış bölge) ve histogramları (alt, log)",
                  fontsize=7.5, x=0.01, ha="left", y=1.0)
-    fig.tight_layout(pad=0.3, w_pad=0.25, h_pad=0.4)
+    for k in range(6):
+        axes[1, k].set_xticklabels(["0", "0.5", "1"])
+    fig.tight_layout(pad=0.3, w_pad=0.9, h_pad=0.4)
     viz.save(fig, P / "fig2_intensity_transforms")
 
 
@@ -194,8 +196,8 @@ def fig3_seg_morph(dev_frame, A_spec, crop, exp):
     fig, axes = plt.subplots(2, 6, figsize=(7.16, 3.0))
     for k, (n, m) in enumerate(segs):
         axes[0, k].imshow(m[crop], cmap="gray", vmin=0, vmax=1); axes[0, k].set_title(f"{n}", fontsize=6.2, loc="center")
-    axes[0, 4].imshow(viz.label_overlay(img, ccl)[crop]); axes[0, 4].set_title(f"Açma r=3 + DD + CCL\nmin alan 100: {len(np.unique(ccl[crop]))-1} nesne (kırpıntı)", fontsize=6.2, loc="center")
-    axes[0, 5].imshow(viz.label_overlay(img, wsl)[crop]); axes[0, 5].set_title(f"DT+watershed md={md}\nmin alan 100: {len(np.unique(wsl[crop]))-1} nesne (kırpıntı)", fontsize=6.2, loc="center")
+    axes[0, 4].imshow(viz.label_overlay(img, ccl)[crop]); axes[0, 4].set_title(f"Açma r=3+DD+CCL\nmin alan 100: {len(np.unique(ccl[crop]))-1} nesne", fontsize=6.2, loc="center")
+    axes[0, 5].imshow(viz.label_overlay(img, wsl)[crop]); axes[0, 5].set_title(f"DT+watershed md={md}\nmin alan 100: {len(np.unique(wsl[crop]))-1} nesne", fontsize=6.2, loc="center")
     for k, (n, m) in enumerate(morphs):
         axes[1, k].imshow(m[crop], cmap="gray", vmin=0, vmax=1)
     for a in axes.ravel():
@@ -708,7 +710,10 @@ def tables(sel, exp, val, tr, summ, fp):
         name = r.Pipeline.replace(" (referans, aday değil)", r"$^{\dagger}$")
         lines.append(f"{tex_escape(name) if '$' not in name else name.replace('$^{\\dagger}$', '') + '$^{\\dagger}$'} & {fmt(r['Validation MAE'])} & {fmt(r['Validation RMSE'])} & "
                      f"{r['Validation Bias']:+.2f} & {r['Ortalama süre (ms)']:.0f} & {tex_escape(r['Seçim']) if r['Seçim'] != '-' else '--'} \\\\")
-    lines += [r"\bottomrule", r"\multicolumn{6}{@{}l}{\footnotesize $^{\dagger}$Baseline yalnız referans amaçlı; aday değildir.}", r"\end{tabular}"]
+    lines += [r"\bottomrule",
+              r"\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{\scriptsize A: HE + adaptif Gauss ($b$=151, $c$=0.05) + açma $r$=3 + delik doldurma"
+              r" + watershed (md=25) + min.\ alan 100; B: A, watershed yok (CCL); C: A, segmentasyon sabit eşik $t$=0.78."
+              r" $^{\dagger}$Baseline (Otsu + CCL, min.\ alan 50) yalnız referans amaçlıdır, aday değildir.}", r"\end{tabular}"]
     write_tex("table3_validation", "\n".join(lines))
 
     # Tablo 4

@@ -225,7 +225,7 @@ CLAHE (kırpma 0.01: 3.90) ve gamma ($\gamma$=0.3: 2.10) değerleri HE'nin hatas
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{private/fig2_intensity_transforms.png}
+\includegraphics[width=0.9\textwidth]{private/fig2_intensity_transforms.png}
 \caption{Orijinal görüntü ve farklı yoğunluk dönüşümlerinin sonuçları (Seq~01 t036, geliştirme). Üst satır aynı kırpılmış
 bölgeyi, alt satır tam görüntünün log ölçekli histogramını gösterir. HE, sıfır baskın histogramı ayrık düzeylere yayarak sönük
 çekirdekleri görünür kılar; histogram eşleme referansı yalnızca geliştirme kümesinden (t036) seçilmiştir.}
@@ -258,7 +258,7 @@ atamıştır. \figref{fig:segmorph} üst satırı yöntemlerin maskelerini aynı
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{private/fig3_segmentation_morphology.png}
+\includegraphics[width=0.9\textwidth]{private/fig3_segmentation_morphology.png}
 \caption{Farklı segmentasyon ve morfolojik işlem çıktılarının karşılaştırılması (Seq~01 t036, HE ön işlemesi). Üst: sabit eşik
 ($t=0.78$), Otsu, adaptif Gauss ($b=151$, $c=0.05$), K-ortalamalar ($k=3$) ve açma sonrası CCL ile mesafe dönüşümü + watershed
 (md=25) etiketleri. Alt: adaptif maske üzerinde morfoloji yok, erozyon/genişleme/açma/kapama ($r=3$) ve açma$\rightarrow$kapama.}
@@ -296,7 +296,9 @@ eşitlikte RMSE, süre, adım sayısı) gereği nihai pipeline olarak belirlenmi
 düşük RMSE'ye sahiptir. A'nın geliştirmedeki üstünlüğü (1.00) doğrulamada da korunmuştur; geliştirme--doğrulama farkının küçük
 olması aşırı uyumun sınırlı olduğunu gösterir. Baseline doğrulamada 2.40 MAE ile adayların gerisindedir. A, watershed nedeniyle
 B ve C'den 1.6--1.8 kat yavaştır (640~ms); bu süre çevrim dışı sayım için kabul edilebilir bulunmuştur.
-Seçilen bütün parametreler \figref{fig:flow}, \texttt{final\_pipeline.json} ve Ek \tabref{tab:params}'da açıkça verilmiştir.
+Seçilen parametrelerin tamamı şunlardır: HE (256 bin), filtre yok, adaptif Gauss eşik (blok $b=151$~px, ofset $c=0.05$),
+disk açma ($r=3$), delik doldurma, mesafe dönüşümü + watershed ($\sigma=2$ yumuşatma, \texttt{min\_distance}=25), 8-komşu CCL ve
+min.\ alan 100~px; baseline: Otsu, CCL, min.\ alan 50~px (\figref{fig:flow}, Ek \tabref{tab:params}, \texttt{final\_pipeline.json}).
 Bu noktada nihai pipeline ve baseline sabitlenmiştir. \figref{fig:stages}, nihai pipeline'ın aşama aşama çıktılarını aynı geliştirme
 karesinde gösterir: HE sönük çekirdekleri arka plandan ayırır, adaptif eşik çekirdeklerle birlikte yoğun bir gürültü maskesi üretir
 (test karelerinde medyan $\approx$33\,000 bileşen), $r=3$ açma bu gürültüyü temizler ($\approx$50 bileşen), watershed ve min.\ alan
@@ -313,7 +315,7 @@ parçaya ayrılmasından geldiği görülür. Bu, Bölüm~VI'da testte baskın �
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{private/fig4_final_pipeline_stages.png}
+\includegraphics[width=0.9\textwidth]{private/fig4_final_pipeline_stages.png}
 \caption{Örnek bir geliştirme görüntüsü (Seq~01 t036) üzerinde nihai pipeline'ın aşama aşama çıktıları: orijinal, histogram
 eşitleme, adaptif Gauss eşik ($b=151$, $c=0.05$), açma ($r=3$), delik doldurma, mesafe dönüşümü + watershed (md=25) ve min.\ alan
 100~px ile sayım. Alt satır temas eden çekirdeklerin bulunduğu bölgeyi büyütür.}
@@ -444,10 +446,15 @@ olduğundan faz kontrast gibi çekirdeği parlak göstermeyen modalitelere doğr
 hücrelerde mesafe dönüşümü tabanlı ayırmanın sınırları burada sınanmamıştır, çünkü bu veri setinde birleşme hatası oluşmamıştır.
 (v) Sayım temelli seçim, hataların birbirini telafi etmesini ödüllendirebilir; nesne düzeyi ölçütlerin de kullanılması gerekir.
 
+\textbf{Avantajlar ve sınırlamalar.} Seçilen yöntem eğitim gerektirmez, tamamen otomatik ve yorumlanabilirdir; her adımın etkisi
+ara çıktılarda izlenebilir (\figref{fig:stages}) ve testte baseline'dan hem sayım hem nesne düzeyinde daha iyidir. Sınırlamaları
+(S6, S8, S9) parlaklık değişimine duyarlılık, sönük çekirdeklerin kaçırılması ve parçalanma eğilimidir;
+ayrıca baseline'dan yaklaşık 12 kat yavaştır (648~ms'ye karşı 52~ms).
+
 \textbf{Geliştirilebilecek yönler ve sonuç.} Parlaklığa duyarsız normalizasyon, histerezis eşikleme, yoğunluk tabanlı
 işaretçili watershed, çekirdek boyutuna göre ölçeklenen parametreler, seçimde nesne düzeyi F1 ve zamansal yumuşatma hatayı
-azaltabilir. Kontrollü deneylerle seçilen klasik pipeline testte baseline'a göre MAE'yi \%40 azaltmış ve zamansal olarak daha
-tutarlı sayımlar üretmiştir; gözlenen alan kayması, ön işlemenin veri dağılımına duyarlılığını göstermektedir.
+azaltabilir. Seçilen pipeline testte baseline'a göre MAE'yi \%40 azaltmış ve zamansal olarak daha tutarlı sayımlar
+üretmiştir; alan kayması ise ön işlemenin veri dağılımına duyarlılığını göstermektedir.
 
 % =============================================================================
 \begin{thebibliography}{99}

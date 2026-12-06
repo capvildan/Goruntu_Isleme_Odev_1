@@ -87,3 +87,7 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 ### 20:15 — §17 zorunlu tablo/şekil kontrolü
 - 5 tablo ve 6 şekil güncel PDF'te yönerge numaralarıyla mevcut; hepsi metinde anılıyor.
 - Düzeltmeler: Şekil 3 CCL/watershed panel başlıklarına açma r=3, DD, min alan 100; Şekil 5 göstergesine yöntem+parametre; Şekil 6 panel başlıklarına her iki yöntemin tüm parametreleri; Şekil 5–6 alt yazılarına parametreler; Şekil 4 ve Tablo 1 için metinde yorum paragrafları. Gövde 8 sayfa sınırında tutmak için §VI-C ve sonuç paragrafı kısaltıldı, Şekil 6 genişliği küçültüldü.
+
+### 20:25 — §16 bölüm yapısı kontrolü
+- 16.1–16.8 alt maddeleri raporda bölüm/sayfa ile eşleştirildi.
+- Güçlendirmeler: 3 adayın tanımı Tablo 3 notuna; seçilen tüm parametreler §V metnine (Şekil 1/Tablo 6'ya ek); §VII'ye 'Avantajlar ve sınırlamalar' paragrafı (önceki düzenlemede kaybolmuştu). Şekil 2 eksen etiketi çakışması ve Şekil 3 başlık çakışması giderildi; gövde 8 sayfada tutuldu.
