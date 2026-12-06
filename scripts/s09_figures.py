@@ -210,6 +210,33 @@ def fig3_seg_morph(dev_frame, A_spec, crop, exp):
 
 
 # =============================================================================
+# Ek şekil — filtre karşılaştırması (aynı kare, deney tanımları birebir)
+# =============================================================================
+def fig_filters(dev_frame, crop, ref_count):
+    specs = json.load(open(config.RESULTS_DIR / "experiments" / "specs.json", encoding="utf-8"))
+    exp = pd.read_csv(config.EXPERIMENTS_CSV).set_index("Deney ID")
+    ids = ["E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15"]
+    names = {"E07": "Filtre yok", "E08": "Gauss 3×3", "E09": "Gauss 5×5", "E10": "Gauss 9×9", "E11": "Medyan 3×3",
+             "E12": "Medyan 5×5", "E13": "Bilateral\nd=9", "E14": "Laplace\nkeskinleştirme", "E15": "Gauss 5\n+ USM"}
+    img = cached_image("01", dev_frame)
+    fig, axes = plt.subplots(2, len(ids), figsize=(7.16, 2.9))
+    for k, eid in enumerate(ids):
+        res = run_pipeline(specs[eid], img, keep=True)
+        filt = [x for s, op, x in res["intermediates"] if op.kind == "filter"][-1]
+        axes[0, k].imshow(filt[crop], cmap="gray", vmin=0, vmax=1)
+        axes[0, k].set_title(f"{eid}\n{names[eid]}" if "\n" not in names[eid] else f"{eid}: {names[eid]}", fontsize=5.3, loc="center")
+        axes[1, k].imshow(viz.label_overlay(img, res["labels"])[crop])
+        axes[1, k].set_title(f"sayım {res['count']} / ref {ref_count}\ndev MAE {exp.loc[eid, 'Count MAE']:.2f}", fontsize=5.4, loc="center")
+        for a in axes[:, k]:
+            a.axis("off")
+    fig.suptitle(f"Filtre karşılaştırması — Seq 01 t{dev_frame:03d} (dev), HE sonrası. Üst: filtrelenmiş görüntü (kırpıntı);\n"
+                 "alt: aynı deney konfigürasyonunun sayım çıktısı (Otsu, açma r=3, delik doldurma, CCL, min alan 100)",
+                 fontsize=6.4, x=0.01, ha="left", y=0.995)
+    fig.subplots_adjust(left=0.005, right=0.995, bottom=0.01, top=0.78, wspace=0.04, hspace=0.42)
+    viz.save(fig, P / "fig_filter_comparison")
+
+
+# =============================================================================
 # Şekil 4 — nihai pipeline aşama aşama
 # =============================================================================
 def fig4_stages(dev_frame, final_spec, crop, ref_count):
@@ -756,6 +783,7 @@ def main() -> None:
         fig2_intensity(dev_frame, hm, crop)
         fig3_seg_morph(dev_frame, cands["candidates"][0], crop, exp)
         fig4_stages(dev_frame, fp["final_pipeline"], crop, int(dev_refs.set_index("frame").loc[dev_frame, "ref_count"]))
+        fig_filters(dev_frame, crop, int(dev_refs.set_index("frame").loc[dev_frame, "ref_count"]))
         chart_experiments(exp); chart_heatmap(per_image, exp); chart_sweeps(); chart_validation(val)
         run.info("Deney/doğrulama şekilleri üretildi")
 

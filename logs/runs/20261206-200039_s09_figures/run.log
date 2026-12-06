@@ -1,0 +1,4 @@
+2026-12-06 20:00:39 | INFO    | Koşu başladı: 20261206-200039_s09_figures (seed=31027, commit=4496f60)
+2026-12-06 20:01:08 | INFO    | Deney/doğrulama şekilleri üretildi
+2026-12-06 20:01:26 | INFO    | Tüm şekiller ve tablolar üretildi
+2026-12-06 20:01:26 | INFO    | Koşu bitti: durum=ok, süre=47.76 s, olay=40, iz=0

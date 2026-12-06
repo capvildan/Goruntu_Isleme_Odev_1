@@ -77,3 +77,9 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 
 ### 19:55 — Kurum bilgisi
 - Yazar bloğu: Yapay Zeka Mühendisliği Yüksek Lisans Programı, Üsküdar Üniversitesi (kullanıcıdan). README ve config/project.json güncellendi; PDF yeniden derlendi.
+
+### 20:05 — §15 tartışma soruları kontrolü
+- Rapordaki tüm sayısal iddialar experiments.csv, sweep, doğrulama ve test CSV'lerine karşı kontrol edildi. Düzeltilenler: kontrast germe açıklaması (yanlış mekanizma), histogram eşleme gerekçesi (dayanaksız), CLAHE/gamma tarama ifadesi (belirsiz), Gauss/medyan/bilateral/Laplace açıklamaları nesne düzeyi verilerle değiştirildi (Laplace 'parçalama' değil 'kaçırma'), adaptif eşik 'dar arka planı korur' iddiası kaldırıldı ve F1 düşüşü eklendi, b=51'in fazla sayım olduğu düzeltildi.
+- §VII, §15'in dokuz sorusuna numaralı cevaplar (S1–S9) olarak yeniden yazıldı; her cevap sayı + şekil referansı içerir.
+- Filtreler için görsel örnek yoktu → Ek şekil (fig_filter_comparison, E07–E15 aynı kare) eklendi.
+- Gövde ~7.6 sayfa (8 sınırı içinde).

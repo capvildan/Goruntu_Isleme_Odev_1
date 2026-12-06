@@ -211,13 +211,14 @@ Bias = ortalama (tahmin $-$ gerçek).}
 
 \subsection{Yoğunluk dönüşümleri}
 \figref{fig:intensity}, aynı dev karesi üzerinde dönüşümleri ve histogramlarını gösterir. Orijinal görüntüde Otsu eşiği parlak
-çekirdeklere göre belirlendiğinden sönük çekirdekler kaybolur (E01: MAE 9.90, Bias $-$9.90). Kontrast germe yalnızca doğrusal
-ölçekleme yaptığı için Otsu'nun göreli konumunu değiştirmez (7.50). Histogram eşitleme en büyük iyileşmeyi sağlamıştır
-(E03: 3.70): görüntünün \%57'sini oluşturan sıfır piksellerini tek bir düzeye ($\approx$0.55) toplayıp sıfır olmayan tüm
+çekirdeklere göre belirlendiğinden sönük çekirdekler kaybolur (E01: MAE 9.90, Bias $-$9.90; görüntü başına 11.6 kaçırılan hücre). Kontrast germe sınırlı
+bir iyileşme sağlamış (E02: 7.50), ancak eksik sayım sürmüştür (Bias $-$7.50, 9.6 kaçırma). Histogram eşitleme en büyük iyileşmeyi
+sağlamıştır (E03: 3.70; kaçırma 11.6'dan 1.0'a, buna karşın gürültü kaynaklı fazla nesne 0.1'den 2.0'a): görüntünün \%57'sini oluşturan sıfır piksellerini tek bir düzeye ($\approx$0.55) toplayıp sıfır olmayan tüm
 düzeyleri üst aralığa yaydığından, sonraki eşikler pratikte ``ham yoğunluk $\geq$ 1'' sınırına düşer ve sönük çekirdekler de
 ön plana alınır. Bunun bedeli arka plandaki tuz-biber gürültüsünün de ön plana geçmesidir; bu nedenle morfolojik açma zorunlu
-hâle gelir. CLAHE (5.60) ve gamma (5.70) sönük hücreleri kısmen kazandırmış, histogram eşleme ise (10.70) referans karenin
-düşük kontrastını aktardığı için en kötü sonucu vermiştir. CLAHE kırpma limiti ve gamma taramaları da HE'nin altında kalmıştır.
+hâle gelir. CLAHE (5.60; 8.6 kaçırma) ve gamma (5.70; 6.2 kaçırma) sönük hücreleri yalnızca kısmen kazandırmış, histogram
+eşleme ise orijinalden de kötü sonuç vermiştir (E05: 10.70, 12.2 kaçırma). Nihai konfigürasyon üzerindeki taramalarda da en iyi
+CLAHE (kırpma 0.01: 3.90) ve gamma ($\gamma$=0.3: 2.10) değerleri HE'nin hatasının (1.00) üzerinde kalmıştır.
 
 \begin{figure*}[!t]
 \centering
@@ -231,19 +232,21 @@ bölgeyi, alt satır tam görüntünün log ölçekli histogramını gösterir. 
 \subsection{Filtre ve kernel karşılaştırmaları}
 HE sonrasında filtre uygulanmaması en iyi sonucu vermiştir (E07: 1.80). Gauss filtresi her kernel boyutunda hatayı artırmıştır
 (G3 2.20, G5 3.70, G9 2.40); nihai konfigürasyon üzerindeki taramada hata kernel boyutuyla monoton biçimde artmaktadır
-(Ek \figref{fig:sweeps}). Yumuşatma, arka plandaki gürültü piksellerini birbirine bağlayıp
-açmadan sağ çıkan küçük bloklar oluşturduğu için Bias pozitife kaymaktadır. Medyan filtre bu etkinin en uç örneğidir
-(M3 24.6, M5 82.1): HE ile ikili hâle gelen gürültüde medyan, yoğun gürültü bölgelerini dolu lekelere dönüştürür. Bilateral
-filtre (3.70) kenarları korusa da benzer biçimde gürültü kümelerini birleştirmiştir. Konvolüsyon tabanlı Laplace keskinleştirme
-(3.00, Bias $-$3.0) sönük çekirdeklerin iç dokusunu parçalayarak eksik sayıma, Gauss + unsharp mask (4.10) ise fazla sayıma yol
-açmıştır. Sonuç olarak, bu veri setinde gürültü bastırma görevini filtre yerine morfolojik açmanın üstlenmesi daha iyi
-kenar koruma ve hücre ayrımı sağlamıştır.
+(Ek \figref{fig:sweeps}). Nesne düzeyi analiz bunun nedenini gösterir: Gauss, sönük çekirdekleri doldurarak kaçırmayı
+azaltmış (2.6$\rightarrow$0.9--1.0), ancak parçalanma (0.6$\rightarrow$1.1--2.7) ve gürültü nesnelerini (1.6$\rightarrow$1.8--2.1)
+artırarak Bias'ı pozitife kaydırmıştır (+2.0 ile +3.7). Medyan filtre bunun en uç örneğidir (M3 24.6, M5 82.1; görüntü başına 23.9 ve
+83.6 gürültü nesnesi): HE ile neredeyse ikili hâle gelen gürültüde medyan, yoğun gürültü bölgelerini açmadan sağ çıkan lekelere
+dönüştürür (Ek \figref{fig:filters}). Bilateral filtre (3.70) de gürültü nesnelerini artırmıştır (3.2). Konvolüsyon tabanlı Laplace
+keskinleştirme (3.00, Bias $-$3.0) sönük çekirdeklerin kaçırılmasını artırarak (4.7) eksik sayıma, Gauss + unsharp mask (4.10) ise
+gürültü nesneleriyle (3.3) fazla sayıma yol açmıştır. Sonuç olarak bu veri setinde gürültü bastırma görevini filtre yerine morfolojik
+açmanın üstlenmesi daha düşük sayım hatası vermiştir.
 
 \subsection{Segmentasyon yöntemi karşılaştırmaları}
-Adaptif Gauss eşikleme ($b=151$, $c=0.05$; E18: 1.10) en başarılı yöntem olmuştur. Yerel ortalamaya göre eşiklediği için
-komşu parlak çekirdeklerin arasındaki dar arka planı daha iyi korur. Blok boyutu taramasında $b=151$~px ($\approx$2.5 çekirdek
-çapı) optimumdur; daha küçük bloklar (51, 101~px) büyük çekirdeklerin iç kısmını arka plan sayarak eksik sayıma yol açar
-(MAE 3.6 ve 2.8). Ofset taramasında $c=0.05$ en iyidir; daha küçük değerlerde MAE 1.4--1.6, $c=0.08$'de ise sönük çekirdek
+Adaptif Gauss eşikleme ($b=151$, $c=0.05$; E18: 1.10) en düşük sayım hatasını vermiştir. Ancak Otsu'ya (E17) göre
+kaçırma (2.6$\rightarrow$3.3) ve parçalanma (0.6$\rightarrow$1.6) birlikte arttığından nesne düzeyi F1 0.89'dan 0.86'ya düşmüştür;
+yani sayım kazancının bir kısmı hataların birbirini telafi etmesinden gelmektedir. Blok boyutu taramasında $b=151$~px
+($\approx$2.5 çekirdek çapı) optimumdur; $b=51$'de fazla sayım (MAE 3.6, Bias +3.6), $b=101$'de eksik sayım (MAE 2.8, Bias $-$2.8)
+oluşmaktadır. Ofset taramasında $c=0.05$ en iyidir; daha küçük değerlerde MAE 1.4--1.6, $c=0.08$'de ise sönük çekirdek
 kaybı nedeniyle 2.5'tir (Bias $-$2.5). Sabit eşik ($t=0.78$) 1.40 ile ikinci olmuştur; ancak HE görüntüye özgü bir
 eşleme olduğundan bu ``sabit'' eşik dolaylı olarak uyarlamalıdır. Otsu, Triangle ve Li aynı sonucu (1.80) vermiştir; HE sonrası
 histogramda sıfır düzeyi ile ilk sıfır olmayan düzey arasında geniş bir boşluk bulunduğundan üç eşik de bu boşluğa düşmekte ve
@@ -383,29 +386,55 @@ daha tutarlıdır.
 % =============================================================================
 \section{TARTIŞMA VE SONUÇ}
 % =============================================================================
-\textbf{Başlıca bulgular.} (1) Yoğunluk dönüşümleri arasında histogram eşitleme, sönük çekirdekleri kazandırarak en büyük ölçülebilir
-iyileşmeyi sağlamıştır (dev MAE 9.90$\rightarrow$3.70). (2) HE sonrasında yumuşatma filtreleri ve büyük kerneller hatayı artırmış,
-medyan filtre ise gürültüyü lekelere çevirerek başarısız olmuştur; gürültü bastırmada morfolojik açma daha etkilidir. (3) Adaptif
-Gauss eşikleme global eşiklerden daha başarılıdır; HE sonrasında Otsu/Triangle/Li aynı maskeye yakınsamıştır. (4) Morfolojide
-işlem sırası ve yapılandırma elemanı boyutu kritik olup açma ($r=3$) önce gelmelidir; kapama/genişleme gürültüyü kaynaştırır.
-(5) Ölçülebilir iyileşmeyi HE, filtrenin kaldırılması, adaptif eşik ve açma sağlamıştır; watershed ve min.\ alanın katkısı küçüktür.
+Bu bölüm yönerge §15'teki dokuz soruyu sırasıyla, nicel sonuçlar ve görsel örnekler birlikte kullanılarak yanıtlar (S1--S9).
 
-\textbf{Genelleme.} Doğrulamada başarılı olan yöntem testte de baseline'dan iyi sonuç vermiş, ancak hatası yaklaşık dört kat
-artmıştır. Bunun temel nedeni Seq~02'nin Seq~01'e göre yaklaşık iki kat daha karanlık olmasıdır: HE ve sabit $c$ ofsetli adaptif
-eşik, düşük sinyalde çekirdek içi dokuyu ve gürültüyü ayrı nesneler olarak ön plana çıkarmıştır. Geliştirme ve doğrulama kümelerinin
-yalnızca Seq~01'den gelmesi bu alan kaymasının seçim sırasında görülmesini engellemiştir; yönerge gereği test verisi parametre
-ayarında kullanılmadığından bu durum dürüstçe raporlanmıştır.
+\textbf{S1 -- Yoğunluk dönüşümleri.} Histogram eşitleme en başarılı dönüşümdür: dev MAE 9.90$\rightarrow$3.70, kaçırılan hücre
+11.6$\rightarrow$1.0 (Tablo~\ref{tab:experiments}, E01--E06). \figref{fig:intensity}'de sönük çekirdeklerin yalnızca HE sonrasında
+belirginleştiği görülür. CLAHE (5.60) ve gamma (5.70) kısmen, kontrast germe (7.50) sınırlı iyileşme sağlamış; histogram eşleme
+(10.70) orijinalden kötü olmuştur.
 
-\textbf{Avantajlar ve sınırlamalar.} Seçilen yöntem tamamen otomatik, eğitim gerektirmeyen, yorumlanabilir ve görüntü başına
-$\approx$0.65~s'de çalışan bir zincirdir; baseline'a göre testte hem sayım hem nesne düzeyinde daha iyidir. Sınırlamaları: (i) sayım
-temelli seçim, kaçırma ve parçalanma hatalarının birbirini telafi etmesini ödüllendirebilir; (ii) parametreler (blok 151~px,
-md=25, min.\ alan 100~px) GOWT1 çekirdek boyutuna bağlıdır; (iii) HE'nin etkinliği sıfır baskın arka plana (kamera ofsetine)
-dayanır, farklı edinim koşullarında davranışı değişebilir; (iv) yoğun ve üst üste binen hücreler, faz kontrast gibi başka
-modaliteler veya farklı büyütmeler için yöntem yeniden ayarlanmalıdır.
+\textbf{S2 -- Filtre ve kernel boyutu.} HE sonrasında filtresiz konfigürasyon en iyidir (1.80). Gauss her kernel boyutunda hatayı
+artırmış (G3 2.20, G5 3.70, G9 2.40) ve nihai konfigürasyondaki taramada hata kernel boyutuyla monoton artmıştır (1.0$\rightarrow$7.4;
+Ek \figref{fig:sweeps}); medyan filtre gürültüyü lekelere çevirerek MAE'yi 24.6 ve 82.1'e çıkarmıştır. Ek \figref{fig:filters}
+aynı karede bu etkileri gösterir.
 
-\textbf{Hatalı sayımların nedenleri.} Test hatalarının \%54'ü parçalanma (dokulu ve sönük çekirdeklerin birden çok bileşene
-ayrılması), \%33'ü kaçırma (çok sönük çekirdekler), \%13'ü gürültü kaynaklı nesnelerdir; mitoz sırasındaki küçük hücreler ve
-yakın çekirdekler ek belirsizlik yaratmaktadır.
+\textbf{S3 -- Segmentasyon.} Adaptif Gauss eşik (1.10) en düşük sayım hatasını, sabit eşik ($t$=0.78) 1.40 ile ikinci sonucu
+vermiştir; Otsu, Triangle ve Li HE sonrasında aynı maskeye yakınsamış (1.80), K-ortalamalar eksik saymıştır (10.20, Bias $-$9.0).
+Adaptif eşiğin nesne düzeyi F1'i Otsu'dan düşüktür (0.86'ya karşı 0.89); kazancın bir kısmı hata telafisidir (\figref{fig:segmorph}, üst satır).
+
+\textbf{S4 -- Morfoloji sırası ve SE boyutu.} Açma önce gelmelidir: açma$\rightarrow$kapama 1.40, kapama$\rightarrow$açma 21.2.
+Morfoloji olmadan MAE 175.7'dir. Açma yarıçapı taramasında $r$=1'de gürültü kalır (10.5), $r$=3 optimumdur (1.00), $r\geq$5'te
+sönük/küçük çekirdekler silinir (Bias negatif); kapama ($r\geq 2$) ve genişleme ($r=3$) gürültüyü kaynaştırarak hücreleri tek bileşende birleştirir
+(MAE $\approx$19--22). \figref{fig:segmorph} alt satırı bu davranışı aynı bölgede gösterir.
+
+\textbf{S5 -- Ölçülebilir iyileşmeler.} Baseline'a (5.80) göre geliştirme MAE'sini HE ($-$6.2 orijinale göre), filtrenin kaldırılması
+(3.70$\rightarrow$1.80), adaptif eşik (1.80$\rightarrow$1.10) ve açma (175.7$\rightarrow$1.10) belirgin biçimde düşürmüştür; watershed
+(1.10$\rightarrow$1.00) ve min.\ alanın katkısı küçüktür. Watershed'in doğrulamadaki katkısı daha büyüktür (Pipeline B 1.80, A 1.20; Tablo~\ref{tab:validation}).
+
+\textbf{S6 -- Doğrulamadan teste genelleme.} Kısmen. Seçilen pipeline testte de baseline'dan iyidir, ancak MAE doğrulamadaki 1.20'den
+testte 4.40'a çıkmış ve sistematik fazla sayım (Bias +4.40) ortaya çıkmıştır (Ek \figref{fig:generalization}). Blok bazında B1'de hata
+düşük kalmış (1.4), B2 ve B3'te artmıştır (5.2 ve 6.6; \figref{fig:temporal}). EDA'ya göre Seq~02 Seq~01'den yaklaşık iki kat
+karanlıktır (99. persentil 31.7'ye karşı 67.4); dev ve val kümelerinin yalnızca Seq~01'den gelmesi bu alan kaymasının seçim
+aşamasında görülmesini engellemiştir. Yönerge gereği test verisi ayarda kullanılmamış, sonuç olduğu gibi raporlanmıştır.
+
+\textbf{S7 -- Baseline ile karşılaştırma.} Evet. Testte MAE 7.33$\rightarrow$4.40, RMSE 8.79$\rightarrow$5.35, tam doğru sayım
+0.00$\rightarrow$0.13, nesne düzeyi F1 0.62$\rightarrow$0.77 olmuştur (Tablo~\ref{tab:testsummary}). Baseline'ın hatası işaret
+değiştirir (B1'de eksik, B3'te +18'e varan fazla sayım), nihai pipeline'ınki tutarlı biçimde pozitiftir; ardışık karelerdeki sapma
+da daha küçüktür (\figref{fig:temporal}, \figref{fig:examples}). Bedeli, görüntü başına süredir (52~ms'ye karşı 648~ms).
+
+\textbf{S8 -- Hatalı sayımların nedenleri.} Test kümesindeki nesne düzeyi hataların \%54'ü parçalanma (106; dokulu ve sönük
+çekirdeklerin birden çok bileşene ayrılması), \%33'ü kaçırma (66; çok sönük çekirdekler), \%13'ü gürültü nesneleridir (26); birleşme
+hatası gözlenmemiştir. \figref{fig:examples}'daki hatalı örnek (t033, +9) parçalanmayı, başarılı örnek (t003) ise 3 kaçırmanın 3
+parçalanmayla dengelendiğini gösterir. Geliştirme karelerinde de aynı sönük çekirdeklerin sistematik olarak kaçırıldığı görülür
+(Ek \figref{fig:devreview}).
+
+\textbf{S9 -- Başka mikroskobik görüntülere uygulama.} (i) Parametreler (blok 151~px, md=25, min.\ alan 100~px) GOWT1 çekirdek
+boyutuna (medyan alan $\approx$2850~px) göre seçilmiştir, farklı büyütmede yeniden ayarlanmalıdır. (ii) HE'nin etkisi bu veri setindeki
+sıfır baskın arka plana dayanmaktadır (piksellerin \%57--62'si 0); arka plan ofseti veya gürültü düzeyi farklı edinimlerde aynı
+davranışın korunacağı varsayılamaz --- Seq~02'deki bozulma bunun bir örneğidir. (iii) Yöntem yalnızca yoğunluğa dayalı
+olduğundan faz kontrast gibi çekirdeği parlak göstermeyen modalitelere doğrudan uygulanamaz. (iv) Yoğun ve üst üste binen
+hücrelerde mesafe dönüşümü tabanlı ayırmanın sınırları burada sınanmamıştır, çünkü bu veri setinde birleşme hatası oluşmamıştır.
+(v) Sayım temelli seçim, hataların birbirini telafi etmesini ödüllendirebilir; nesne düzeyi ölçütlerin de kullanılması gerekir.
 
 \textbf{Geliştirilebilecek yönler.} Parlaklığa duyarsız normalizasyon (ör.\ arka plan gürültüsüne göre ölçeklenen ofset), histerezis
 eşikleme, yoğunluk tabanlı işaretçilerle watershed, çekirdek boyutuna göre ölçeklenen parametreler, sayım yanında nesne düzeyi
@@ -499,6 +528,15 @@ Seq~01 TRA sayım zaman çizelgesi ve Seq~01 SEG çekirdeklerinin alan, parlakl�
 \caption{Geliştirme kümesinde 12 parametre taraması: her panelde Count MAE (mavi) ve Bias (kesikli); halka seçilen değeri gösterir
 (\texttt{results/sweeps/*.csv}).}
 \label{fig:sweeps}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{private/fig_filter_comparison.png}
+\caption{Filtre ve kernel karşılaştırması (Seq~01 t036, HE sonrası; deney konfigürasyonları E07--E15 birebir). Üst satır filtrelenmiş
+görüntüyü, alt satır aynı konfigürasyonun sayım çıktısını gösterir. Filtresiz durumda sönük bir çekirdek parçalanırken Gauss onu doldurur
+ama diğer karelerde fazla nesne üretir; medyan filtre gürültüyü lekelere çevirir, Laplace keskinleştirme sönük çekirdekleri kaybettirir.}
+\label{fig:filters}
 \end{figure*}
 
 \begin{figure*}[!t]
