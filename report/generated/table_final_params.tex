@@ -1,0 +1,14 @@
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & İşlem & Parametreler \\
+\midrule
+1 & Gri okuma (\texttt{to\_float}) & -- \\
+2 & Histogram eşitleme (\texttt{hist\_equalize}) & -- \\
+3 & Yok (\texttt{no\_filter}) & -- \\
+4 & Adaptif eşik (\texttt{threshold\_adaptive}) & block\_size=151, c=0.05, method=gaussian \\
+5 & Açma (\texttt{opening}) & radius=3 \\
+6 & Delik doldurma (\texttt{fill\_holes}) & -- \\
+7 & Mesafe dönüşümü + watershed (\texttt{watershed\_split}) & min\_distance=25 \\
+8 & Sayım (min. alan) (\texttt{count}) & min\_area=100 \\
+\bottomrule
+\end{tabular}

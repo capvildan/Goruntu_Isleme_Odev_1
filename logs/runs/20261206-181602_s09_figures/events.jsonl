@@ -1,0 +1,2 @@
+{"ts": "2026-12-06T18:16:02.814", "kind": "run_start", "params": {}}
+{"ts": "2026-12-06T18:16:12.376", "kind": "run_end", "status": "error:ValueError", "duration_s": 9.696}

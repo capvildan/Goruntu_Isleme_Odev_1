@@ -1,0 +1,3 @@
+2026-12-06 18:16:02 | INFO    | Koşu başladı: 20261206-181602_s09_figures (seed=31027, commit=3c2b189)
+2026-12-06 18:16:12 | ERROR   | Hata: ValueError("Invalid integer data type 'f'.")
+2026-12-06 18:16:12 | INFO    | Koşu bitti: durum=error:ValueError, süre=9.70 s, olay=2, iz=0

@@ -1,0 +1,36 @@
+{"ts": "2026-12-06T18:16:23.942", "kind": "run_start", "params": {}}
+{"ts": "2026-12-06T18:16:57.444", "kind": "fig6_picks", "picks": [["Başarılı", 3], ["Hatalı", 33], ["Zorlayıcı", 45]]}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/baseline_min_area_sweep.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/eda_cell_morphology.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/eda_histograms.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/eda_intensity_timeline.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/eda_seq01_counts.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/experiments_bias_f1.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/experiments_error_heatmap.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/experiments_error_types.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/experiments_mae_bar.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/fig5_temporal_counts.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/generalization_mae.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/log_object_flow.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/log_runs_timeline.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/log_step_timing.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/log_test_step_time.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/parameter_sweeps.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/reference_counts_dev_val.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/selection_timeline.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/temporal_deltas.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/test_error_types.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/test_scatter.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/test_summary_metrics.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/validation_comparison.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/charts/validation_per_image.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/diagrams/fig1_final_pipeline_flow.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/diagrams/methodology_flow.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/baseline_example.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/eda_examples.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/fig2_intensity_transforms.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/fig3_segmentation_morphology.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/fig4_final_pipeline_stages.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/fig6_success_failure_examples.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "artifact", "path": "figures/private/reference_check_dev_val.png", "description": "figure"}
+{"ts": "2026-12-06T18:17:00.388", "kind": "run_end", "status": "ok", "duration_s": 36.59}
