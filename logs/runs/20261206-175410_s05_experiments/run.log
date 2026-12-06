@@ -1,0 +1,45 @@
+2026-12-06 17:54:11 | INFO    | Koşu başladı: 20261206-175410_s05_experiments (seed=31027, commit=dbb2ce2)
+2026-12-06 17:54:11 | INFO    | Histogram eşleme referansı (yalnız dev): 01/t036
+2026-12-06 17:54:12 | INFO    | E00  [baseline    ] Baseline (Otsu + CCL, min alan dev)    MAE= 5.80 RMSE= 6.75 Bias=-3.60 F1=0.652 t=58ms
+2026-12-06 17:54:13 | INFO    | E01  [yoğunluk    ] Yoğunluk: orijinal                     MAE= 9.90 RMSE=10.33 Bias=-9.90 F1=0.631 t=109ms
+2026-12-06 17:54:15 | INFO    | E02  [yoğunluk    ] Yoğunluk: kontrast germe (p1–p99.5)    MAE= 7.50 RMSE= 8.23 Bias=-7.50 F1=0.692 t=127ms
+2026-12-06 17:54:17 | INFO    | E03  [yoğunluk    ] Yoğunluk: histogram eşitleme           MAE= 3.70 RMSE= 4.39 Bias=+3.70 F1=0.886 t=142ms
+2026-12-06 17:54:21 | INFO    | E04  [yoğunluk    ] Yoğunluk: CLAHE (clip 0.01, k 128)     MAE= 5.60 RMSE= 6.23 Bias=-5.60 F1=0.711 t=253ms
+2026-12-06 17:54:23 | INFO    | E05  [yoğunluk    ] Yoğunluk: histogram eşleme (dev ref)   MAE=10.70 RMSE=11.02 Bias=-10.70 F1=0.613 t=200ms
+2026-12-06 17:54:25 | INFO    | E06  [yoğunluk    ] Yoğunluk: gamma 0.5                    MAE= 5.70 RMSE= 6.22 Bias=-5.70 F1=0.834 t=122ms
+2026-12-06 17:54:25 | INFO    | ==> Aşama 'yoğunluk' en iyisi: E03
+2026-12-06 17:54:27 | INFO    | E07  [filtre      ] Filtre: yok                            MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=141ms
+2026-12-06 17:54:30 | INFO    | E08  [filtre      ] Filtre: Gauss 3×3                      MAE= 2.20 RMSE= 2.61 Bias=+2.20 F1=0.913 t=142ms
+2026-12-06 17:54:32 | INFO    | E09  [filtre      ] Filtre: Gauss 5×5                      MAE= 3.70 RMSE= 4.39 Bias=+3.70 F1=0.886 t=142ms
+2026-12-06 17:54:34 | INFO    | E10  [filtre      ] Filtre: Gauss 9×9                      MAE= 2.40 RMSE= 2.90 Bias=+2.00 F1=0.913 t=142ms
+2026-12-06 17:54:36 | INFO    | E11  [filtre      ] Filtre: medyan 3×3                     MAE=24.60 RMSE=33.31 Bias=+24.60 F1=0.674 t=146ms
+2026-12-06 17:54:39 | INFO    | E12  [filtre      ] Filtre: medyan 5×5                     MAE=82.10 RMSE=86.65 Bias=+82.10 F1=0.354 t=151ms
+2026-12-06 17:54:41 | INFO    | E13  [filtre      ] Filtre: bilateral (d9)                 MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=162ms
+2026-12-06 17:54:44 | INFO    | E14  [filtre      ] Filtre: Laplace keskinleştirme         MAE= 3.00 RMSE= 3.58 Bias=-3.00 F1=0.852 t=168ms
+2026-12-06 17:54:46 | INFO    | E15  [filtre      ] Filtre: Gauss 5 + unsharp mask         MAE= 4.10 RMSE= 4.44 Bias=+4.10 F1=0.902 t=153ms
+2026-12-06 17:54:46 | INFO    | ==> Aşama 'filtre' en iyisi: E07
+2026-12-06 17:56:00 | INFO    | Sweep fixed_threshold: en iyi 0.3 (MAE=22.00)
+2026-12-06 17:56:31 | INFO    | Sweep adaptive_offset: en iyi 0.05 (MAE=1.10)
+2026-12-06 17:57:07 | INFO    | Sweep adaptive_block: en iyi 151 (MAE=1.10)
+2026-12-06 17:57:10 | INFO    | E16  [segmentasyon] Segment.: sabit eşik t=0.3             MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=108ms
+2026-12-06 17:57:12 | INFO    | E17  [segmentasyon] Segment.: Otsu                         MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=135ms
+2026-12-06 17:57:17 | INFO    | E18  [segmentasyon] Segment.: adaptif Gauss (b=151, c=0.05) MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=397ms
+2026-12-06 17:57:19 | INFO    | E19  [segmentasyon] Segment.: adaptif ortalama (b=151, c=0.05) MAE= 1.50 RMSE= 1.82 Bias=-0.90 F1=0.891 t=143ms
+2026-12-06 17:57:21 | INFO    | E20  [segmentasyon] Segment.: K-means (k=3, 2 ön plan)     MAE=10.20 RMSE=14.50 Bias=-9.00 F1=0.568 t=134ms
+2026-12-06 17:57:23 | INFO    | E21  [segmentasyon] Segment.: Triangle                     MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=130ms
+2026-12-06 17:57:25 | INFO    | E22  [segmentasyon] Segment.: Li                           MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=155ms
+2026-12-06 17:57:25 | INFO    | ==> Aşama 'segmentasyon' en iyisi: E18
+2026-12-06 17:57:30 | INFO    | E23  [morfoloji   ] Morf.: yok                             MAE=175.70 RMSE=181.51 Bias=+175.70 F1=0.123 t=378ms
+2026-12-06 17:57:34 | INFO    | E24  [morfoloji   ] Morf.: erozyon r=3                     MAE= 3.60 RMSE= 4.17 Bias=-3.40 F1=0.854 t=352ms
+2026-12-06 17:57:39 | INFO    | E25  [morfoloji   ] Morf.: genişleme r=3                   MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=355ms
+2026-12-06 17:57:43 | INFO    | E26  [morfoloji   ] Morf.: açma r=3                        MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=353ms
+2026-12-06 17:57:47 | INFO    | E27  [morfoloji   ] Morf.: açma r=7                        MAE= 3.50 RMSE= 4.06 Bias=-2.90 F1=0.795 t=357ms
+2026-12-06 17:57:52 | INFO    | E28  [morfoloji   ] Morf.: kapama r=3                      MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=358ms
+2026-12-06 17:57:56 | INFO    | E29  [morfoloji   ] Morf.: kapama r=7                      MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=356ms
+2026-12-06 17:58:01 | INFO    | E30  [morfoloji   ] Morf.: açma r3 → kapama r3             MAE= 1.40 RMSE= 2.05 Bias=+0.20 F1=0.880 t=363ms
+2026-12-06 17:58:06 | INFO    | E31  [morfoloji   ] Morf.: kapama r3 → açma r3             MAE=21.20 RMSE=21.44 Bias=-21.20 F1=0.088 t=358ms
+2026-12-06 17:58:10 | INFO    | E32  [morfoloji   ] Morf.: açma r3 → delik doldurma        MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=396ms
+2026-12-06 17:58:16 | INFO    | E33  [morfoloji   ] Morf.: kapama r3 → açma r5 → delik d.  MAE=21.70 RMSE=21.79 Bias=-21.70 F1=0.092 t=406ms
+2026-12-06 17:58:16 | INFO    | ==> Aşama 'morfoloji' en iyisi: E26
+2026-12-06 17:58:16 | ERROR   | Hata: ValueError('label girdisi mask, mevcut durum labels')
+2026-12-06 17:58:16 | INFO    | Koşu bitti: durum=error:ValueError, süre=245.46 s, olay=93, iz=2620

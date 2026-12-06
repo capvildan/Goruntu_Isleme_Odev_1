@@ -1,0 +1,93 @@
+{"ts": "2026-12-06T17:54:11.083", "kind": "run_start", "params": {"dev_frames": [0, 4, 36, 37, 42, 46, 47, 50, 79, 80], "hist_match_reference": "01/t036", "stage_min_area": 100}}
+{"ts": "2026-12-06T17:54:12.174", "kind": "experiment", "exp_id": "E00", "stage": "baseline", "changed": "Baseline (Otsu + CCL, min alan dev)", "MAE": 5.8, "RMSE": 6.752777206453653, "Bias": -3.6, "f1": 0.6516789099284043, "time_ms": 57.82786000008855}
+{"ts": "2026-12-06T17:54:13.858", "kind": "experiment", "exp_id": "E01", "stage": "yoğunluk", "changed": "Yoğunluk: orijinal", "MAE": 9.9, "RMSE": 10.329569206893384, "Bias": -9.9, "f1": 0.6309591098174689, "time_ms": 109.15614000032292}
+{"ts": "2026-12-06T17:54:15.755", "kind": "experiment", "exp_id": "E02", "stage": "yoğunluk", "changed": "Yoğunluk: kontrast germe (p1–p99.5)", "MAE": 7.5, "RMSE": 8.228000972289685, "Bias": -7.5, "f1": 0.6922796351300397, "time_ms": 126.88812999995207}
+{"ts": "2026-12-06T17:54:17.985", "kind": "experiment", "exp_id": "E03", "stage": "yoğunluk", "changed": "Yoğunluk: histogram eşitleme", "MAE": 3.7, "RMSE": 4.39317652729776, "Bias": 3.7, "f1": 0.8862598076459666, "time_ms": 141.9397800003935}
+{"ts": "2026-12-06T17:54:21.165", "kind": "experiment", "exp_id": "E04", "stage": "yoğunluk", "changed": "Yoğunluk: CLAHE (clip 0.01, k 128)", "MAE": 5.6, "RMSE": 6.2289646009589745, "Bias": -5.6, "f1": 0.7113469091117965, "time_ms": 252.76570000014544}
+{"ts": "2026-12-06T17:54:23.751", "kind": "experiment", "exp_id": "E05", "stage": "yoğunluk", "changed": "Yoğunluk: histogram eşleme (dev ref)", "MAE": 10.7, "RMSE": 11.022703842524301, "Bias": -10.7, "f1": 0.6131176013528954, "time_ms": 199.82329999966169}
+{"ts": "2026-12-06T17:54:25.697", "kind": "experiment", "exp_id": "E06", "stage": "yoğunluk", "changed": "Yoğunluk: gamma 0.5", "MAE": 5.7, "RMSE": 6.220932405998316, "Bias": -5.7, "f1": 0.8341627756069349, "time_ms": 121.72189000002618}
+{"ts": "2026-12-06T17:54:25.697", "kind": "stage_best", "stage": "yoğunluk", "exp_id": "E03"}
+{"ts": "2026-12-06T17:54:27.904", "kind": "experiment", "exp_id": "E07", "stage": "filtre", "changed": "Filtre: yok", "MAE": 1.8, "RMSE": 2.1908902300206643, "Bias": -0.4, "f1": 0.8948725126245941, "time_ms": 141.0433599994576}
+{"ts": "2026-12-06T17:54:30.136", "kind": "experiment", "exp_id": "E08", "stage": "filtre", "changed": "Filtre: Gauss 3×3", "MAE": 2.2, "RMSE": 2.6076809620810595, "Bias": 2.2, "f1": 0.9125796451357863, "time_ms": 141.55215999953725}
+{"ts": "2026-12-06T17:54:32.363", "kind": "experiment", "exp_id": "E09", "stage": "filtre", "changed": "Filtre: Gauss 5×5", "MAE": 3.7, "RMSE": 4.39317652729776, "Bias": 3.7, "f1": 0.8862598076459666, "time_ms": 142.32704000014564}
+{"ts": "2026-12-06T17:54:34.595", "kind": "experiment", "exp_id": "E10", "stage": "filtre", "changed": "Filtre: Gauss 9×9", "MAE": 2.4, "RMSE": 2.898275349237888, "Bias": 2.0, "f1": 0.9131272717535982, "time_ms": 142.2197399995639}
+{"ts": "2026-12-06T17:54:36.893", "kind": "experiment", "exp_id": "E11", "stage": "filtre", "changed": "Filtre: medyan 3×3", "MAE": 24.6, "RMSE": 33.307656777383784, "Bias": 24.6, "f1": 0.6741892278589193, "time_ms": 145.6604600000901}
+{"ts": "2026-12-06T17:54:39.269", "kind": "experiment", "exp_id": "E12", "stage": "filtre", "changed": "Filtre: medyan 5×5", "MAE": 82.1, "RMSE": 86.65044720023089, "Bias": 82.1, "f1": 0.35421355934162657, "time_ms": 150.93792999969082}
+{"ts": "2026-12-06T17:54:41.667", "kind": "experiment", "exp_id": "E13", "stage": "filtre", "changed": "Filtre: bilateral (d9)", "MAE": 1.8, "RMSE": 2.1908902300206643, "Bias": -0.4, "f1": 0.8948725126245941, "time_ms": 162.1568899995509}
+{"ts": "2026-12-06T17:54:44.153", "kind": "experiment", "exp_id": "E14", "stage": "filtre", "changed": "Filtre: Laplace keskinleştirme", "MAE": 3.0, "RMSE": 3.5777087639996634, "Bias": -3.0, "f1": 0.8521698032495374, "time_ms": 168.12015999967116}
+{"ts": "2026-12-06T17:54:46.527", "kind": "experiment", "exp_id": "E15", "stage": "filtre", "changed": "Filtre: Gauss 5 + unsharp mask", "MAE": 4.1, "RMSE": 4.43846820423443, "Bias": 4.1, "f1": 0.9017850788029816, "time_ms": 152.68513999999413}
+{"ts": "2026-12-06T17:54:46.528", "kind": "stage_best", "stage": "filtre", "exp_id": "E07"}
+{"ts": "2026-12-06T17:54:48.412", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.01, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:54:50.277", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.02, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:54:52.168", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.03, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:54:54.056", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.04, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:54:56.298", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.05, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:54:58.582", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.06, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:00.505", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.07, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:02.293", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.08, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:04.100", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.09, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:05.921", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.1, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:07.719", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.11, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:09.516", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.12, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:11.321", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.13, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:13.114", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.14, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:14.907", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.15, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:16.678", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.16, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:18.469", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.17, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:20.264", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.18, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:22.063", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.19, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:23.862", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.2, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:25.652", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.21, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:27.442", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.22, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:29.270", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.23, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:31.100", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.24, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:32.905", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.25, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:34.689", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.26, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:36.473", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.27, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:38.264", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.28, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:40.070", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.29, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:41.846", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.3, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:43.640", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.31, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:45.544", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.32, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:47.348", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.33, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:49.154", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.34, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:50.955", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.35, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:52.750", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.36, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:54.549", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.37, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:56.348", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.38, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:55:58.169", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.39, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:56:00.025", "kind": "sweep_point", "sweep": "fixed_threshold", "value": 0.4, "MAE": 22.0, "Bias": -22.0, "f1": 0.08373992673992674}
+{"ts": "2026-12-06T17:56:05.115", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.0, "MAE": 1.6, "Bias": -0.6, "f1": 0.8893963221484036}
+{"ts": "2026-12-06T17:56:09.563", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.005, "MAE": 1.6, "Bias": -0.6, "f1": 0.885273241581554}
+{"ts": "2026-12-06T17:56:13.993", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.01, "MAE": 1.4, "Bias": -1.0, "f1": 0.8884391233188642}
+{"ts": "2026-12-06T17:56:18.426", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.02, "MAE": 1.4, "Bias": -1.0, "f1": 0.8884391233188642}
+{"ts": "2026-12-06T17:56:22.848", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.03, "MAE": 1.5, "Bias": -0.9, "f1": 0.8867384430467554}
+{"ts": "2026-12-06T17:56:27.284", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.05, "MAE": 1.1, "Bias": -0.1, "f1": 0.858588367845537}
+{"ts": "2026-12-06T17:56:31.680", "kind": "sweep_point", "sweep": "adaptive_offset", "value": 0.08, "MAE": 2.5, "Bias": -2.5, "f1": 0.8342600203397892}
+{"ts": "2026-12-06T17:56:34.078", "kind": "sweep_point", "sweep": "adaptive_block", "value": 51, "MAE": 3.6, "Bias": 3.6, "f1": 0.6762442754364023}
+{"ts": "2026-12-06T17:56:37.488", "kind": "sweep_point", "sweep": "adaptive_block", "value": 101, "MAE": 2.8, "Bias": -2.8, "f1": 0.8307030961097892}
+{"ts": "2026-12-06T17:56:41.950", "kind": "sweep_point", "sweep": "adaptive_block", "value": 151, "MAE": 1.1, "Bias": -0.1, "f1": 0.858588367845537}
+{"ts": "2026-12-06T17:56:48.370", "kind": "sweep_point", "sweep": "adaptive_block", "value": 251, "MAE": 1.3, "Bias": -1.1, "f1": 0.8902121729642543}
+{"ts": "2026-12-06T17:56:56.587", "kind": "sweep_point", "sweep": "adaptive_block", "value": 351, "MAE": 1.3, "Bias": -1.1, "f1": 0.8902121729642543}
+{"ts": "2026-12-06T17:57:07.900", "kind": "sweep_point", "sweep": "adaptive_block", "value": 501, "MAE": 1.3, "Bias": -0.9, "f1": 0.8859595150530598}
+{"ts": "2026-12-06T17:57:10.196", "kind": "experiment", "exp_id": "E16", "stage": "segmentasyon", "changed": "Segment.: sabit eşik t=0.3", "MAE": 22.0, "RMSE": 22.059011763902753, "Bias": -22.0, "f1": 0.08373992673992674, "time_ms": 107.71691000045394}
+{"ts": "2026-12-06T17:57:12.313", "kind": "experiment", "exp_id": "E17", "stage": "segmentasyon", "changed": "Segment.: Otsu", "MAE": 1.8, "RMSE": 2.1908902300206643, "Bias": -0.4, "f1": 0.8948725126245941, "time_ms": 135.3011599997444}
+{"ts": "2026-12-06T17:57:17.004", "kind": "experiment", "exp_id": "E18", "stage": "segmentasyon", "changed": "Segment.: adaptif Gauss (b=151, c=0.05)", "MAE": 1.1, "RMSE": 1.449137674618944, "Bias": -0.1, "f1": 0.858588367845537, "time_ms": 396.8858499992166}
+{"ts": "2026-12-06T17:57:19.181", "kind": "experiment", "exp_id": "E19", "stage": "segmentasyon", "changed": "Segment.: adaptif ortalama (b=151, c=0.05)", "MAE": 1.5, "RMSE": 1.816590212458495, "Bias": -0.9, "f1": 0.8909264586785401, "time_ms": 143.27187000044432}
+{"ts": "2026-12-06T17:57:21.420", "kind": "experiment", "exp_id": "E20", "stage": "segmentasyon", "changed": "Segment.: K-means (k=3, 2 ön plan)", "MAE": 10.2, "RMSE": 14.498275759551547, "Bias": -9.0, "f1": 0.5681257207177651, "time_ms": 133.64199999959965}
+{"ts": "2026-12-06T17:57:23.479", "kind": "experiment", "exp_id": "E21", "stage": "segmentasyon", "changed": "Segment.: Triangle", "MAE": 1.8, "RMSE": 2.1908902300206643, "Bias": -0.4, "f1": 0.8948725126245941, "time_ms": 130.24857000018528}
+{"ts": "2026-12-06T17:57:25.789", "kind": "experiment", "exp_id": "E22", "stage": "segmentasyon", "changed": "Segment.: Li", "MAE": 1.8, "RMSE": 2.1908902300206643, "Bias": -0.4, "f1": 0.8948725126245941, "time_ms": 155.49691999985953}
+{"ts": "2026-12-06T17:57:25.789", "kind": "stage_best", "stage": "segmentasyon", "exp_id": "E18"}
+{"ts": "2026-12-06T17:57:30.399", "kind": "experiment", "exp_id": "E23", "stage": "morfoloji", "changed": "Morf.: yok", "MAE": 175.7, "RMSE": 181.51225853919618, "Bias": 175.7, "f1": 0.12294193725985485, "time_ms": 377.6055000001179}
+{"ts": "2026-12-06T17:57:34.524", "kind": "experiment", "exp_id": "E24", "stage": "morfoloji", "changed": "Morf.: erozyon r=3", "MAE": 3.6, "RMSE": 4.171330722922842, "Bias": -3.4, "f1": 0.8541303132656936, "time_ms": 351.5250500005095}
+{"ts": "2026-12-06T17:57:39.191", "kind": "experiment", "exp_id": "E25", "stage": "morfoloji", "changed": "Morf.: genişleme r=3", "MAE": 22.0, "RMSE": 22.059011763902753, "Bias": -22.0, "f1": 0.08373992673992674, "time_ms": 354.69298999969396}
+{"ts": "2026-12-06T17:57:43.380", "kind": "experiment", "exp_id": "E26", "stage": "morfoloji", "changed": "Morf.: açma r=3", "MAE": 1.1, "RMSE": 1.449137674618944, "Bias": -0.1, "f1": 0.858588367845537, "time_ms": 352.8054100002919}
+{"ts": "2026-12-06T17:57:47.591", "kind": "experiment", "exp_id": "E27", "stage": "morfoloji", "changed": "Morf.: açma r=7", "MAE": 3.5, "RMSE": 4.06201920231798, "Bias": -2.9, "f1": 0.7949061544153609, "time_ms": 356.6082000001188}
+{"ts": "2026-12-06T17:57:52.251", "kind": "experiment", "exp_id": "E28", "stage": "morfoloji", "changed": "Morf.: kapama r=3", "MAE": 22.0, "RMSE": 22.059011763902753, "Bias": -22.0, "f1": 0.08373992673992674, "time_ms": 357.6293399998576}
+{"ts": "2026-12-06T17:57:56.908", "kind": "experiment", "exp_id": "E29", "stage": "morfoloji", "changed": "Morf.: kapama r=7", "MAE": 22.0, "RMSE": 22.059011763902753, "Bias": -22.0, "f1": 0.08373992673992674, "time_ms": 356.46520999998756}
+{"ts": "2026-12-06T17:58:01.298", "kind": "experiment", "exp_id": "E30", "stage": "morfoloji", "changed": "Morf.: açma r3 → kapama r3", "MAE": 1.4, "RMSE": 2.04939015319192, "Bias": 0.2, "f1": 0.8797994990489391, "time_ms": 363.24036999931195}
+{"ts": "2026-12-06T17:58:06.032", "kind": "experiment", "exp_id": "E31", "stage": "morfoloji", "changed": "Morf.: kapama r3 → açma r3", "MAE": 21.2, "RMSE": 21.438283513378586, "Bias": -21.2, "f1": 0.08841025641025642, "time_ms": 358.17878000007113}
+{"ts": "2026-12-06T17:58:10.719", "kind": "experiment", "exp_id": "E32", "stage": "morfoloji", "changed": "Morf.: açma r3 → delik doldurma", "MAE": 1.1, "RMSE": 1.449137674618944, "Bias": -0.1, "f1": 0.858588367845537, "time_ms": 395.53292999953555}
+{"ts": "2026-12-06T17:58:16.174", "kind": "experiment", "exp_id": "E33", "stage": "morfoloji", "changed": "Morf.: kapama r3 → açma r5 → delik d.", "MAE": 21.7, "RMSE": 21.787611158637837, "Bias": -21.7, "f1": 0.09165734265734264, "time_ms": 405.83284000003914}
+{"ts": "2026-12-06T17:58:16.174", "kind": "stage_best", "stage": "morfoloji", "exp_id": "E26"}
+{"ts": "2026-12-06T17:58:16.174", "kind": "run_end", "status": "error:ValueError", "duration_s": 245.461}

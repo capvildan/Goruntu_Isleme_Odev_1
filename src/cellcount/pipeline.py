@@ -136,7 +136,7 @@ def with_step(spec: dict, kind: str, new_steps: list[dict] | dict, name: str | N
         new_steps = [new_steps]
     spec = copy.deepcopy(spec)
     steps = spec["steps"]
-    idx = [i for i, s in enumerate(steps) if OPS[s["op"]].kind == kind and s["op"] != "label"]
+    idx = [i for i, s in enumerate(steps) if OPS[s["op"]].kind == kind]
     if idx:
         first = idx[0]
         steps = [s for i, s in enumerate(steps) if i not in idx]
