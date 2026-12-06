@@ -1,0 +1,12 @@
+2026-12-06 19:21:22 | INFO    | Koşu başladı: 20261206-192122_s12_sensitivity (seed=31027, commit=9eaf8c6)
+2026-12-06 19:21:29 | INFO    | watershed smooth_sigma   0.0     MAE=1.10 RMSE=1.45 Bias=+0.70 F1=0.840
+2026-12-06 19:21:37 | INFO    | watershed smooth_sigma   1.0     MAE=1.00 RMSE=1.26 Bias=+0.60 F1=0.841
+2026-12-06 19:21:45 | INFO    | watershed smooth_sigma   2.0     MAE=1.00 RMSE=1.26 Bias=+0.60 F1=0.841
+2026-12-06 19:21:52 | INFO    | watershed smooth_sigma   3.0     MAE=1.10 RMSE=1.45 Bias=+0.50 F1=0.843
+2026-12-06 19:22:00 | INFO    | watershed smooth_sigma   4.0     MAE=1.10 RMSE=1.45 Bias=+0.30 F1=0.847
+2026-12-06 19:22:08 | INFO    | açma SE şekli            disk    MAE=1.00 RMSE=1.26 Bias=+0.60 F1=0.841
+2026-12-06 19:22:16 | INFO    | açma SE şekli            square  MAE=1.70 RMSE=2.51 Bias=+0.50 F1=0.814
+2026-12-06 19:22:24 | INFO    | HE bin sayısı            64      MAE=3.20 RMSE=4.10 Bias=-0.60 F1=0.534
+2026-12-06 19:22:32 | INFO    | HE bin sayısı            128     MAE=2.00 RMSE=2.61 Bias=+1.00 F1=0.860
+2026-12-06 19:22:40 | INFO    | HE bin sayısı            256     MAE=1.00 RMSE=1.26 Bias=+0.60 F1=0.841
+2026-12-06 19:22:40 | INFO    | Koşu bitti: durum=ok, süre=78.24 s, olay=13, iz=0

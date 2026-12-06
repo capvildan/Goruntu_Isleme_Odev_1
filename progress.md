@@ -61,3 +61,7 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 
 ### 19:20 — Rapor PDF'inin repoya eklenmesi
 - Kullanıcı kararıyla `report/main.pdf` .gitignore'dan çıkarılıp versiyon kontrolüne eklendi. §18.5 yalnız orijinal görüntüleri, referans maskeleri ve kopyalarını açıkça yasaklıyor; PDF için doğrudan yasak yok. Veri görüntüsü içeren tekil şekil dosyaları (`figures/private/`) ve veri seti git dışında kalmaya devam ediyor.
+
+### 19:30 — §20 akademik/deneysel kurallar kontrolü
+- 10 madde kanıtla kontrol edildi: `docs/KURAL_UYUM_20.md`.
+- Taranmamış üç varsayılan parametre (watershed σ=2, disk SE, HE 256 bin) için yalnız dev üzerinde kilit sonrası duyarlılık analizi (`s12_sensitivity.py`): üçü de en iyi değer; nihai pipeline değişmedi. Rapor §IV'e bir paragraf eklendi.

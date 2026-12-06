@@ -274,6 +274,10 @@ Watershed'in Count MAE kazancı, sönük hücrelerin kaçırılmasından doğan 
 oluşan fazla sayım tarafından dengelenmesinden kaynaklanmaktadır; nitekim nesne düzeyi F1 0.859'dan 0.841'e düşmüştür.
 Bu, yalnızca sayım hatasına dayalı seçimin hata telafisini ödüllendirebileceğini gösteren önemli bir bulgudur. Min.\ alan
 taramasında 100~px optimum olmuştur; daha küçük eşikler gürültüyü, daha büyükleri bölünme evresindeki küçük hücreleri kaybettirir.
+Taramalara dahil edilmeyen üç sabit parametre için yalnızca geliştirme kümesinde ek duyarlılık analizi yapılmıştır
+(nihai pipeline'ı değiştirmez; \texttt{results/sweeps/sensitivity\_post\_lock.csv}): mesafe haritası yumuşatma $\sigma\in\{0,1,2,3,4\}$
+için MAE 1.10/1.00/1.00/1.10/1.10, disk yerine kare yapılandırma elemanı için 1.70, HE bin sayısı 64/128/256 için
+3.20/2.00/1.00'dır. Kullanılan varsayılanlar ($\sigma=2$, disk, 256 bin) en iyi değerlerdir.
 
 % =============================================================================
 \section{DOĞRULAMA VE NİHAİ YÖNTEMİN BELİRLENMESİ}

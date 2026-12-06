@@ -1,0 +1,86 @@
+{
+  "run_id": "20261206-192122_s12_sensitivity",
+  "stage": "s12_sensitivity",
+  "started_at": "2026-12-06T19:21:22",
+  "seed": 31027,
+  "git_commit": "9eaf8c6",
+  "python": "3.12.10",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cv2": "5.1.0",
+    "skimage": "0.26.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "tifffile": "2026.11.26"
+  },
+  "params": {
+    "grid": [
+      [
+        "watershed smooth_sigma",
+        "watershed_split",
+        "smooth_sigma",
+        "0.0"
+      ],
+      [
+        "watershed smooth_sigma",
+        "watershed_split",
+        "smooth_sigma",
+        "1.0"
+      ],
+      [
+        "watershed smooth_sigma",
+        "watershed_split",
+        "smooth_sigma",
+        "2.0"
+      ],
+      [
+        "watershed smooth_sigma",
+        "watershed_split",
+        "smooth_sigma",
+        "3.0"
+      ],
+      [
+        "watershed smooth_sigma",
+        "watershed_split",
+        "smooth_sigma",
+        "4.0"
+      ],
+      [
+        "açma SE şekli",
+        "opening",
+        "shape",
+        "disk"
+      ],
+      [
+        "açma SE şekli",
+        "opening",
+        "shape",
+        "square"
+      ],
+      [
+        "HE bin sayısı",
+        "hist_equalize",
+        "nbins",
+        "64"
+      ],
+      [
+        "HE bin sayısı",
+        "hist_equalize",
+        "nbins",
+        "128"
+      ],
+      [
+        "HE bin sayısı",
+        "hist_equalize",
+        "nbins",
+        "256"
+      ]
+    ]
+  },
+  "duration_s": 78.245,
+  "status": "ok",
+  "n_events": 13,
+  "n_traces": 0
+}

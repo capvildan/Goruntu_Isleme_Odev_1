@@ -1,0 +1,11 @@
+parametre,op,anahtar,deger,kilitli_varsayilan,dev_MAE,dev_RMSE,dev_Bias,dev_F1
+watershed smooth_sigma,watershed_split,smooth_sigma,0.0,False,1.1000,1.4491,0.7000,0.8396
+watershed smooth_sigma,watershed_split,smooth_sigma,1.0,False,1.0000,1.2649,0.6000,0.8412
+watershed smooth_sigma,watershed_split,smooth_sigma,2.0,True,1.0000,1.2649,0.6000,0.8412
+watershed smooth_sigma,watershed_split,smooth_sigma,3.0,False,1.1000,1.4491,0.5000,0.8430
+watershed smooth_sigma,watershed_split,smooth_sigma,4.0,False,1.1000,1.4491,0.3000,0.8470
+açma SE şekli,opening,shape,disk,True,1.0000,1.2649,0.6000,0.8412
+açma SE şekli,opening,shape,square,False,1.7000,2.5100,0.5000,0.8136
+HE bin sayısı,hist_equalize,nbins,64,False,3.2000,4.0988,-0.6000,0.5342
+HE bin sayısı,hist_equalize,nbins,128,False,2.0000,2.6077,1.0000,0.8604
+HE bin sayısı,hist_equalize,nbins,256,True,1.0000,1.2649,0.6000,0.8412
