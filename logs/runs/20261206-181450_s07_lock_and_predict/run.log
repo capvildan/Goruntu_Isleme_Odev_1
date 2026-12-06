@@ -1,0 +1,18 @@
+2026-12-06 18:14:51 | INFO    | Koşu başladı: 20261206-181450_s07_lock_and_predict (seed=31027, commit=af14bed)
+2026-12-06 18:14:52 | INFO    | 02/t003.tif [B1] baseline= 20 nihai= 24
+2026-12-06 18:14:52 | INFO    | 02/t004.tif [B1] baseline= 18 nihai= 26
+2026-12-06 18:14:53 | INFO    | 02/t005.tif [B1] baseline= 16 nihai= 26
+2026-12-06 18:14:54 | INFO    | 02/t006.tif [B1] baseline= 20 nihai= 25
+2026-12-06 18:14:55 | INFO    | 02/t007.tif [B1] baseline= 22 nihai= 27
+2026-12-06 18:14:55 | INFO    | 02/t030.tif [B2] baseline= 21 nihai= 29
+2026-12-06 18:14:56 | INFO    | 02/t031.tif [B2] baseline= 20 nihai= 26
+2026-12-06 18:14:57 | INFO    | 02/t032.tif [B2] baseline= 22 nihai= 29
+2026-12-06 18:14:58 | INFO    | 02/t033.tif [B2] baseline= 21 nihai= 34
+2026-12-06 18:14:58 | INFO    | 02/t034.tif [B2] baseline= 34 nihai= 33
+2026-12-06 18:14:59 | INFO    | 02/t045.tif [B3] baseline= 38 nihai= 30
+2026-12-06 18:15:00 | INFO    | 02/t046.tif [B3] baseline= 43 nihai= 35
+2026-12-06 18:15:01 | INFO    | 02/t047.tif [B3] baseline= 45 nihai= 35
+2026-12-06 18:15:01 | INFO    | 02/t048.tif [B3] baseline= 32 nihai= 39
+2026-12-06 18:15:02 | INFO    | 02/t049.tif [B3] baseline= 41 nihai= 33
+2026-12-06 18:15:02 | INFO    | Kilit manifesti yazıldı. Şimdi AYRI bir commit atılmalı (s08 bunu doğrular).
+2026-12-06 18:15:02 | INFO    | Koşu bitti: durum=ok, süre=11.56 s, olay=19, iz=180
