@@ -1,0 +1,32 @@
+# Veri seti (§18.5: CTC görüntüleri ve maskeleri repoya konmaz)
+data/
+*.zip
+*.tif
+*.tiff
+
+# Veri görüntüsü içeren türev görseller (yalnız rapor/özel teslim için)
+figures/private/
+
+# Ortam ve araçlar
+.venv/
+tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Notebook'un çalıştırılmış kopyaları (repoda yalnız çıktısı temiz main.ipynb)
+*.executed.ipynb
+
+# LaTeX ara dosyaları
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+
+# Yönerge belgesi (ders materyali; yerelde tutulur)
+*.docx
+
+# Claude yerel ayarları
+.claude/settings.local.json
