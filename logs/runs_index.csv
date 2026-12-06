@@ -8,3 +8,4 @@ run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
 20261206-175853_s05_experiments,s05_experiments,2026-12-06T17:58:53,795.623,ok,dbb2ce2,177,3740,31027
 20261206-181353_s06_validation,s06_validation,2026-12-06T18:13:53,39.813,ok,e03e908,8,140,31027
 20261206-181450_s07_lock_and_predict,s07_lock_and_predict,2026-12-06T18:14:50,11.564,ok,af14bed,19,180,31027
+20261206-181524_s08_evaluate_test,s08_evaluate_test,2026-12-06T18:15:24,12.929,ok,1eae999,6,0,31027
