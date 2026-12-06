@@ -194,8 +194,8 @@ def fig3_seg_morph(dev_frame, A_spec, crop, exp):
     fig, axes = plt.subplots(2, 6, figsize=(7.16, 3.0))
     for k, (n, m) in enumerate(segs):
         axes[0, k].imshow(m[crop], cmap="gray", vmin=0, vmax=1); axes[0, k].set_title(f"{n}", fontsize=6.2, loc="center")
-    axes[0, 4].imshow(viz.label_overlay(img, ccl)[crop]); axes[0, 4].set_title(f"Açma+CCL\n{int(ccl[crop].max() and len(np.unique(ccl[crop]))-1)} nesne (kırpıntı)", fontsize=6.2, loc="center")
-    axes[0, 5].imshow(viz.label_overlay(img, wsl)[crop]); axes[0, 5].set_title(f"DT+watershed md={md}\n{len(np.unique(wsl[crop]))-1} nesne (kırpıntı)", fontsize=6.2, loc="center")
+    axes[0, 4].imshow(viz.label_overlay(img, ccl)[crop]); axes[0, 4].set_title(f"Açma r=3 + DD + CCL\nmin alan 100: {len(np.unique(ccl[crop]))-1} nesne (kırpıntı)", fontsize=6.2, loc="center")
+    axes[0, 5].imshow(viz.label_overlay(img, wsl)[crop]); axes[0, 5].set_title(f"DT+watershed md={md}\nmin alan 100: {len(np.unique(wsl[crop]))-1} nesne (kırpıntı)", fontsize=6.2, loc="center")
     for k, (n, m) in enumerate(morphs):
         axes[1, k].imshow(m[crop], cmap="gray", vmin=0, vmax=1)
     for a in axes.ravel():
@@ -414,8 +414,8 @@ def chart_test(tr, summ, blocks, errs, deltas):
     fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.3), sharey=True)
     for ax, (b, d) in zip(axes, tr.groupby("Blok")):
         ax.plot(d["Kare no"], d["Gerçek sayı"], marker="o", ms=4, color=viz.PALETTE["gt"], label="Gerçek (TRA)", lw=1.8)
-        ax.plot(d["Kare no"], d["Baseline tahmini"], marker="s", ms=3.5, color=viz.PALETTE["baseline"], ls="--", label="Baseline")
-        ax.plot(d["Kare no"], d["Nihai tahmin"], marker="^", ms=4, color=viz.PALETTE["final"], label="Nihai pipeline")
+        ax.plot(d["Kare no"], d["Baseline tahmini"], marker="s", ms=3.5, color=viz.PALETTE["baseline"], ls="--", label="Baseline (Otsu+CCL, A=50)")
+        ax.plot(d["Kare no"], d["Nihai tahmin"], marker="^", ms=4, color=viz.PALETTE["final"], label="Nihai (Pipeline A)")
         bm = blocks[blocks.block_id == b].set_index("method")
         ax.set_title(f"Blok {b} (t{d['Kare no'].min()}–{d['Kare no'].max()})\nMAE: baseline {bm.loc['Baseline', 'MAE']:.1f} · nihai {bm.loc['Nihai pipeline', 'MAE']:.1f}", fontsize=7)
         ax.set_xlabel("Kare numarası (Seq 02)"); ax.set_xticks(d["Kare no"])
@@ -505,7 +505,7 @@ def fig6_examples(tr, errs, fp):
         gt = io.read_tra("02", f)
         rf = run_pipeline(fp["final_pipeline"], img)
         rb = run_pipeline(fp["baseline"], img)
-        for row, (res, mname) in enumerate(((rf, "Nihai"), (rb, "Baseline"))):
+        for row, (res, mname) in enumerate(((rf, "Nihai: HE, adaptif G (b=151, c=0.05),\naçma r=3, DD, WS md=25, A=100"), (rb, "Baseline: Otsu, CCL,\nmin alan A=50"))):
             ax = axes[row, k]
             ov = viz.label_overlay(img, res["labels"], alpha=0.35)
             gb = find_boundaries(gt, mode="inner")
@@ -517,8 +517,8 @@ def fig6_examples(tr, errs, fp):
                 hit = lab[cy, cx] > 0 or (lab[gt == r.label] > 0).any()
                 ax.plot(cx, cy, marker="o" if hit else "x", ms=3 if hit else 5, color="#22C55E" if hit else "#EF4444", mew=1.2)
             e = res["count"] - int(t.loc[f, "Gerçek sayı"])
-            ax.set_title(f"{kind} · {mname} · Seq 02 t{f:03d}\ntahmin {res['count']} / gerçek "
-                         f"{int(t.loc[f, 'Gerçek sayı'])} (hata {e:+d})", fontsize=6.5, loc="center")
+            ax.set_title(f"{kind} · Seq 02 t{f:03d}\n{mname}\ntahmin {res['count']} / gerçek "
+                         f"{int(t.loc[f, 'Gerçek sayı'])} (hata {e:+d})", fontsize=5.8, loc="center")
             ax.axis("off")
     fig.suptitle("Test örnekleri (kilitli pipeline). Renkli bölgeler = tahmin nesneleri, beyaz kontur = TRA referansı,\n"
                  "yeşil ● = bulunan, kırmızı × = kaçırılan hücre. Üst satır: nihai pipeline, alt satır: baseline", fontsize=6.8, x=0.01, ha="left", y=0.995)

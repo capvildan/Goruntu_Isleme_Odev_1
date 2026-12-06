@@ -116,7 +116,10 @@ Seed, öğrenci numarasının son beş hanesi ile 2026'nın toplamıdır: $29001
 az 5 kare uzaklıktaki ($|\Delta t|\geq 6$) kareler arasından 10 geliştirme karesi ve (3) Seq~02'de çakışmayan, aralarında
 en az 5 kare bulunan 3 başlangıç noktası çekmek için kullanılmıştır. Koşullar sağlanmazsa aynı üreteçle deterministik
 yeniden çekiliş öngörülmüş; bu seed ile tüm koşullar ilk denemede sağlanmıştır. Seçim, hiçbir algoritma yazılmadan önce
-yapılıp ayrı bir commit ile kaydedilmiştir (\tabref{tab:selection}, Ek \figref{fig:seltime}).
+yapılıp ayrı bir commit ile kaydedilmiştir (\tabref{tab:selection}, Ek \figref{fig:seltime}). \tabref{tab:selection}'de
+görüldüğü gibi geliştirme kareleri sekansın başı (0, 4), ortası (36--50) ve sonuna (79, 80) dağılmış, doğrulama kareleri de
+16--91 aralığını kapsamaktadır; böylece seçim, sekans boyunca değişen hücre sayısını (20--25) ve parlaklığı temsil eder. Test
+blokları Seq~02'nin başı (B1), ortası (B2) ve bölünmelerin arttığı bölümünden (B3: referans 26$\rightarrow$30) gelir.
 
 \begin{table}[!t]
 \caption{Rastgele seçilen görüntüler ve veri grupları}
@@ -294,7 +297,11 @@ düşük RMSE'ye sahiptir. A'nın geliştirmedeki üstünlüğü (1.00) doğrula
 olması aşırı uyumun sınırlı olduğunu gösterir. Baseline doğrulamada 2.40 MAE ile adayların gerisindedir. A, watershed nedeniyle
 B ve C'den 1.6--1.8 kat yavaştır (640~ms); bu süre çevrim dışı sayım için kabul edilebilir bulunmuştur.
 Seçilen bütün parametreler \figref{fig:flow}, \texttt{final\_pipeline.json} ve Ek \tabref{tab:params}'da açıkça verilmiştir.
-Bu noktada nihai pipeline ve baseline sabitlenmiştir. \figref{fig:stages}, nihai pipeline'ın aşama aşama çıktılarını gösterir.
+Bu noktada nihai pipeline ve baseline sabitlenmiştir. \figref{fig:stages}, nihai pipeline'ın aşama aşama çıktılarını aynı geliştirme
+karesinde gösterir: HE sönük çekirdekleri arka plandan ayırır, adaptif eşik çekirdeklerle birlikte yoğun bir gürültü maskesi üretir
+(test karelerinde medyan $\approx$33\,000 bileşen), $r=3$ açma bu gürültüyü temizler ($\approx$50 bileşen), watershed ve min.\ alan
+sayımı tamamlar. Bu karede sayım 26, referans 24'tür; alt satırdaki büyütmede fazlalığın sönük ve dokulu bir çekirdeğin birkaç
+parçaya ayrılmasından geldiği görülür. Bu, Bölüm~VI'da testte baskın çıkan parçalanma hatasının geliştirme verisindeki erken bir işaretidir.
 
 \begin{table}[!t]
 \caption{Aday pipeline'ların doğrulama performansları (5 kare)}
@@ -349,26 +356,27 @@ görünmektedir).
 \end{table}
 
 \subsection{Doğrulama ile karşılaştırma ve hata örnekleri}
-Nihai pipeline'ın MAE'si doğrulamada \FPValMAE{} iken testte \FPTestMAE'tür (Ek \figref{fig:generalization}). Hata
-analizinde 15 test karesinde 66 kaçırma, 106 parçalanma ve 26 gürültü kaynaklı fazla nesne bulunmuş, birleşme hiç
-gözlenmemiştir. Başarılı örnekte (\figref{fig:examples}, t00\SuccessFrame) sayı doğru olmakla birlikte bu doğruluk kısmen 3
+Nihai pipeline'ın MAE'si doğrulamada \FPValMAE{} iken testte \FPTestMAE'tür (Ek \figref{fig:generalization}; hata türleri S8'de).
+\figref{fig:examples}, her sütunda aynı kareyi iki yöntemle karşılaştırır. Başarılı örnekte (\figref{fig:examples}, t00\SuccessFrame) sayı doğru olmakla birlikte bu doğruluk kısmen 3
 kaçırmanın 3 parçalanma ile telafisinden kaynaklanmaktadır. Hatalı örnekte (t0\FailureFrame, +9) sönük ve dokulu çekirdeklerin
-adaptif eşikle çok sayıda küçük parçaya ayrılması fazla sayıma yol açmıştır. Zorlayıcı örnekte (t0\ChallengeFrame) baseline,
-düşük Otsu eşiği nedeniyle gürültüyü nesne sayarak +12 hata yaparken nihai pipeline +4 hata yapmıştır.
+adaptif eşikle çok sayıda küçük parçaya ayrılması fazla sayıma yol açmıştır. Zorlayıcı örnekte (t0\ChallengeFrame) baseline
+çekirdek kenarlarındaki gürültü kümelerini ayrı nesne sayarak +12, nihai pipeline +4 hata yapmıştır.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{charts/fig5_temporal_counts.pdf}
 \caption{Üç test bloğu (Seq~02; B1: t3--7, B2: t30--34, B3: t45--49) için gerçek (TRA), baseline ve nihai pipeline hücre
-sayılarının zamansal değişimi. Başlıklarda blok bazında MAE verilmiştir.}
+sayılarının zamansal değişimi. Baseline: Otsu + CCL, min.\ alan 50~px; nihai (Pipeline A): HE, adaptif Gauss eşik ($b=151$, $c=0.05$),
+açma ($r=3$), delik doldurma, mesafe dönüşümü + watershed (md=25), min.\ alan 100~px. Başlıklarda blok bazında MAE verilmiştir.}
 \label{fig:temporal}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.86\textwidth]{private/fig6_success_failure_examples.png}
+\includegraphics[width=0.74\textwidth]{private/fig6_success_failure_examples.png}
 \caption{Başarılı (t00\SuccessFrame), hatalı (t0\FailureFrame) ve zorlayıcı (t0\ChallengeFrame) test sayım örneklerinin
-karşılaştırılması; üst satır nihai pipeline, alt satır baseline. Renkli bölgeler tahmin nesneleri, beyaz konturlar TRA referansları,
+karşılaştırılması; her sütunda aynı kare, üst satır nihai pipeline (HE, adaptif Gauss $b=151$, $c=0.05$, açma $r=3$, delik doldurma,
+watershed md=25, min.\ alan 100~px), alt satır baseline (Otsu, CCL, min.\ alan 50~px). Renkli bölgeler tahmin nesneleri, beyaz konturlar TRA referansları,
 yeşil daireler bulunan, kırmızı çarpılar kaçırılan hücrelerdir.}
 \label{fig:examples}
 \end{figure*}
@@ -436,13 +444,10 @@ olduğundan faz kontrast gibi çekirdeği parlak göstermeyen modalitelere doğr
 hücrelerde mesafe dönüşümü tabanlı ayırmanın sınırları burada sınanmamıştır, çünkü bu veri setinde birleşme hatası oluşmamıştır.
 (v) Sayım temelli seçim, hataların birbirini telafi etmesini ödüllendirebilir; nesne düzeyi ölçütlerin de kullanılması gerekir.
 
-\textbf{Geliştirilebilecek yönler.} Parlaklığa duyarsız normalizasyon (ör.\ arka plan gürültüsüne göre ölçeklenen ofset), histerezis
-eşikleme, yoğunluk tabanlı işaretçilerle watershed, çekirdek boyutuna göre ölçeklenen parametreler, sayım yanında nesne düzeyi
-F1'in de seçim ölçütüne katılması ve ardışık kareler arasında zamansal yumuşatma hatayı azaltabilir.
-
-\textbf{Sonuç.} Sistematik ve kontrollü deneylerle seçilen klasik pipeline, bağımsız testte baseline'a göre MAE'yi \%40 azaltmış
-ve zamansal olarak daha tutarlı sayımlar üretmiştir. Bulunan alan kayması, klasik yöntemlerde ön işleme adımlarının veri
-dağılımına duyarlılığını ve doğrulama kümesinin temsil gücünün önemini göstermektedir.
+\textbf{Geliştirilebilecek yönler ve sonuç.} Parlaklığa duyarsız normalizasyon, histerezis eşikleme, yoğunluk tabanlı
+işaretçili watershed, çekirdek boyutuna göre ölçeklenen parametreler, seçimde nesne düzeyi F1 ve zamansal yumuşatma hatayı
+azaltabilir. Kontrollü deneylerle seçilen klasik pipeline testte baseline'a göre MAE'yi \%40 azaltmış ve zamansal olarak daha
+tutarlı sayımlar üretmiştir; gözlenen alan kayması, ön işlemenin veri dağılımına duyarlılığını göstermektedir.
 
 % =============================================================================
 \begin{thebibliography}{99}

@@ -83,3 +83,7 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 - §VII, §15'in dokuz sorusuna numaralı cevaplar (S1–S9) olarak yeniden yazıldı; her cevap sayı + şekil referansı içerir.
 - Filtreler için görsel örnek yoktu → Ek şekil (fig_filter_comparison, E07–E15 aynı kare) eklendi.
 - Gövde ~7.6 sayfa (8 sınırı içinde).
+
+### 20:15 — §17 zorunlu tablo/şekil kontrolü
+- 5 tablo ve 6 şekil güncel PDF'te yönerge numaralarıyla mevcut; hepsi metinde anılıyor.
+- Düzeltmeler: Şekil 3 CCL/watershed panel başlıklarına açma r=3, DD, min alan 100; Şekil 5 göstergesine yöntem+parametre; Şekil 6 panel başlıklarına her iki yöntemin tüm parametreleri; Şekil 5–6 alt yazılarına parametreler; Şekil 4 ve Tablo 1 için metinde yorum paragrafları. Gövde 8 sayfa sınırında tutmak için §VI-C ve sonuç paragrafı kısaltıldı, Şekil 6 genişliği küçültüldü.
