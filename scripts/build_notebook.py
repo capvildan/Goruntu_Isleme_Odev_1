@@ -36,9 +36,8 @@ Bu notebook tüm adımları yönergedeki sırayla, tekrarlanabilir biçimde çal
 from pathlib import Path
 
 IN_COLAB = "google.colab" in sys.modules
-REPO_URL = os.environ.get("CELL_REPO_URL", "")  # Colab için: GitHub repo adresi (README'ye bakınız)
+REPO_URL = os.environ.get("CELL_REPO_URL", "https://github.com/capvildan/Goruntu_Isleme_Odev_1.git")
 if IN_COLAB and not Path("src/cellcount").exists():
-    assert REPO_URL, "Colab'da CELL_REPO_URL ortam değişkenine GitHub repo adresini verin."
     subprocess.run(["git", "clone", REPO_URL, "repo"], check=True)
     os.chdir("repo")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "tifffile", "imagecodecs", "plotly"], check=True)

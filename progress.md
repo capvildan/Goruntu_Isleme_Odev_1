@@ -73,4 +73,4 @@ Kronolojik kayıt. Her girdi: faz, yapılan, çıktılar, karar/gözlem, sonraki
 
 ### 19:45 — PDF'in repodan çıkarılması ve GitHub hazırlığı
 - Kullanıcı 'yönergede ne isteniyorsa' dedi: §18.5 gereği veri görüntülü şekiller içeren `report/main.pdf` repodan çıkarıldı; henüz push edilmemiş son üç commit'ten de `git filter-branch` ile silindi (kilit ve değerlendirme commit'leri değişmedi). Yerel yedek dal: `backup/pdf-oncesi-yedek` (push edilmez).
-- Depo: capvildan/Goruntu-Isleme-Odev-1 (public, kullanıcı isteği).
+- Depo: kullanıcı tarafından oluşturulan public https://github.com/capvildan/Goruntu_Isleme_Odev_1 (remote: origin).

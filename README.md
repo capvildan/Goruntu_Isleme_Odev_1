@@ -2,6 +2,8 @@
 
 Görüntü İşleme dersi yüksek lisans ara sınav projesi — **Vildan ÇAP** (öğrenci no 29001).
 
+Repository: <https://github.com/capvildan/Goruntu_Isleme_Odev_1>
+
 Cell Tracking Challenge **Fluo-N2DH-GOWT1** veri setindeki floresan mikroskobi görüntülerinde hücre (çekirdek) sayımı,
 yalnızca **klasik görüntü işleme** yöntemleriyle (OpenCV, NumPy, SciPy, scikit-image) yapılır. Yoğunluk dönüşümleri,
 filtreler, segmentasyon ve morfolojik işlemler kontrollü deneylerle karşılaştırılır; en uygun pipeline doğrulama kümesinde
@@ -65,7 +67,7 @@ Notebook'u repo kökünde açıp **Run All** yapmanız yeterlidir; veri yoksa in
 
 ### Google Colab
 1. `main.ipynb`'yi GitHub'dan Colab'da açın.
-2. İlk hücreden önce repo adresini verin: `import os; os.environ["CELL_REPO_URL"] = "https://github.com/<kullanıcı>/<repo>.git"`
+2. Notebook repoyu varsayılan olarak `https://github.com/capvildan/Goruntu_Isleme_Odev_1.git` adresinden klonlar (farklı bir çatal için `CELL_REPO_URL` ortam değişkeni).
 3. **Run All**. Notebook repoyu klonlar, eksik paketleri kurar, veriyi indirir.
 
 ### Komut satırı (aynı sıra)
