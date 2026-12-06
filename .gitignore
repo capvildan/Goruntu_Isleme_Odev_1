@@ -30,3 +30,7 @@ report/*.blg
 
 # Claude yerel ayarları
 .claude/settings.local.json
+
+# Derlenmiş rapor PDF'i veri seti görüntüleri içerir (§18.5) -> yalnız özel teslim ortamında
+report/main.pdf
+report/*.xdv

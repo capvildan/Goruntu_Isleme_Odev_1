@@ -1,0 +1,140 @@
+{
+  "hist_match_reference": "01/t036",
+  "stage_best": {
+    "yoğunluk": "E03",
+    "filtre": "E07",
+    "segmentasyon": "E18",
+    "morfoloji": "E32",
+    "ayırma": "E37",
+    "min alan": "E41"
+  },
+  "candidates": [
+    {
+      "name": "Pipeline A",
+      "steps": [
+        {
+          "op": "to_float"
+        },
+        {
+          "op": "hist_equalize"
+        },
+        {
+          "op": "no_filter"
+        },
+        {
+          "op": "threshold_adaptive",
+          "params": {
+            "block_size": 151,
+            "c": 0.05,
+            "method": "gaussian"
+          }
+        },
+        {
+          "op": "opening",
+          "params": {
+            "radius": 3
+          }
+        },
+        {
+          "op": "fill_holes"
+        },
+        {
+          "op": "watershed_split",
+          "params": {
+            "min_distance": 25
+          }
+        },
+        {
+          "op": "count",
+          "params": {
+            "min_area": 100
+          }
+        }
+      ],
+      "rationale": "Kademeli tek faktör aramasında her aşamanın en iyisi (geliştirme MAE)."
+    },
+    {
+      "name": "Pipeline B",
+      "steps": [
+        {
+          "op": "to_float"
+        },
+        {
+          "op": "hist_equalize"
+        },
+        {
+          "op": "no_filter"
+        },
+        {
+          "op": "threshold_adaptive",
+          "params": {
+            "block_size": 151,
+            "c": 0.05,
+            "method": "gaussian"
+          }
+        },
+        {
+          "op": "opening",
+          "params": {
+            "radius": 3
+          }
+        },
+        {
+          "op": "fill_holes"
+        },
+        {
+          "op": "label"
+        },
+        {
+          "op": "count",
+          "params": {
+            "min_area": 100
+          }
+        }
+      ],
+      "rationale": "A'nın watershed ayırması olmadan hâli (daha basit; ayırmanın katkısını sınar)."
+    },
+    {
+      "name": "Pipeline C",
+      "steps": [
+        {
+          "op": "to_float"
+        },
+        {
+          "op": "hist_equalize"
+        },
+        {
+          "op": "no_filter"
+        },
+        {
+          "op": "threshold_fixed",
+          "params": {
+            "t": 0.78
+          }
+        },
+        {
+          "op": "opening",
+          "params": {
+            "radius": 3
+          }
+        },
+        {
+          "op": "fill_holes"
+        },
+        {
+          "op": "watershed_split",
+          "params": {
+            "min_distance": 25
+          }
+        },
+        {
+          "op": "count",
+          "params": {
+            "min_area": 100
+          }
+        }
+      ],
+      "rationale": "A ile aynı ön/son işlem; segmentasyon farklı aileden (global) en iyi yöntem: threshold_fixed {'t': 0.78}."
+    }
+  ]
+}

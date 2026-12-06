@@ -1,0 +1,72 @@
+2026-12-06 18:50:30 | INFO    | Koşu başladı: 20261206-185029_s05_experiments (seed=31027, commit=2e793e8)
+2026-12-06 18:50:30 | INFO    | Histogram eşleme referansı (yalnız dev): 01/t036
+2026-12-06 18:50:31 | INFO    | E00  [baseline    ] Baseline (Otsu + CCL, min alan dev)    MAE= 5.80 RMSE= 6.75 Bias=-3.60 F1=0.652 t=71ms
+2026-12-06 18:50:33 | INFO    | E01  [yoğunluk    ] Yoğunluk: orijinal                     MAE= 9.90 RMSE=10.33 Bias=-9.90 F1=0.631 t=134ms
+2026-12-06 18:50:36 | INFO    | E02  [yoğunluk    ] Yoğunluk: kontrast germe (p1–p99.5)    MAE= 7.50 RMSE= 8.23 Bias=-7.50 F1=0.692 t=160ms
+2026-12-06 18:50:38 | INFO    | E03  [yoğunluk    ] Yoğunluk: histogram eşitleme           MAE= 3.70 RMSE= 4.39 Bias=+3.70 F1=0.886 t=136ms
+2026-12-06 18:50:41 | INFO    | E04  [yoğunluk    ] Yoğunluk: CLAHE (clip 0.01, k 128)     MAE= 5.60 RMSE= 6.23 Bias=-5.60 F1=0.711 t=269ms
+2026-12-06 18:50:44 | INFO    | E05  [yoğunluk    ] Yoğunluk: histogram eşleme (dev ref)   MAE=10.70 RMSE=11.02 Bias=-10.70 F1=0.613 t=187ms
+2026-12-06 18:50:45 | INFO    | E06  [yoğunluk    ] Yoğunluk: gamma 0.5                    MAE= 5.70 RMSE= 6.22 Bias=-5.70 F1=0.834 t=114ms
+2026-12-06 18:50:45 | INFO    | ==> Aşama 'yoğunluk' en iyisi: E03
+2026-12-06 18:50:48 | INFO    | E07  [filtre      ] Filtre: yok                            MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=134ms
+2026-12-06 18:50:50 | INFO    | E08  [filtre      ] Filtre: Gauss 3×3                      MAE= 2.20 RMSE= 2.61 Bias=+2.20 F1=0.913 t=147ms
+2026-12-06 18:50:52 | INFO    | E09  [filtre      ] Filtre: Gauss 5×5                      MAE= 3.70 RMSE= 4.39 Bias=+3.70 F1=0.886 t=178ms
+2026-12-06 18:50:56 | INFO    | E10  [filtre      ] Filtre: Gauss 9×9                      MAE= 2.40 RMSE= 2.90 Bias=+2.00 F1=0.913 t=200ms
+2026-12-06 18:50:59 | INFO    | E11  [filtre      ] Filtre: medyan 3×3                     MAE=24.60 RMSE=33.31 Bias=+24.60 F1=0.674 t=190ms
+2026-12-06 18:51:02 | INFO    | E12  [filtre      ] Filtre: medyan 5×5                     MAE=82.10 RMSE=86.65 Bias=+82.10 F1=0.354 t=203ms
+2026-12-06 18:51:05 | INFO    | E13  [filtre      ] Filtre: bilateral (d9)                 MAE= 3.70 RMSE= 4.64 Bias=+3.50 F1=0.894 t=196ms
+2026-12-06 18:51:08 | INFO    | E14  [filtre      ] Filtre: Laplace keskinleştirme         MAE= 3.00 RMSE= 3.58 Bias=-3.00 F1=0.852 t=198ms
+2026-12-06 18:51:11 | INFO    | E15  [filtre      ] Filtre: Gauss 5 + unsharp mask         MAE= 4.10 RMSE= 4.44 Bias=+4.10 F1=0.902 t=196ms
+2026-12-06 18:51:11 | INFO    | ==> Aşama 'filtre' en iyisi: E07
+2026-12-06 18:52:53 | INFO    | Eşitlik (fixed_threshold): [0.76, 0.78, 0.8] -> dondurulmuş karar 0.78
+2026-12-06 18:52:53 | INFO    | Sweep fixed_threshold: en iyi 0.78 (MAE=1.40)
+2026-12-06 18:53:26 | INFO    | Sweep adaptive_offset: en iyi 0.05 (MAE=1.10)
+2026-12-06 18:54:02 | INFO    | Sweep adaptive_block: en iyi 151 (MAE=1.10)
+2026-12-06 18:54:04 | INFO    | E16  [segmentasyon] Segment.: sabit eşik t=0.78            MAE= 1.40 RMSE= 1.73 Bias=-1.20 F1=0.892 t=123ms
+2026-12-06 18:54:06 | INFO    | E17  [segmentasyon] Segment.: Otsu                         MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=137ms
+2026-12-06 18:54:12 | INFO    | E18  [segmentasyon] Segment.: adaptif Gauss (b=151, c=0.05) MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=433ms
+2026-12-06 18:54:14 | INFO    | E19  [segmentasyon] Segment.: adaptif ortalama (b=151, c=0.05) MAE= 1.50 RMSE= 1.82 Bias=-0.90 F1=0.891 t=163ms
+2026-12-06 18:54:16 | INFO    | E20  [segmentasyon] Segment.: K-means (k=3, 2 ön plan)     MAE=10.20 RMSE=14.50 Bias=-9.00 F1=0.568 t=136ms
+2026-12-06 18:54:18 | INFO    | E21  [segmentasyon] Segment.: Triangle                     MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=133ms
+2026-12-06 18:54:21 | INFO    | E22  [segmentasyon] Segment.: Li                           MAE= 1.80 RMSE= 2.19 Bias=-0.40 F1=0.895 t=159ms
+2026-12-06 18:54:21 | INFO    | ==> Aşama 'segmentasyon' en iyisi: E18
+2026-12-06 18:54:25 | INFO    | E23  [morfoloji   ] Morf.: yok                             MAE=175.70 RMSE=181.51 Bias=+175.70 F1=0.123 t=381ms
+2026-12-06 18:54:30 | INFO    | E24  [morfoloji   ] Morf.: erozyon r=3                     MAE= 3.60 RMSE= 4.17 Bias=-3.40 F1=0.854 t=354ms
+2026-12-06 18:54:34 | INFO    | E25  [morfoloji   ] Morf.: genişleme r=3                   MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=354ms
+2026-12-06 18:54:38 | INFO    | E26  [morfoloji   ] Morf.: açma r=3                        MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=354ms
+2026-12-06 18:54:43 | INFO    | E27  [morfoloji   ] Morf.: açma r=7                        MAE= 3.50 RMSE= 4.06 Bias=-2.90 F1=0.795 t=353ms
+2026-12-06 18:54:47 | INFO    | E28  [morfoloji   ] Morf.: kapama r=3                      MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=357ms
+2026-12-06 18:54:52 | INFO    | E29  [morfoloji   ] Morf.: kapama r=7                      MAE=22.00 RMSE=22.06 Bias=-22.00 F1=0.084 t=360ms
+2026-12-06 18:54:56 | INFO    | E30  [morfoloji   ] Morf.: açma r3 → kapama r3             MAE= 1.40 RMSE= 2.05 Bias=+0.20 F1=0.880 t=359ms
+2026-12-06 18:55:01 | INFO    | E31  [morfoloji   ] Morf.: kapama r3 → açma r3             MAE=21.20 RMSE=21.44 Bias=-21.20 F1=0.088 t=359ms
+2026-12-06 18:55:06 | INFO    | E32  [morfoloji   ] Morf.: açma r3 → delik doldurma        MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=405ms
+2026-12-06 18:55:11 | INFO    | E33  [morfoloji   ] Morf.: kapama r3 → açma r5 → delik d.  MAE=21.70 RMSE=21.79 Bias=-21.70 F1=0.092 t=374ms
+2026-12-06 18:55:11 | INFO    | Eşitlik (morfoloji): ['E26', 'E32'] -> dondurulmuş karar E32
+2026-12-06 18:55:11 | INFO    | ==> Aşama 'morfoloji' en iyisi: E32
+2026-12-06 18:55:16 | INFO    | E34  [ayırma      ] Ayırma: yok (CCL)                      MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=423ms
+2026-12-06 18:55:23 | INFO    | E35  [ayırma      ] Ayırma: DT + watershed md=11           MAE= 2.70 RMSE= 3.56 Bias=+2.70 F1=0.805 t=672ms
+2026-12-06 18:55:30 | INFO    | E36  [ayırma      ] Ayırma: DT + watershed md=17           MAE= 1.20 RMSE= 1.61 Bias=+0.80 F1=0.838 t=649ms
+2026-12-06 18:55:38 | INFO    | E37  [ayırma      ] Ayırma: DT + watershed md=25           MAE= 1.00 RMSE= 1.26 Bias=+0.60 F1=0.841 t=638ms
+2026-12-06 18:55:49 | INFO    | E38  [ayırma      ] Ayırma: h-maksima watershed h=2        MAE= 1.50 RMSE= 1.97 Bias=+1.30 F1=0.829 t=1088ms
+2026-12-06 18:55:49 | INFO    | ==> Aşama 'ayırma' en iyisi: E37
+2026-12-06 18:55:56 | INFO    | E39  [min alan    ] Min alan: 25 px                        MAE=18.10 RMSE=18.75 Bias=+18.10 F1=0.678 t=636ms
+2026-12-06 18:56:03 | INFO    | E40  [min alan    ] Min alan: 50 px                        MAE= 6.70 RMSE= 7.11 Bias=+6.70 F1=0.792 t=649ms
+2026-12-06 18:56:11 | INFO    | E41  [min alan    ] Min alan: 100 px                       MAE= 1.00 RMSE= 1.26 Bias=+0.60 F1=0.841 t=640ms
+2026-12-06 18:56:18 | INFO    | E42  [min alan    ] Min alan: 200 px                       MAE= 1.40 RMSE= 1.90 Bias=-1.20 F1=0.850 t=637ms
+2026-12-06 18:56:26 | INFO    | E43  [min alan    ] Min alan: 400 px                       MAE= 3.80 RMSE= 4.00 Bias=-3.80 F1=0.873 t=698ms
+2026-12-06 18:56:33 | INFO    | E44  [min alan    ] Min alan: 800 px                       MAE= 5.00 RMSE= 5.16 Bias=-5.00 F1=0.869 t=644ms
+2026-12-06 18:56:33 | INFO    | ==> Aşama 'min alan' en iyisi: E41
+2026-12-06 18:57:22 | INFO    | Sweep gaussian_ksize: en iyi 1 (MAE=1.00)
+2026-12-06 18:58:04 | INFO    | Sweep median_ksize: en iyi 3 (MAE=23.50)
+2026-12-06 18:58:51 | INFO    | Sweep clahe_clip: en iyi 0.01 (MAE=3.90)
+2026-12-06 18:59:25 | INFO    | Sweep gamma_value: en iyi 0.3 (MAE=2.10)
+2026-12-06 19:01:15 | INFO    | Sweep opening_radius: en iyi 3 (MAE=1.00)
+2026-12-06 19:02:31 | INFO    | Sweep closing_radius: en iyi 1 (MAE=7.20)
+2026-12-06 19:03:38 | INFO    | Sweep watershed_min_distance: en iyi 25 (MAE=1.00)
+2026-12-06 19:04:48 | INFO    | Sweep min_area: en iyi 100 (MAE=1.00)
+2026-12-06 19:04:55 | INFO    | PA   [aday pipeline] Pipeline A                             MAE= 1.00 RMSE= 1.26 Bias=+0.60 F1=0.841 t=649ms
+2026-12-06 19:05:00 | INFO    | PB   [aday pipeline] Pipeline B                             MAE= 1.10 RMSE= 1.45 Bias=-0.10 F1=0.859 t=396ms
+2026-12-06 19:05:04 | INFO    | PC   [aday pipeline] Pipeline C                             MAE= 1.20 RMSE= 1.61 Bias=-1.00 F1=0.884 t=361ms
+2026-12-06 19:05:04 | INFO    | Yeniden üretim: deney kimlikleri=True, metrikler=True, adaylar=True
+2026-12-06 19:05:04 | INFO    | Toplam 48 deney kaydı (45 kontrollü + 3 aday).
+2026-12-06 19:05:04 | INFO    | Koşu bitti: durum=ok, süre=874.57 s, olay=180, iz=3740

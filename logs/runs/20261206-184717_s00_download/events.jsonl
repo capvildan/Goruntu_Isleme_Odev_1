@@ -1,0 +1,9 @@
+{"ts": "2026-12-06T18:47:19.067", "kind": "run_start", "params": {"url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip", "data_root": "C:\\Users\\sinanduman\\Desktop\\Vildan Görüntü İşleme\\data\\Fluo-N2DH-GOWT1"}}
+{"ts": "2026-12-06T18:47:19.272", "kind": "zip_checksum", "sha256": "1a7bd9a7d1d10c4122c7782427b437246fb69cc3322a975485c04e206f64fc2c", "size_bytes": 59331035}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "01", "exists": true, "n_tif": 92}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "02", "exists": true, "n_tif": 92}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "01_GT/TRA", "exists": true, "n_tif": 92}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "02_GT/TRA", "exists": true, "n_tif": 92}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "01_GT/SEG", "exists": true, "n_tif": 30}
+{"ts": "2026-12-06T18:47:19.272", "kind": "folder_check", "folder": "02_GT/SEG", "exists": true, "n_tif": 20}
+{"ts": "2026-12-06T18:47:19.272", "kind": "run_end", "status": "ok", "duration_s": 1.612}

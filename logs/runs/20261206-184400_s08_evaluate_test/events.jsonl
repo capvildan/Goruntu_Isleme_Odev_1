@@ -1,0 +1,6 @@
+{"ts": "2026-12-06T18:44:01.231", "kind": "run_start", "params": {}}
+{"ts": "2026-12-06T18:44:01.616", "kind": "lock_verified", "manifest_ok": true, "lock_commit": "1eae999a6971dd6c80009fbd304379c1fe20dd79", "lock_commit_subject": "KİLİT (F7): Nihai pipeline ve test tahminleri — referanslar okunmadan"}
+{"ts": "2026-12-06T18:44:13.912", "kind": "artifact", "path": "test_results.csv", "description": "test sonuçları"}
+{"ts": "2026-12-06T18:44:13.912", "kind": "test_metrics", "method": "Baseline", "n": 15, "MAE": 7.333333333333333, "RMSE": 8.78635305459552, "Bias": 1.8666666666666667, "ExactAcc": 0.0, "MaxAbsErr": 18.0, "MAPE": 28.188034188034187, "mean_time_ms": 52.14713333333334}
+{"ts": "2026-12-06T18:44:13.912", "kind": "test_metrics", "method": "Nihai pipeline", "n": 15, "MAE": 4.4, "RMSE": 5.354126134736337, "Bias": 4.4, "ExactAcc": 0.13333333333333333, "MaxAbsErr": 9.0, "MAPE": 16.735870302536966, "mean_time_ms": 648.1643333333334}
+{"ts": "2026-12-06T18:44:13.927", "kind": "run_end", "status": "ok", "duration_s": 13.04}

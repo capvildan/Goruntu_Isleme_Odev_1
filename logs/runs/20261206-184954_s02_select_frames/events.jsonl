@@ -1,0 +1,4 @@
+{"ts": "2026-12-06T18:49:54.953", "kind": "run_start", "params": {"dev_sequence": "01", "n_validation": 5, "n_development": 10, "min_gap_dev_val": 5, "test_sequence": "02", "n_test_blocks": 3, "test_block_length": 5, "min_gap_test_blocks": 5, "max_attempts": 1000, "seed": 31027}}
+{"ts": "2026-12-06T18:49:54.953", "kind": "reproducibility_check", "identical": true}
+{"ts": "2026-12-06T18:49:54.953", "kind": "selection", "seed": 31027, "validation": [16, 25, 57, 72, 91], "development": [0, 4, 36, 37, 42, 46, 47, 50, 79, 80], "test_blocks": [[3, 4, 5, 6, 7], [30, 31, 32, 33, 34], [45, 46, 47, 48, 49]], "attempts": {"dev_val": 1, "test": 1}, "n_rejected": 0}
+{"ts": "2026-12-06T18:49:55.771", "kind": "run_end", "status": "ok", "duration_s": 1.041}

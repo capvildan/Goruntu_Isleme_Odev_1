@@ -1,0 +1,1897 @@
+{
+  "E00": {
+    "name": "Baseline",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 50
+        }
+      }
+    ],
+    "selected_by": "geliştirme MAE (s04 sweep)"
+  },
+  "E01": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "identity"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E02": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "contrast_stretch",
+        "params": {
+          "p_low": 1.0,
+          "p_high": 99.5
+        }
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E03": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E04": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "clahe",
+        "params": {
+          "clip_limit": 0.01,
+          "kernel_size": 128
+        }
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E05": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_match",
+        "params": {
+          "reference": "01/t036"
+        }
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E06": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "gamma",
+        "params": {
+          "gamma": 0.5
+        }
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E07": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E08": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 3
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E09": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E10": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 9
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E11": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "median",
+        "params": {
+          "ksize": 3
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E12": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "median",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E13": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "bilateral",
+        "params": {
+          "d": 9,
+          "sigma_color": 0.25,
+          "sigma_space": 5.0
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E14": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "laplacian_sharpen",
+        "params": {
+          "alpha": 1.0
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E15": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "gaussian",
+        "params": {
+          "ksize": 5
+        }
+      },
+      {
+        "op": "unsharp_mask",
+        "params": {
+          "ksize": 15,
+          "amount": 1.0
+        }
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E16": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_fixed",
+        "params": {
+          "t": 0.78
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E17": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_otsu"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E18": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E19": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "mean"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E20": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "kmeans",
+        "params": {
+          "k": 3,
+          "fg_clusters": 2
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E21": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_triangle"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E22": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_li"
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E23": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E24": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "erosion",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E25": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "dilation",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E26": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E27": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 7
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E28": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "closing",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E29": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "closing",
+        "params": {
+          "radius": 7
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E30": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "closing",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E31": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "closing",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E32": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E33": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "closing",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 5
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E34": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E35": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 11
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E36": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 17
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E37": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E38": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "hmax_watershed",
+        "params": {
+          "h": 2.0
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E39": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 25
+        }
+      }
+    ]
+  },
+  "E40": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 50
+        }
+      }
+    ]
+  },
+  "E41": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ]
+  },
+  "E42": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 200
+        }
+      }
+    ]
+  },
+  "E43": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 400
+        }
+      }
+    ]
+  },
+  "E44": {
+    "name": "R0",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 800
+        }
+      }
+    ]
+  },
+  "PA": {
+    "name": "Pipeline A",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ],
+    "rationale": "Kademeli tek faktör aramasında her aşamanın en iyisi (geliştirme MAE)."
+  },
+  "PB": {
+    "name": "Pipeline B",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "label"
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ],
+    "rationale": "A'nın watershed ayırması olmadan hâli (daha basit; ayırmanın katkısını sınar)."
+  },
+  "PC": {
+    "name": "Pipeline C",
+    "steps": [
+      {
+        "op": "to_float"
+      },
+      {
+        "op": "hist_equalize"
+      },
+      {
+        "op": "no_filter"
+      },
+      {
+        "op": "threshold_fixed",
+        "params": {
+          "t": 0.78
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes"
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ],
+    "rationale": "A ile aynı ön/son işlem; segmentasyon farklı aileden (global) en iyi yöntem: threshold_fixed {'t': 0.78}."
+  }
+}

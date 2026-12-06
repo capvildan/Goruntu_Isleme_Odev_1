@@ -7,82 +7,82 @@ Her faz: amaç → işler (checklist) → kabul kriterleri (`docs/ACCEPTANCE_CRI
 - [x] Python 3.12 venv (`.venv`), kütüphaneler (OpenCV, NumPy, SciPy, scikit-image, Matplotlib, pandas, seaborn, plotly, jupyter, pytest, tifffile+imagecodecs)
 - [x] `git init` (main)
 - [x] LaTeX derleyici (tectonic 0.17, `tools/`)
-- [x] `requirements.txt` (sabit sürümler), `.gitignore`
+- [x] `requirements.txt` (sabit sürümler), `.gitignore`, `.gitattributes`
 - [x] Kural dosyaları: `CLAUDE.md`, `AGENTS.md`, klasör bazlı `CLAUDE.md`
 - [x] Plan, kabul kriterleri, gereksinim matrisi, `progress.md`, `reviewer.md`, log→görsel eşlemesi
-- [x] İlk commit
+- [x] İlk commit (`08f1d86`)
 
 ## F1 — Veri indirme ve ön inceleme (§2)
 - [x] Training zip indirildi, açıldı (01, 02, *_GT/TRA, *_GT/SEG)
-- [ ] `s00_download.py` (tekrarlanabilir indirme + bütünlük kontrolü)
-- [ ] `s01_eda.py`: boyut, dtype, yoğunluk istatistikleri (her kare), histogramlar, zaman içinde parlaklık, Seq 01 GT'den hücre alanı/şekil/parlaklık dağılımları
-- [ ] Zorluk analizi: temas eden hücreler, gürültü, düşük kontrast, düzensiz arka plan (görsel örnekler)
-- [ ] Commit
+- [x] `s00_download.py` (tekrarlanabilir indirme + SHA-256 + klasör kontrolü)
+- [x] `s01_eda.py`: boyut, dtype, yoğunluk istatistikleri (184 kare), histogramlar, zaman içinde parlaklık, Seq 01 GT'den hücre alanı/şekil/parlaklık, temas oranı
+- [x] Zorluk analizi: temas eden hücreler, gürültü, düşük kontrast, düzensiz arka plan, sekanslar arası parlaklık farkı
+- [x] Commit (`56479d0`)
 
 ## F2 — Seed ile veri seçimi (§3) — **algoritmadan önce**
-- [ ] `selection.py` + `s02_select_frames.py` (seed 31027, deterministik tekrar prosedürü)
-- [ ] `selected_frames.csv` (dosya adı, kare no, grup, sekans, seed, blok, deneme no)
-- [ ] Seçim zaman çizelgesi grafiği
-- [ ] Seçim testleri
-- [ ] **Ayrı commit** (algoritma kodundan önce)
+- [x] `selection.py` + `s02_select_frames.py` (seed 31027, deterministik tekrar prosedürü)
+- [x] `selected_frames.csv` (filename, sequence, frame, group, block_id, seed, attempt)
+- [x] Seçim zaman çizelgesi grafiği
+- [x] Seçim testleri
+- [x] **Ayrı commit** (`a2c4a8e`, algoritma kodundan önce)
 
 ## F3 — Referans sayımlar (§4) — yalnız dev + val
-- [ ] `reference.py` (TRA benzersiz pozitif etiket sayısı)
-- [ ] `results/reference/dev_val_reference.csv`, notlar
-- [ ] Görsel kontrol: dev/val üzerine TRA etiket bindirme (`figures/private/`)
-- [ ] Commit
+- [x] `reference.py` (TRA benzersiz pozitif etiket sayısı)
+- [x] `results/reference/dev_val_reference.csv`, `reference_notes.md`
+- [x] Görsel kontrol panosu (`figures/private/reference_check_dev_val.png`)
+- [x] Commit (`4feaa88`)
 
 ## F4 — Baseline (§5)
-- [ ] Otsu + CCL (+ dev'den sabit min. alan sweep'i)
-- [ ] Dev/val sonuçları, görselleştirme
-- [ ] Commit
+- [x] Otsu + CCL (+ dev'den sabit min. alan sweep'i → 50 px)
+- [x] Dev sonuçları, görselleştirme
+- [x] Commit (`dbb2ce2`)
 
 ## F5 — Deneyler (§6–§10)
-- [ ] İşlem kütüphanesi (`ops.py`) + JSON tanımlı pipeline motoru + trace
-- [ ] Yoğunluk deneyleri (orijinal, contrast stretching, HE, CLAHE, histogram matching) + histogram şekli
-- [ ] Filtre deneyleri (yok, Gauss 3/5/9, median 3/5, bilateral, keskinleştirme ×2)
-- [ ] Segmentasyon (sabit, Otsu, adaptif ortalama/Gauss, K-means, Li/Triangle)
-- [ ] Morfoloji (E, D, O, C; SE 3/5/9; O→C, C→O; delik doldurma)
-- [ ] Temas eden hücre ayırma (distance transform + watershed, min_distance sweep)
-- [ ] Parametre sweep'leri (eşik, sigma, blok boyutu, SE yarıçapı, min alan, CLAHE clip, watershed)
-- [ ] ≥10 kontrollü deney → `experiments.csv` (Deney ID, Yoğunluk, Filtre, Segment., Morfoloji, Param., Count MAE + RMSE, Bias, süre, değişen faktör)
-- [ ] ≥3 tam aday pipeline (`config/candidates.json`)
-- [ ] Tüm dev görüntüleri için inceleme panoları (`figures/private/dev_review/`)
-- [ ] Commit(ler)
+- [x] İşlem kütüphanesi (`ops.py`) + JSON tanımlı pipeline motoru + trace
+- [x] Yoğunluk deneyleri (orijinal, kontrast germe, HE, CLAHE, histogram eşleme, gamma) + histogram şekli
+- [x] Filtre deneyleri (yok, Gauss 3/5/9, medyan 3/5, bilateral, Laplace, unsharp)
+- [x] Segmentasyon (sabit, Otsu, adaptif Gauss/ortalama, K-means, Triangle, Li)
+- [x] Morfoloji (E, D, O, C; SE 3/7; O→C, C→O, C→O→DD; delik doldurma)
+- [x] Temas eden hücre ayırma (DT + watershed md 11/17/25, h-maksima)
+- [x] 12 parametre sweep'i
+- [x] 45 kontrollü deney → `experiments.csv`
+- [x] 3 tam aday pipeline (`config/candidates.json`)
+- [x] Commit (`e03e908`)
+- [x] Eşitliklerin dondurulması (`config/frozen_decisions.json`) ve `--verify` yeniden üretim doğrulaması (metrikler + adaylar birebir)
 
 ## F6 — Doğrulama ve seçim (§11)
-- [ ] Adaylar 5 val görüntüsünde: MAE, RMSE, ort. süre → `validation_results.csv`
-- [ ] Seçim kuralı kodla uygulanır; gerekçe kaydı
-- [ ] Commit
+- [x] Adaylar 5 val görüntüsünde: MAE, RMSE, ort. süre → `validation_results.csv`
+- [x] Seçim kuralı kodla uygulandı → Pipeline A
+- [x] Commit (`af14bed`)
 
 ## F7 — Kilit ve test tahminleri (§12)
-- [ ] `final_pipeline.json` (nihai + baseline parametreleri)
-- [ ] 15 test karesi için nihai + baseline tahmini, **referans okunmadan** → `test_predictions_locked.csv`
-- [ ] `results/lock/lock_manifest.json` (SHA-256)
-- [ ] **Ayrı kilit commit'i**
+- [x] `final_pipeline.json` (nihai + baseline parametreleri)
+- [x] 15 test karesi için tahminler, **referans okunmadan** → `test_predictions_locked.csv`
+- [x] `results/lock/lock_manifest.json` (SHA-256)
+- [x] **Ayrı kilit commit'i** (`1eae999`)
 
 ## F8 — Test değerlendirmesi ve zamansal analiz (§13–§14)
-- [ ] Kilit doğrulama → test referansları okunur
-- [ ] `test_results.csv` (kare tablosu) + `results/test/test_summary.csv` (MAE, RMSE, Bias, Exact, süre)
-- [ ] Zamansal grafikler (3 blok), ardışık fark analizi
-- [ ] Hata analizi (birleşme/bölünme/kaçırma) + örnekler
-- [ ] **Ayrı commit** (kilit commit'inden sonra)
+- [x] Kilit doğrulama → test referansları okundu
+- [x] `test_results.csv` + `results/test/test_summary.csv`
+- [x] Zamansal grafikler (3 blok), ardışık fark analizi
+- [x] Hata analizi (birleşme/parçalanma/kaçırma/gürültü) + örnekler
+- [x] **Ayrı commit** (`3c2b189`)
 
 ## F9 — Görselleştirme, log paneli, notebook, README
-- [ ] Şekil 1–6 + ek grafikler; `report/generated/*.tex` tabloları
-- [ ] Log/trace paneli (Plotly HTML) + statik log grafikleri
-- [ ] `main.ipynb` (tüm adımları sırayla çağırır; çıktılar temiz)
-- [ ] `README.md` (§18.3 içeriği)
-- [ ] e2e testler yeşil
+- [x] Şekil 1–6 + ek grafikler; `report/generated/*.tex` tabloları (`2e793e8`)
+- [x] Log/trace paneli (Plotly HTML) + statik log grafikleri + konsol çıktısı görselleri
+- [x] `main.ipynb` (tüm adımları sırayla çağırır; çıktılar temiz)
+- [x] `README.md` (§18.3 içeriği)
+- [x] e2e testler
 - [ ] Commit
 
 ## F10 — IEEE rapor (§16–§17)
-- [ ] `report/main.tex` (IEEEtran conference), 8 bölüm, Tablo 1–5, Şekil 1–6, kaynakça
-- [ ] PDF derleme, sayfa sayısı kontrolü (6–8 + kaynakça/ek)
+- [x] `report/main.tex` (IEEEtran conference), 7 bölüm + kaynakça + ek, Tablo 1–5, Şekil 1–6
+- [x] PDF derleme (gövde 7 sayfa, kaynakça s. 8, ekler s. 9–16)
 - [ ] Commit
 
 ## F11 — Son review
 - [ ] `reviewer.md` kriterleriyle tam inceleme
 - [ ] Gereksinim matrisi tüm satırlar ☑
-- [ ] Temiz klondan yeniden üretim kontrolü (deterministik sonuçlar)
+- [ ] Yeniden üretim kontrolü (notebook uçtan uca + pytest)
 - [ ] Son commit

@@ -1,0 +1,12 @@
+{"ts": "2026-12-06T19:08:54.109", "kind": "run_start", "params": {"min_area_grid": [0, 10, 25, 50, 100, 200, 400, 800]}}
+{"ts": "2026-12-06T19:08:55.072", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 0, "MAE": 820.5, "Bias": 820.5}
+{"ts": "2026-12-06T19:08:55.941", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 10, "MAE": 42.4, "Bias": 42.4}
+{"ts": "2026-12-06T19:08:56.807", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 25, "MAE": 7.0, "Bias": 5.0}
+{"ts": "2026-12-06T19:08:57.673", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 50, "MAE": 5.8, "Bias": -3.6}
+{"ts": "2026-12-06T19:08:58.539", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 100, "MAE": 8.0, "Bias": -8.0}
+{"ts": "2026-12-06T19:08:59.425", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 200, "MAE": 10.3, "Bias": -10.3}
+{"ts": "2026-12-06T19:09:00.305", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 400, "MAE": 11.3, "Bias": -11.3}
+{"ts": "2026-12-06T19:09:01.171", "kind": "sweep_point", "sweep": "baseline_min_area", "min_area": 800, "MAE": 12.4, "Bias": -12.4}
+{"ts": "2026-12-06T19:09:01.181", "kind": "verify", "identical_baseline": true}
+{"ts": "2026-12-06T19:09:01.187", "kind": "baseline_fixed", "spec": {"name": "Baseline", "steps": [{"op": "to_float"}, {"op": "threshold_otsu"}, {"op": "label"}, {"op": "count", "params": {"min_area": 50}}], "selected_by": "geliştirme MAE (s04 sweep)"}, "dev_MAE": 5.8}
+{"ts": "2026-12-06T19:09:04.367", "kind": "run_end", "status": "ok", "duration_s": 10.405}

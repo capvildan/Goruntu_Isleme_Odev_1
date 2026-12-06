@@ -39,7 +39,8 @@ def write_manifest() -> dict:
 
 
 def _git(*args) -> str:
-    return subprocess.run(["git", *args], cwd=config.REPO_ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=config.REPO_ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout.strip()
 
 
 def verify_and_grant(require_git: bool = True) -> dict:

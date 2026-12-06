@@ -1,0 +1,34 @@
+{
+  "run_id": "20261206-184954_s02_select_frames",
+  "stage": "s02_select_frames",
+  "started_at": "2026-12-06T18:49:54",
+  "seed": 31027,
+  "git_commit": "2e793e8",
+  "python": "3.12.10",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cv2": "5.1.0",
+    "skimage": "0.26.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "tifffile": "2026.11.26"
+  },
+  "params": {
+    "dev_sequence": "01",
+    "n_validation": 5,
+    "n_development": 10,
+    "min_gap_dev_val": 5,
+    "test_sequence": "02",
+    "n_test_blocks": 3,
+    "test_block_length": 5,
+    "min_gap_test_blocks": 5,
+    "max_attempts": 1000,
+    "seed": 31027
+  },
+  "duration_s": 1.041,
+  "status": "ok",
+  "n_events": 4,
+  "n_traces": 0
+}

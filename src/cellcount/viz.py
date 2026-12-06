@@ -50,8 +50,8 @@ def save(fig, path: Path | str, pdf: bool = True) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path.with_suffix(".png"))
-    if pdf:
-        fig.savefig(path.with_suffix(".pdf"))
+    if pdf:  # sabit meta veri: yeniden üretimde PDF'ler gereksiz yere değişmesin
+        fig.savefig(path.with_suffix(".pdf"), metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     return path.with_suffix(".png")
 

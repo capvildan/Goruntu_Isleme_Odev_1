@@ -6,7 +6,9 @@ tabloya eklenir (aday değildir). Seçimden sonra nihai pipeline ve baseline sab
 """
 import _bootstrap  # noqa: F401
 import json
+import sys
 
+import numpy as np
 import pandas as pd
 
 from cellcount import config, ops
@@ -16,6 +18,11 @@ from cellcount.runlog import RunLogger
 from cellcount.selection_rule import select_final
 
 OUT = config.RESULTS_DIR / "validation"
+# Seçim bir kez yapılır; sonuç dosyası varsa yeniden koşu "doğrulama" modundadır (süreler yeniden ölçülür,
+# kayıtlı seçim değiştirilmez; MAE/RMSE ve seçilen pipeline karşılaştırılır).
+VERIFY = config.VALIDATION_CSV.exists() and "--force" not in sys.argv
+if VERIFY:
+    OUT = OUT / "rerun"
 N_TIMING_REPEATS = 3  # süre ölçümünün kararlılığı için tekrar sayısı (medyan alınır)
 
 
@@ -37,7 +44,6 @@ def main() -> None:
             for rep in range(N_TIMING_REPEATS):
                 df, m = evaluate(spec, val, run if rep == 0 else None, exp_id=f"VAL_{name}", trace_steps=(rep == 0))
                 times.append(df.time_ms.values)
-            import numpy as np
             df["time_ms"] = np.median(np.stack(times), axis=0)
             m["mean_time_ms"] = float(df.time_ms.mean())
             _, mdev = evaluate(spec, dev, None, exp_id=f"DEV_{name}", with_objects=False, trace_steps=False)
@@ -62,7 +68,18 @@ def main() -> None:
             "Filtre": r["desc"]["filter"], "Segment.": r["desc"]["segmentation"], "Morfoloji": r["desc"]["morphology"],
             "Ayırma": r["desc"]["splitting"], "Min alan": r["desc"]["min_area"], "Param.": r["desc"]["params"]}
             for r in rows])
-        table.to_csv(config.VALIDATION_CSV, index=False, float_format="%.4f")
+        val_path = OUT / "validation_results.csv" if VERIFY else config.VALIDATION_CSV
+        table.to_csv(val_path, index=False, float_format="%.4f")
+        if VERIFY:
+            old = pd.read_csv(config.VALIDATION_CSV).fillna("")
+            same = (old.Pipeline.tolist() == table.Pipeline.tolist()
+                    and np.allclose(old["Validation MAE"], table["Validation MAE"], atol=1e-3)
+                    and np.allclose(old["Validation RMSE"], table["Validation RMSE"], atol=1e-3)
+                    and old[old["Seçim"].astype(str).str.contains("Seçildi")].Pipeline.tolist() == [best["name"]])
+            run.event("verify", identical_metrics_and_selection=bool(same))
+            run.info(f"Doğrulama yeniden üretimi (MAE, RMSE, seçim aynı mı): {same}")
+            if not same:
+                raise RuntimeError("Doğrulama sonuçları kayıtlı sonuçlarla uyuşmuyor")
         pd.concat(per_image).to_csv(OUT / "per_image.csv", index=False, float_format="%.4f")
         final = [c for c in cands["candidates"] if c["name"] == best["name"]][0]
         with open(OUT / "selection.json", "w", encoding="utf-8") as f:
@@ -70,7 +87,7 @@ def main() -> None:
                        "final_spec": final, "baseline_spec": baseline,
                        "scores": [{k: v for k, v in r.items() if k != "desc"} for r in rows]}, f, indent=2, ensure_ascii=False)
         run.event("final_selection", selected=best["name"], reason=reason)
-        run.artifact(config.VALIDATION_CSV, "doğrulama tablosu")
+        run.artifact(val_path, "doğrulama tablosu")
 
 
 if __name__ == "__main__":

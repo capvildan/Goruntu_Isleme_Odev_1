@@ -80,7 +80,7 @@ def draw_flow(ax, boxes, colors, y=0.5, h=0.62, title=None, sub=None):
                                     fc=colors[k] + "1A", ec=colors[k], lw=1.2))
         ax.add_patch(FancyBboxPatch((x, y + h / 2 - 0.16), w, 0.16, boxstyle="round,pad=0.004,rounding_size=0.018",
                                     fc=colors[k], ec=colors[k], lw=1.2))
-        ax.text(x + w / 2, y + h / 2 - 0.08, head, ha="center", va="center", color="white", fontsize=7.2, fontweight="bold")
+        ax.text(x + w / 2, y + h / 2 - 0.08, head, ha="center", va="center", color="white", fontsize=6.4, fontweight="bold")
         ax.text(x + w / 2, y - 0.07, body, ha="center", va="center", color=viz.PALETTE["ink"], fontsize=6.4, linespacing=1.35)
         if k:
             ax.add_patch(FancyArrowPatch((xs[k - 1] + w + 0.002, y), (x - 0.002, y), arrowstyle="-|>",
@@ -553,6 +553,30 @@ def chart_logs():
         ax.set_xlabel("Ortalama süre (ms)"); ax.set_title("Trace: test karesi başına adım süreleri"); ax.tick_params(axis="y", labelsize=5.8)
         viz.save(fig, C / "log_test_step_time")
 
+    # Kod çalıştırma çıktıları: gerçek run.log dosyalarının konsol görünümü
+    for stage, n_lines, name in (("s06_validation", 8, "console_s06_validation"), ("s08_evaluate_test", 7, "console_s08_test"),
+                                 ("s02_select_frames", 3, "console_s02_selection")):
+        r = latest_run(stage)
+        if r is None:
+            continue
+        lines = [ln.rstrip("\n") for ln in open(r / "run.log", encoding="utf-8")]
+        lines = [f"> python scripts/{stage}.py"] + lines[-n_lines:]
+        wrapped = []
+        for ln in lines:
+            ln = ln.replace(" | INFO    | ", " | ")
+            while len(ln) > 118:
+                wrapped.append(ln[:118]); ln = "    " + ln[118:]
+            wrapped.append(ln)
+        fig = plt.figure(figsize=(7.16, 0.22 + 0.135 * len(wrapped)))
+        fig.patch.set_facecolor("#0F172A")
+        for i, ln in enumerate(wrapped):
+            color = "#7DD3FC" if ln.startswith(">") else ("#86EFAC" if ("Seçilen" in ln or "MAE=" in ln) else "#E2E8F0")
+            fig.text(0.012, 1 - (i + 0.8) / (len(wrapped) + 0.6), ln, family="DejaVu Sans Mono", fontsize=5.6, color=color, va="center")
+        for ext in (".png", ".pdf"):  # sabit genişlik (bbox kırpmadan) -> tüm konsol görüntüleri aynı ölçekte
+            fig.savefig((C / name).with_suffix(ext), bbox_inches=None, facecolor=fig.get_facecolor(),
+                        **({"metadata": {"CreationDate": None, "ModDate": None}} if ext == ".pdf" else {}))
+        plt.close(fig)
+
     # Koşu zaman çizelgesi
     idx = pd.read_csv(config.LOGS_DIR / "runs_index.csv")
     idx["start"] = pd.to_datetime(idx.started_at)
@@ -570,36 +594,84 @@ def chart_logs():
 # =============================================================================
 # LaTeX tabloları
 # =============================================================================
+def abbreviate(steps):
+    """Deney tablosu için kısa gösterim (kısaltmalar rapordaki tablo notunda açıklanır)."""
+    out = {"int": "Orj.", "filt": "--", "seg": "", "morph": [], "split": "CCL", "min_area": 0}
+    filt, par = [], []
+    for s in steps:
+        op, p = s["op"], s.get("params", {})
+        if op == "contrast_stretch":
+            out["int"] = "KG"
+        elif op == "hist_equalize":
+            out["int"] = "HE"
+        elif op == "clahe":
+            out["int"] = "CLAHE"; par.append(f"clip={p.get('clip_limit', 0.01)}")
+        elif op == "hist_match":
+            out["int"] = "HM"
+        elif op == "gamma":
+            out["int"] = "Gamma"; par.append(f"$\\gamma$={p.get('gamma', 0.5)}")
+        elif op == "gaussian":
+            filt.append(f"G{p.get('ksize', 5)}")
+        elif op == "median":
+            filt.append(f"M{p.get('ksize', 5)}")
+        elif op == "bilateral":
+            filt.append("Bil.")
+        elif op == "laplacian_sharpen":
+            filt.append("Lap.")
+        elif op == "unsharp_mask":
+            filt.append(f"USM{p.get('ksize', 9)}")
+        elif op == "threshold_fixed":
+            out["seg"] = "Sabit"; par.append(f"t={p['t']}")
+        elif op == "threshold_otsu":
+            out["seg"] = "Otsu"
+        elif op == "threshold_triangle":
+            out["seg"] = "Triangle"
+        elif op == "threshold_li":
+            out["seg"] = "Li"
+        elif op == "kmeans":
+            out["seg"] = "K-ort."; par.append(f"k={p.get('k', 3)}")
+        elif op == "threshold_adaptive":
+            out["seg"] = f"Adap.-{'G' if p.get('method', 'gaussian') == 'gaussian' else 'O'}"; par.append(f"b={p['block_size']}, c={p['c']}")
+        elif op in ("erosion", "dilation", "opening", "closing"):
+            out["morph"].append({"erosion": "E", "dilation": "D", "opening": "A", "closing": "K"}[op] + str(p.get("radius", 3)))
+        elif op == "fill_holes":
+            out["morph"].append("DD")
+        elif op == "watershed_split":
+            out["split"] = "WS"; par.append(f"md={p['min_distance']}")
+        elif op == "hmax_watershed":
+            out["split"] = "hWS"; par.append(f"h={p['h']:g}")
+        elif op == "count":
+            out["min_area"] = p.get("min_area", 0)
+    out["filt"] = "+".join(filt) if filt else "--"
+    out["par"] = "; ".join(par + [f"A={out['min_area']}"])
+    out["morph"] = r"$\rightarrow$".join(out["morph"]) if out["morph"] else "--"
+    return out
+
+
 def tables(sel, exp, val, tr, summ, fp):
     # Tablo 1
-    lines = [r"\begin{tabular}{@{}llp{5.6cm}@{}}", r"\toprule", r"Grup & Kaynak & Kare numaraları (dosya \texttt{tNNN.tif}) \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}llp{4.3cm}@{}}", r"\toprule", r"Grup & Kaynak & Kare numaraları (dosya \texttt{tNNN.tif}) \\", r"\midrule"]
     for g, name in (("development", "Geliştirme (10)"), ("validation", "Doğrulama (5)")):
         fr = sorted(sel[sel.group == g].frame)
         lines.append(f"{name} & Seq 01 & {', '.join(map(str, fr))} \\\\")
     for b, d in sel[sel.group == "test"].groupby("block_id"):
         lines.append(f"Test {b} (5) & Seq 02 & {', '.join(map(str, sorted(d.frame)))} \\\\")
-    lines += [r"\midrule", rf"\multicolumn{{3}}{{@{{}}l}}{{Seed $=29001 + 2026 = {config.SEED}$; toplam 30 kare; tüm koşullar ilk denemede sağlandı.}} \\", r"\bottomrule", r"\end{tabular}"]
+    lines += [r"\midrule", rf"\multicolumn{{3}}{{@{{}}l}}{{Seed $=29001+2026={config.SEED}$; toplam 30 kare (ilk denemede).}} \\", r"\bottomrule", r"\end{tabular}"]
     write_tex("table1_selection", "\n".join(lines))
 
-    # Tablo 2 (ana metin: tüm kontrollü deneyler)
-    e = exp.copy()
-    lines = [r"\begin{tabular}{@{}l l l l l l p{3.9cm} r r r@{}}", r"\toprule",
-             r"ID & Aşama & Yoğunluk & Filtre & Segment. & Morfoloji / Ayırma & Param. & Count MAE & RMSE & Bias \\", r"\midrule"]
+    # Tablo 2 (tüm deneyler, kısaltmalı; açıklamalar rapordaki tablo notunda)
+    lines = [r"\begin{tabular}{@{}l l l l l l l r r r l@{}}", r"\toprule",
+             r"Deney ID & Yoğunluk & Filtre & Segment. & Morfoloji & Ayırma & Param. & Count MAE & RMSE & Bias & Aşama \\",
+             r"\midrule"]
     prev = None
-    for _, r in e.iterrows():
+    for _, r in exp.iterrows():
         if prev is not None and r["Aşama"] != prev:
             lines.append(r"\midrule")
         prev = r["Aşama"]
-        morph = r["Morfoloji"] + ("" if r["Ayırma"] in ("Yok", "Bağlı bileşen (8-komşu)") else " + " + r["Ayırma"])
-        par = r["Param."]
-        par = par.replace("threshold_", "").replace("watershed_split", "ws").replace("hist_match: reference=", "HM ref ")
-        par = (par[:62] + "…") if len(par) > 63 else par
-        bold = r["Aşamada seçildi"] == "✓" if "Aşamada seçildi" in r else False
-        mae = f"\\textbf{{{r['Count MAE']:.2f}}}" if bold else f"{r['Count MAE']:.2f}"
-        lines.append(" & ".join([tex_escape(r["Deney ID"]), tex_escape(STAGE_TR.get(r["Aşama"], r["Aşama"])),
-                                 tex_escape(r["Yoğunluk"]), tex_escape(r["Filtre"]), tex_escape(r["Segment."]),
-                                 tex_escape(morph), tex_escape(par + (f"; min alan={r['Min alan']}" if r["Aşama"] in ("baseline", "min alan", "aday pipeline") else "")),
-                                 mae, fmt(r["RMSE"]), f"{r['Bias']:+.2f}"]) + r" \\")
+        a = abbreviate(json.loads(r["steps_json"]))
+        mae = f"\\textbf{{{r['Count MAE']:.2f}}}" if r.get("Aşamada seçildi", "") == "✓" else f"{r['Count MAE']:.2f}"
+        lines.append(" & ".join([r["Deney ID"], a["int"], a["filt"], a["seg"], a["morph"], a["split"], a["par"],
+                                 mae, fmt(r["RMSE"]), f"{r['Bias']:+.2f}", STAGE_TR.get(r["Aşama"], r["Aşama"])]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write_tex("table2_experiments", "\n".join(lines))
 
@@ -613,13 +685,16 @@ def tables(sel, exp, val, tr, summ, fp):
     write_tex("table3_validation", "\n".join(lines))
 
     # Tablo 4
-    lines = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule", r"Kare & Dosya & Gerçek & Baseline & Nihai & $|e|$ BL & $|e|$ Nihai \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}lccrrrrr@{}}", r"\toprule",
+             r"Kare & Blok & $t$ & Gerçek & Baseline & Nihai & $|e|_{\mathrm{BL}}$ & $|e|_{\mathrm{N}}$ \\", r"\midrule"]
     for i, (_, r) in enumerate(tr.iterrows()):
         if i and i % 5 == 0:
             lines.append(r"\midrule")
-        lines.append(f"{r['Kare']} ({r['Blok']}) & \\texttt{{{r['Dosya']}}} & {r['Gerçek sayı']} & {r['Baseline tahmini']} & {r['Nihai tahmin']} & "
+        lines.append(f"{r['Kare']} & {r['Blok']} & {r['Kare no']} & {r['Gerçek sayı']} & {r['Baseline tahmini']} & {r['Nihai tahmin']} & "
                      f"{r['Baseline mutlak hata']} & {r['Nihai mutlak hata']} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
+    s_ = summ.set_index("Yöntem")
+    lines += [r"\midrule", f"\\multicolumn{{6}}{{@{{}}l}}{{Ortalama mutlak hata (MAE)}} & {s_.loc['Baseline', 'MAE']:.2f} & {s_.loc['Nihai pipeline', 'MAE']:.2f} \\\\",
+              r"\bottomrule", r"\end{tabular}"]
     write_tex("table4_test_frames", "\n".join(lines))
 
     # Tablo 5
@@ -630,7 +705,7 @@ def tables(sel, exp, val, tr, summ, fp):
     write_tex("table5_test_summary", "\n".join(lines))
 
     # Nihai parametreler tablosu
-    lines = [r"\begin{tabular}{@{}rll@{}}", r"\toprule", r"\# & İşlem & Parametreler \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}r p{4.1cm} p{3.2cm}@{}}", r"\toprule", r"\# & İşlem & Parametreler \\", r"\midrule"]
     for k, s in enumerate(normalize_spec(fp["final_pipeline"])["steps"], start=1):
         p = ", ".join(f"{a}={b}" for a, b in s.get("params", {}).items()) or "--"
         lines.append(f"{k} & {tex_escape(ops.OPS[s['op']].label_tr)} (\\texttt{{{tex_escape(s['op'])}}}) & {tex_escape(p)} \\\\")

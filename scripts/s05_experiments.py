@@ -18,6 +18,7 @@ YALNIZ geliştirme kümesi (10 kare) kullanılır; doğrulama ve test bu adımda
 import _bootstrap  # noqa: F401
 import copy
 import json
+import sys
 
 import numpy as np
 import pandas as pd
@@ -29,6 +30,26 @@ from cellcount.pipeline import describe, with_step
 OUT = config.RESULTS_DIR / "experiments"
 SWEEPS = config.RESULTS_DIR / "sweeps"
 STAGE_MIN_AREA = 100  # aşama 1–5 için sabit; aşama 6'da sweep edilir (EDA: en küçük hücre ~579 px)
+VERIFY = "--verify" in sys.argv  # yeniden üretim modu: çıktılar results/experiments/rerun altına yazılır ve kayıtlılarla karşılaştırılır
+if VERIFY:
+    OUT = OUT / "rerun"
+    SWEEPS = OUT / "sweeps"
+FROZEN_PATH = config.CONFIG_DIR / "frozen_decisions.json"
+FROZEN = json.load(open(FROZEN_PATH, encoding="utf-8")) if FROZEN_PATH.exists() else None
+
+
+def resolve_tie(tied: list, key_kind: str, key: str, run, computed):
+    """MAE ve RMSE'si eşit seçenekler arasında dondurulmuş kararı uygular (yoksa hesaplananı döndürür)."""
+    if FROZEN is None or key not in FROZEN.get(key_kind, {}):
+        return computed
+    frozen = FROZEN[key_kind][key]
+    match = [t for t in tied if (np.isclose(float(t), float(frozen)) if not isinstance(t, str) else t == frozen)]
+    if not match:
+        raise RuntimeError(f"{key}: dondurulmuş karar {frozen} artık en iyi eşitlik kümesinde değil ({tied}); sonuçlar değişmiş!")
+    if len(tied) > 1:
+        run.event("tie_resolved_by_frozen_decision", key=key, tied=tied, chosen=frozen, computed=computed)
+        run.info(f"Eşitlik ({key}): {tied} -> dondurulmuş karar {frozen}")
+    return match[0]
 
 
 class Registry:
@@ -80,8 +101,10 @@ def sweep(run, dev, name, base_spec, kind, values, make_steps, xlabel):
     df = pd.DataFrame(rows)
     df.to_csv(SWEEPS / f"{name}.csv", index=False, float_format="%.4f")
     best = df.sort_values(["MAE", "RMSE", "mean_time_ms"]).iloc[0]
-    run.info(f"Sweep {name}: en iyi {best.value} (MAE={best.MAE:.2f})")
-    return df, best.value
+    tied = df[np.isclose(df.MAE, best.MAE) & np.isclose(df.RMSE, best.RMSE)].value.tolist()
+    value = resolve_tie(tied, "sweep_best", name, run, best.value)
+    run.info(f"Sweep {name}: en iyi {value} (MAE={best.MAE:.2f})")
+    return df, value
 
 
 def main() -> None:
@@ -126,6 +149,10 @@ def main() -> None:
                 specs[eid] = spec
                 ids.append(eid)
             b = reg.best(ids)
+            br = [r for r in reg.rows if r["Deney ID"] == b][0]
+            tied = [r["Deney ID"] for r in reg.rows if r["Deney ID"] in ids and np.isclose(r["Count MAE"], br["Count MAE"])
+                    and np.isclose(r["RMSE"], br["RMSE"])]
+            b = resolve_tie(tied, "stage_best", stage, run, b)
             R = copy.deepcopy(specs[b])
             stage_best[stage] = b
             for r in reg.rows:
@@ -256,20 +283,34 @@ def main() -> None:
         for cand, cid in zip(cands, ("PA", "PB", "PC")):
             eid, _ = reg.add(cand, "aday pipeline", cand["name"], b6, exp_id=cid, note=cand["rationale"])
             specs[cid] = cand
-        with open(config.CONFIG_DIR / "candidates.json", "w", encoding="utf-8") as f:
+        cand_path = OUT / "candidates.json" if VERIFY else config.CONFIG_DIR / "candidates.json"
+        with open(cand_path, "w", encoding="utf-8") as f:
             json.dump({"hist_match_reference": hm_key, "stage_best": stage_best,
                        "candidates": cands}, f, indent=2, ensure_ascii=False)
-        run.artifact(config.CONFIG_DIR / "candidates.json", "aday pipeline tanımları")
+        run.artifact(cand_path, "aday pipeline tanımları")
 
         # ---- Kayıt ----
         exp = pd.DataFrame(reg.rows)
         exp["Aşamada seçildi"] = exp.get("Aşamada seçildi", "").fillna("")
         cols = [c for c in exp.columns if c != "steps_json"] + ["steps_json"]
-        exp[cols].to_csv(config.EXPERIMENTS_CSV, index=False, float_format="%.4f")
+        exp_path = OUT / "experiments.csv" if VERIFY else config.EXPERIMENTS_CSV
+        exp[cols].to_csv(exp_path, index=False, float_format="%.4f")
         pd.concat(reg.per_image).to_csv(OUT / "per_image.csv", index=False, float_format="%.4f")
         with open(OUT / "specs.json", "w", encoding="utf-8") as f:
             json.dump(specs, f, indent=2, ensure_ascii=False)
-        run.artifact(config.EXPERIMENTS_CSV, "deney tablosu")
+        run.artifact(exp_path, "deney tablosu")
+        if VERIFY:
+            ref = pd.read_csv(config.EXPERIMENTS_CSV)
+            new = pd.read_csv(exp_path)
+            same_ids = ref["Deney ID"].tolist() == new["Deney ID"].tolist()
+            same_metrics = same_ids and np.allclose(ref[["Count MAE", "RMSE", "Bias", "F1"]], new[["Count MAE", "RMSE", "Bias", "F1"]])
+            c_ref = json.load(open(config.CONFIG_DIR / "candidates.json", encoding="utf-8"))["candidates"]
+            c_new = json.load(open(cand_path, encoding="utf-8"))["candidates"]
+            same_cands = [c["steps"] for c in c_ref] == [c["steps"] for c in c_new]
+            run.event("verify", same_ids=same_ids, same_metrics=bool(same_metrics), same_candidates=same_cands)
+            run.info(f"Yeniden üretim: deney kimlikleri={same_ids}, metrikler={same_metrics}, adaylar={same_cands}")
+            if not (same_metrics and same_cands):
+                raise RuntimeError("Yeniden üretilen deneyler kayıtlı sonuçlarla uyuşmuyor")
         run.info(f"Toplam {len(exp)} deney kaydı ({(exp['Aşama'] != 'aday pipeline').sum()} kontrollü + 3 aday).")
 
 

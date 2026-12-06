@@ -1,0 +1,140 @@
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 0, "op": "to_float", "kind": "input", "ms": 2.664, "mean": 0.014901124872267246, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 43.809, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 304.112, "fg_ratio": 0.4426403045654297, "n_components": 22987}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.36, "fg_ratio": 0.05441093444824219, "n_components": 46}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 44.932, "fg_ratio": 0.05572700500488281, "n_components": 46}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 297.857, "n_objects": 46, "mean_area": 1261.3695652173913}
+{"exp_id": "VAL_Pipeline A", "frame": 16, "step": 7, "op": "count", "kind": "count", "ms": 31.883, "n_objects": 26, "mean_area": 2189.423076923077}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 0, "op": "to_float", "kind": "input", "ms": 2.747, "mean": 0.01475804764777422, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.49, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 290.336, "fg_ratio": 0.41753292083740234, "n_components": 27011}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.905, "fg_ratio": 0.05373668670654297, "n_components": 44}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 45.2, "fg_ratio": 0.055098533630371094, "n_components": 44}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 268.414, "n_objects": 45, "mean_area": 1274.8}
+{"exp_id": "VAL_Pipeline A", "frame": 25, "step": 7, "op": "count", "kind": "count", "ms": 34.025, "n_objects": 24, "mean_area": 2343.6666666666665}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 0, "op": "to_float", "kind": "input", "ms": 2.723, "mean": 0.01625813916325569, "p99": 0.2666666805744171}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.41, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.002, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 287.397, "fg_ratio": 0.4176597595214844, "n_components": 25899}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.331, "fg_ratio": 0.055724143981933594, "n_components": 38}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 44.824, "fg_ratio": 0.057109832763671875, "n_components": 38}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 263.93, "n_objects": 38, "mean_area": 1575.8947368421052}
+{"exp_id": "VAL_Pipeline A", "frame": 57, "step": 7, "op": "count", "kind": "count", "ms": 27.404, "n_objects": 20, "mean_area": 2949.95}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 0, "op": "to_float", "kind": "input", "ms": 3.437, "mean": 0.016618026420474052, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.11, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 294.361, "fg_ratio": 0.3827972412109375, "n_components": 30744}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.898, "fg_ratio": 0.056629180908203125, "n_components": 26}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 43.419, "fg_ratio": 0.05768013000488281, "n_components": 26}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 257.483, "n_objects": 26, "mean_area": 2326.230769230769}
+{"exp_id": "VAL_Pipeline A", "frame": 72, "step": 7, "op": "count", "kind": "count", "ms": 28.633, "n_objects": 20, "mean_area": 3006.75}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 0, "op": "to_float", "kind": "input", "ms": 2.853, "mean": 0.015579089522361755, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 36.473, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.002, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 289.781, "fg_ratio": 0.3610525131225586, "n_components": 38234}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 4, "op": "opening", "kind": "morphology", "ms": 5.509, "fg_ratio": 0.05434894561767578, "n_components": 26}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 46.446, "fg_ratio": 0.05533599853515625, "n_components": 26}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 262.247, "n_objects": 27, "mean_area": 2149.037037037037}
+{"exp_id": "VAL_Pipeline A", "frame": 91, "step": 7, "op": "count", "kind": "count", "ms": 28.106, "n_objects": 19, "mean_area": 3033.6315789473683}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 0, "op": "to_float", "kind": "input", "ms": 2.809, "mean": 0.014901124872267246, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 39.046, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 329.535, "fg_ratio": 0.4426403045654297, "n_components": 22987}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.949, "fg_ratio": 0.05441093444824219, "n_components": 46}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 45.101, "fg_ratio": 0.05572700500488281, "n_components": 46}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 6, "op": "label", "kind": "splitting", "ms": 6.256, "n_objects": 46, "mean_area": 1270.304347826087}
+{"exp_id": "VAL_Pipeline B", "frame": 16, "step": 7, "op": "count", "kind": "count", "ms": 28.307, "n_objects": 27, "mean_area": 2126.8518518518517}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 0, "op": "to_float", "kind": "input", "ms": 2.831, "mean": 0.01475804764777422, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.477, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.002, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 312.08, "fg_ratio": 0.41753292083740234, "n_components": 27011}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 4, "op": "opening", "kind": "morphology", "ms": 6.935, "fg_ratio": 0.05373668670654297, "n_components": 44}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 50.728, "fg_ratio": 0.055098533630371094, "n_components": 44}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 6, "op": "label", "kind": "splitting", "ms": 7.119, "n_objects": 44, "mean_area": 1313.0681818181818}
+{"exp_id": "VAL_Pipeline B", "frame": 25, "step": 7, "op": "count", "kind": "count", "ms": 28.399, "n_objects": 23, "mean_area": 2463.3478260869565}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 0, "op": "to_float", "kind": "input", "ms": 2.882, "mean": 0.01625813916325569, "p99": 0.2666666805744171}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 38.779, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.002, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 294.565, "fg_ratio": 0.4176597595214844, "n_components": 25899}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.26, "fg_ratio": 0.055724143981933594, "n_components": 38}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 70.937, "fg_ratio": 0.057109832763671875, "n_components": 38}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 6, "op": "label", "kind": "splitting", "ms": 7.392, "n_objects": 38, "mean_area": 1575.8947368421052}
+{"exp_id": "VAL_Pipeline B", "frame": 57, "step": 7, "op": "count", "kind": "count", "ms": 33.936, "n_objects": 20, "mean_area": 2949.95}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 0, "op": "to_float", "kind": "input", "ms": 2.93, "mean": 0.016618026420474052, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 38.889, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 291.115, "fg_ratio": 0.3827972412109375, "n_components": 30744}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.178, "fg_ratio": 0.056629180908203125, "n_components": 26}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 43.977, "fg_ratio": 0.05768013000488281, "n_components": 26}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 6, "op": "label", "kind": "splitting", "ms": 6.642, "n_objects": 26, "mean_area": 2326.230769230769}
+{"exp_id": "VAL_Pipeline B", "frame": 72, "step": 7, "op": "count", "kind": "count", "ms": 29.045, "n_objects": 20, "mean_area": 3006.75}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 0, "op": "to_float", "kind": "input", "ms": 2.914, "mean": 0.015579089522361755, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.966, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 3, "op": "threshold_adaptive", "kind": "segmentation", "ms": 364.956, "fg_ratio": 0.3610525131225586, "n_components": 38234}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 4, "op": "opening", "kind": "morphology", "ms": 5.11, "fg_ratio": 0.05434894561767578, "n_components": 26}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 67.187, "fg_ratio": 0.05533599853515625, "n_components": 26}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 6, "op": "label", "kind": "splitting", "ms": 7.221, "n_objects": 26, "mean_area": 2231.6923076923076}
+{"exp_id": "VAL_Pipeline B", "frame": 91, "step": 7, "op": "count", "kind": "count", "ms": 28.089, "n_objects": 18, "mean_area": 3202.1666666666665}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 0, "op": "to_float", "kind": "input", "ms": 3.052, "mean": 0.014901124872267246, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 38.947, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6984401941299438, "p99": 0.9903993606567383}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 3, "op": "threshold_fixed", "kind": "segmentation", "ms": 0.919, "fg_ratio": 0.4447793960571289, "n_components": 22772}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 4, "op": "opening", "kind": "morphology", "ms": 5.008, "fg_ratio": 0.05726051330566406, "n_components": 43}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 44.556, "fg_ratio": 0.05757904052734375, "n_components": 43}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 269.503, "n_objects": 43, "mean_area": 1397.046511627907}
+{"exp_id": "VAL_Pipeline C", "frame": 16, "step": 7, "op": "count", "kind": "count", "ms": 28.968, "n_objects": 24, "mean_area": 2458.6666666666665}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 0, "op": "to_float", "kind": "input", "ms": 2.949, "mean": 0.01475804764777422, "p99": 0.250980406999588}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 38.912, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6959959864616394, "p99": 0.9905099868774414}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 3, "op": "threshold_fixed", "kind": "segmentation", "ms": 0.881, "fg_ratio": 0.4256887435913086, "n_components": 26059}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 4, "op": "opening", "kind": "morphology", "ms": 5.615, "fg_ratio": 0.059978485107421875, "n_components": 36}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 48.723, "fg_ratio": 0.06070518493652344, "n_components": 36}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 264.431, "n_objects": 36, "mean_area": 1766.7777777777778}
+{"exp_id": "VAL_Pipeline C", "frame": 25, "step": 7, "op": "count", "kind": "count", "ms": 28.854, "n_objects": 22, "mean_area": 2859.8636363636365}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 0, "op": "to_float", "kind": "input", "ms": 3.412, "mean": 0.01625813916325569, "p99": 0.2666666805744171}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 37.661, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6865115165710449, "p99": 0.9898219704627991}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 3, "op": "threshold_fixed", "kind": "segmentation", "ms": 0.89, "fg_ratio": 0.4352712631225586, "n_components": 23735}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.277, "fg_ratio": 0.0655813217163086, "n_components": 37}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 44.484, "fg_ratio": 0.066253662109375, "n_components": 37}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 261.532, "n_objects": 37, "mean_area": 1875.7837837837837}
+{"exp_id": "VAL_Pipeline C", "frame": 57, "step": 7, "op": "count", "kind": "count", "ms": 28.551, "n_objects": 24, "mean_area": 2868.3333333333335}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 0, "op": "to_float", "kind": "input", "ms": 2.807, "mean": 0.016618026420474052, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 39.149, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.6825761795043945, "p99": 0.9904394149780273}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 3, "op": "threshold_fixed", "kind": "segmentation", "ms": 0.858, "fg_ratio": 0.1480264663696289, "n_components": 52579}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.732, "fg_ratio": 0.05678844451904297, "n_components": 26}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 45.587, "fg_ratio": 0.05766868591308594, "n_components": 26}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 279.761, "n_objects": 26, "mean_area": 2325.769230769231}
+{"exp_id": "VAL_Pipeline C", "frame": 72, "step": 7, "op": "count", "kind": "count", "ms": 27.866, "n_objects": 20, "mean_area": 3006.75}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 0, "op": "to_float", "kind": "input", "ms": 3.506, "mean": 0.015579089522361755, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 1, "op": "hist_equalize", "kind": "intensity", "ms": 36.138, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 2, "op": "no_filter", "kind": "filter", "ms": 0.001, "mean": 0.708178699016571, "p99": 0.9902351498603821}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 3, "op": "threshold_fixed", "kind": "segmentation", "ms": 0.901, "fg_ratio": 0.3800506591796875, "n_components": 36471}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 4, "op": "opening", "kind": "morphology", "ms": 4.319, "fg_ratio": 0.06377696990966797, "n_components": 28}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 5, "op": "fill_holes", "kind": "morphology", "ms": 43.912, "fg_ratio": 0.0641927719116211, "n_components": 28}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 6, "op": "watershed_split", "kind": "splitting", "ms": 260.382, "n_objects": 28, "mean_area": 2395.4285714285716}
+{"exp_id": "VAL_Pipeline C", "frame": 91, "step": 7, "op": "count", "kind": "count", "ms": 27.983, "n_objects": 22, "mean_area": 3032.2727272727275}
+{"exp_id": "VAL_Baseline", "frame": 16, "step": 0, "op": "to_float", "kind": "input", "ms": 2.916, "mean": 0.014901124872267246, "p99": 0.250980406999588}
+{"exp_id": "VAL_Baseline", "frame": 16, "step": 1, "op": "threshold_otsu", "kind": "segmentation", "ms": 13.635, "fg_ratio": 0.02624988555908203, "n_components": 1014}
+{"exp_id": "VAL_Baseline", "frame": 16, "step": 2, "op": "label", "kind": "splitting", "ms": 6.004, "n_objects": 1014, "mean_area": 27.144970414201183}
+{"exp_id": "VAL_Baseline", "frame": 16, "step": 3, "op": "count", "kind": "count", "ms": 28.877, "n_objects": 20, "mean_area": 1223.8}
+{"exp_id": "VAL_Baseline", "frame": 25, "step": 0, "op": "to_float", "kind": "input", "ms": 2.844, "mean": 0.01475804764777422, "p99": 0.250980406999588}
+{"exp_id": "VAL_Baseline", "frame": 25, "step": 1, "op": "threshold_otsu", "kind": "segmentation", "ms": 15.073, "fg_ratio": 0.031075477600097656, "n_components": 756}
+{"exp_id": "VAL_Baseline", "frame": 25, "step": 2, "op": "label", "kind": "splitting", "ms": 6.86, "n_objects": 756, "mean_area": 43.101851851851855}
+{"exp_id": "VAL_Baseline", "frame": 25, "step": 3, "op": "count", "kind": "count", "ms": 29.964, "n_objects": 22, "mean_area": 1374.0454545454545}
+{"exp_id": "VAL_Baseline", "frame": 57, "step": 0, "op": "to_float", "kind": "input", "ms": 2.769, "mean": 0.01625813916325569, "p99": 0.2666666805744171}
+{"exp_id": "VAL_Baseline", "frame": 57, "step": 1, "op": "threshold_otsu", "kind": "segmentation", "ms": 15.693, "fg_ratio": 0.03378009796142578, "n_components": 733}
+{"exp_id": "VAL_Baseline", "frame": 57, "step": 2, "op": "label", "kind": "splitting", "ms": 6.803, "n_objects": 733, "mean_area": 48.32332878581173}
+{"exp_id": "VAL_Baseline", "frame": 57, "step": 3, "op": "count", "kind": "count", "ms": 29.395, "n_objects": 24, "mean_area": 1387.9583333333333}
+{"exp_id": "VAL_Baseline", "frame": 72, "step": 0, "op": "to_float", "kind": "input", "ms": 2.726, "mean": 0.016618026420474052, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Baseline", "frame": 72, "step": 1, "op": "threshold_otsu", "kind": "segmentation", "ms": 14.984, "fg_ratio": 0.03290271759033203, "n_components": 662}
+{"exp_id": "VAL_Baseline", "frame": 72, "step": 2, "op": "label", "kind": "splitting", "ms": 6.607, "n_objects": 662, "mean_area": 52.116314199395774}
+{"exp_id": "VAL_Baseline", "frame": 72, "step": 3, "op": "count", "kind": "count", "ms": 29.312, "n_objects": 20, "mean_area": 1629.4}
+{"exp_id": "VAL_Baseline", "frame": 91, "step": 0, "op": "to_float", "kind": "input", "ms": 2.932, "mean": 0.015579089522361755, "p99": 0.27843138575553894}
+{"exp_id": "VAL_Baseline", "frame": 91, "step": 1, "op": "threshold_otsu", "kind": "segmentation", "ms": 15.124, "fg_ratio": 0.034152984619140625, "n_components": 727}
+{"exp_id": "VAL_Baseline", "frame": 91, "step": 2, "op": "label", "kind": "splitting", "ms": 6.891, "n_objects": 727, "mean_area": 49.25997248968363}
+{"exp_id": "VAL_Baseline", "frame": 91, "step": 3, "op": "count", "kind": "count", "ms": 29.724, "n_objects": 17, "mean_area": 1997.235294117647}

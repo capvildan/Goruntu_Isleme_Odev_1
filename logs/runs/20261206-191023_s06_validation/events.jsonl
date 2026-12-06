@@ -1,0 +1,9 @@
+{"ts": "2026-12-06T19:10:24.036", "kind": "run_start", "params": {"val_frames": [16, 25, 57, 72, 91], "timing_repeats": 3}}
+{"ts": "2026-12-06T19:10:42.339", "kind": "validation", "pipeline": "Pipeline A", "candidate": true, "MAE": 1.2, "RMSE": 1.5491933384829668, "Bias": 0.0, "time_ms": 676.9756400011829, "dev_MAE": 1.0}
+{"ts": "2026-12-06T19:10:54.038", "kind": "validation", "pipeline": "Pipeline B", "candidate": true, "MAE": 1.8, "RMSE": 2.1447610589527217, "Bias": -0.2, "time_ms": 430.10643999914464, "dev_MAE": 1.1}
+{"ts": "2026-12-06T19:11:04.865", "kind": "validation", "pipeline": "Pipeline C", "candidate": true, "MAE": 1.8, "RMSE": 1.9493588689617927, "Bias": 0.6, "time_ms": 385.8377800013841, "dev_MAE": 1.2}
+{"ts": "2026-12-06T19:11:06.802", "kind": "validation", "pipeline": "Baseline", "candidate": false, "MAE": 2.4, "RMSE": 2.5298221281347035, "Bias": -1.2, "time_ms": 53.586920000452665, "dev_MAE": 5.8}
+{"ts": "2026-12-06T19:11:06.826", "kind": "verify", "identical_metrics_and_selection": true}
+{"ts": "2026-12-06T19:11:06.832", "kind": "final_selection", "selected": "Pipeline A", "reason": "en düşük doğrulama MAE"}
+{"ts": "2026-12-06T19:11:06.833", "kind": "artifact", "path": "results/validation/rerun/validation_results.csv", "description": "doğrulama tablosu"}
+{"ts": "2026-12-06T19:11:06.833", "kind": "run_end", "status": "ok", "duration_s": 43.158}

@@ -1,0 +1,16 @@
+group,frame,ref,baseline,final,final_merge_loss,final_split_fp,final_spurious_fp,final_miss,final_f1
+development,0,23,9,24,0,4,0,3,0.8511
+development,4,23,13,23,0,3,2,5,0.7826
+development,36,24,19,26,0,3,2,3,0.8400
+development,37,24,19,25,0,3,1,3,0.8571
+development,42,24,20,26,0,4,1,3,0.8400
+development,46,24,22,25,0,4,0,3,0.8571
+development,47,25,20,23,0,1,2,5,0.8333
+development,50,23,21,24,0,1,3,3,0.8511
+development,79,20,25,20,0,1,2,3,0.8500
+development,80,20,26,20,0,0,3,3,0.8500
+validation,16,23,20,26,0,3,3,3,0.8163
+validation,25,24,22,24,0,1,3,4,0.8333
+validation,57,21,24,20,0,1,0,2,0.9268
+validation,72,21,20,20,0,1,0,2,0.9268
+validation,91,20,17,19,0,1,1,3,0.8718

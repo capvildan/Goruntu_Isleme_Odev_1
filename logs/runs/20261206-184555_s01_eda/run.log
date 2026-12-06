@@ -1,0 +1,5 @@
+2026-12-06 18:45:55 | INFO    | Koşu başladı: 20261206-184555_s01_eda (seed=31027, commit=2e793e8)
+2026-12-06 18:46:00 | INFO    | Seq 01: 92 kare, (1024, 1024), uint8
+2026-12-06 18:46:05 | INFO    | Seq 02: 92 kare, (1024, 1024), uint8
+2026-12-06 18:46:10 | INFO    | {"n_seg_frames": 30, "n_seg_cells": 144, "area_median": 2847.0, "area_p5": 2162.35, "area_p95": 4685.299999999999, "area_min": 579, "area_max": 5306, "mean_intensity_median": 13.595386178861789, "mean_intensity_p5": 4.854168129253166, "mean_intensity_p95": 77.24903912949077, "eccentricity_median": 0.5553735994805936, "touching_fraction_mean": 0.49166666666666664, "tra_count_min": 20, "tra_count_max": 25, "tra_count_mean": 22.369565217391305}
+2026-12-06 18:46:14 | INFO    | Koşu bitti: durum=ok, süre=19.15 s, olay=6, iz=184

@@ -1,0 +1,9 @@
+2026-12-06 19:09:07 | INFO    | Koşu başladı: 20261206-190906_s06_validation (seed=31027, commit=2e793e8)
+2026-12-06 19:09:25 | INFO    | Pipeline A   val MAE=1.20 RMSE=1.55 Bias=+0.00 t=672 ms | dev MAE=1.00
+2026-12-06 19:09:36 | INFO    | Pipeline B   val MAE=1.80 RMSE=2.14 Bias=-0.20 t=415 ms | dev MAE=1.10
+2026-12-06 19:09:47 | INFO    | Pipeline C   val MAE=1.80 RMSE=1.95 Bias=+0.60 t=391 ms | dev MAE=1.20
+2026-12-06 19:09:49 | INFO    | Baseline     val MAE=2.40 RMSE=2.53 Bias=-1.20 t=54 ms | dev MAE=5.80
+2026-12-06 19:09:49 | INFO    | Seçilen: Pipeline A (en düşük doğrulama MAE)
+2026-12-06 19:09:49 | INFO    | Doğrulama yeniden üretimi (MAE, RMSE, seçim aynı mı): False
+2026-12-06 19:09:49 | ERROR   | Hata: RuntimeError('Doğrulama sonuçları kayıtlı sonuçlarla uyuşmuyor')
+2026-12-06 19:09:49 | INFO    | Koşu bitti: durum=error:RuntimeError, süre=42.79 s, olay=7, iz=140

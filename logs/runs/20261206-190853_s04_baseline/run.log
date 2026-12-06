@@ -1,0 +1,12 @@
+2026-12-06 19:08:54 | INFO    | Koşu başladı: 20261206-190853_s04_baseline (seed=31027, commit=2e793e8)
+2026-12-06 19:08:55 | INFO    | min_area=   0  dev MAE=820.50  Bias=+820.50
+2026-12-06 19:08:55 | INFO    | min_area=  10  dev MAE=42.40  Bias=+42.40
+2026-12-06 19:08:56 | INFO    | min_area=  25  dev MAE=7.00  Bias=+5.00
+2026-12-06 19:08:57 | INFO    | min_area=  50  dev MAE=5.80  Bias=-3.60
+2026-12-06 19:08:58 | INFO    | min_area= 100  dev MAE=8.00  Bias=-8.00
+2026-12-06 19:08:59 | INFO    | min_area= 200  dev MAE=10.30  Bias=-10.30
+2026-12-06 19:09:00 | INFO    | min_area= 400  dev MAE=11.30  Bias=-11.30
+2026-12-06 19:09:01 | INFO    | min_area= 800  dev MAE=12.40  Bias=-12.40
+2026-12-06 19:09:01 | INFO    | Baseline yeniden üretimi aynı mı: True
+2026-12-06 19:09:01 | INFO    | Baseline sabitlendi: min_area=50 (dev MAE=5.80)
+2026-12-06 19:09:04 | INFO    | Koşu bitti: durum=ok, süre=10.40 s, olay=12, iz=40

@@ -1,0 +1,6 @@
+2026-12-06 19:05:51 | INFO    | Koşu başladı: 20261206-190551_s08_evaluate_test (seed=31027, commit=2e793e8)
+2026-12-06 19:05:51 | INFO    | Kilit doğrulandı: {'manifest_ok': True, 'lock_commit': '1eae999a6971dd6c80009fbd304379c1fe20dd79', 'lock_commit_subject': 'KİLİT (F7): Nihai pipeline ve test tahminleri — referanslar okunmadan'}
+2026-12-06 19:06:04 | INFO    | Kilitli tahminler yeniden üretildi: 30/30 birebir aynı.
+2026-12-06 19:06:04 | INFO    | Baseline        MAE=7.333 RMSE=8.786 Bias=+1.867 Exact=0.000 t=52.1 ms
+2026-12-06 19:06:04 | INFO    | Nihai pipeline  MAE=4.400 RMSE=5.354 Bias=+4.400 Exact=0.133 t=648.2 ms
+2026-12-06 19:06:04 | INFO    | Koşu bitti: durum=ok, süre=13.33 s, olay=6, iz=0

@@ -1,0 +1,9 @@
+{
+  "_aciklama": "Orijinal s05 koşusunda (logs/runs/20261206-175853_s05_experiments) MAE ve RMSE'si birebir eşit olan seçeneklerin eşitliği ölçülen süreyle bozuldu. Süre ölçümü gürültülü olduğundan bu kararlar tekrarlanabilirlik için dondurulmuştur. s05 yeniden çalıştırıldığında eşitlik kümesinde bu seçenek varsa o kullanılır; yoksa (sonuçlar değişmişse) hata verilir.",
+  "stage_best": {"yoğunluk": "E03", "filtre": "E07", "segmentasyon": "E18", "morfoloji": "E32", "ayırma": "E37", "min alan": "E41"},
+  "sweep_best": {"fixed_threshold": 0.78, "adaptive_offset": 0.05, "adaptive_block": 151},
+  "ties_resolved_by_time": {
+    "morfoloji": "E26 (açma r3) ve E32 (açma r3 + delik doldurma): MAE 1.10, RMSE 1.449 eşit; E32 ölçülen süreyle seçildi.",
+    "fixed_threshold": "t=0.76, 0.78 ve 0.80: MAE 1.40, RMSE 1.732 eşit; t=0.78 ölçülen süreyle seçildi."
+  }
+}

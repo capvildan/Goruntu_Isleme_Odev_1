@@ -7,6 +7,7 @@ bundan sonra değiştirilmez.
 """
 import _bootstrap  # noqa: F401
 import json
+import sys
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -27,7 +28,9 @@ def baseline_spec(min_area: int) -> dict:
 
 def main() -> None:
     viz.apply_style()
-    out = config.RESULTS_DIR / "sweeps"
+    fixed_path = config.CONFIG_DIR / "baseline_fixed.json"
+    verify = fixed_path.exists() and "--force" not in sys.argv  # baseline bir kez sabitlenir; sonra yalnız doğrulanır
+    out = config.RESULTS_DIR / "sweeps" / ("rerun" if verify else "")
     out.mkdir(parents=True, exist_ok=True)
     refs = pd.read_csv(config.RESULTS_DIR / "reference" / "dev_val_reference.csv", dtype={"sequence": str})
     dev = refs[refs.group == "development"]
@@ -43,13 +46,21 @@ def main() -> None:
         best = sweep.sort_values(["MAE", "RMSE", "min_area"]).iloc[0]
         spec = baseline_spec(int(best.min_area))
         spec["selected_by"] = "geliştirme MAE (s04 sweep)"
-        with open(config.CONFIG_DIR / "baseline_fixed.json", "w", encoding="utf-8") as f:
-            json.dump(spec, f, indent=2, ensure_ascii=False)
+        if verify:
+            old = json.load(open(fixed_path, encoding="utf-8"))
+            same = old["steps"] == spec["steps"]
+            run.event("verify", identical_baseline=same)
+            run.info(f"Baseline yeniden üretimi aynı mı: {same}")
+            if not same:
+                raise RuntimeError("Yeniden hesaplanan baseline kayıtlı baseline ile uyuşmuyor")
+        else:
+            with open(fixed_path, "w", encoding="utf-8") as f:
+                json.dump(spec, f, indent=2, ensure_ascii=False)
         run.event("baseline_fixed", spec=spec, dev_MAE=float(best.MAE))
         run.info(f"Baseline sabitlendi: min_area={int(best.min_area)} (dev MAE={best.MAE:.2f})")
 
         df_dev, m_dev = evaluate(spec, dev, run, exp_id="E00")
-        df_dev.to_csv(config.RESULTS_DIR / "sweeps" / "baseline_dev_per_image.csv", index=False, float_format="%.4f")
+        df_dev.to_csv(out / "baseline_dev_per_image.csv", index=False, float_format="%.4f")
 
         # Sweep grafiği
         fig, ax = plt.subplots(figsize=(3.4, 2.1))

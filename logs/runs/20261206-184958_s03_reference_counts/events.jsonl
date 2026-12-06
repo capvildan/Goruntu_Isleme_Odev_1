@@ -1,0 +1,19 @@
+{"ts": "2026-12-06T18:49:58.677", "kind": "run_start", "params": {}}
+{"ts": "2026-12-06T18:49:59.107", "kind": "artifact", "path": "results/reference/dev_val_reference.csv", "description": "dev/val referans sayıları"}
+{"ts": "2026-12-06T18:49:59.107", "kind": "reference", "frame": 0, "group": "development", "ref_count": 23, "min_marker_area": 1125}
+{"ts": "2026-12-06T18:49:59.107", "kind": "reference", "frame": 4, "group": "development", "ref_count": 23, "min_marker_area": 1062}
+{"ts": "2026-12-06T18:49:59.107", "kind": "reference", "frame": 36, "group": "development", "ref_count": 24, "min_marker_area": 935}
+{"ts": "2026-12-06T18:49:59.107", "kind": "reference", "frame": 37, "group": "development", "ref_count": 24, "min_marker_area": 962}
+{"ts": "2026-12-06T18:49:59.107", "kind": "reference", "frame": 42, "group": "development", "ref_count": 24, "min_marker_area": 891}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 46, "group": "development", "ref_count": 24, "min_marker_area": 726}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 47, "group": "development", "ref_count": 25, "min_marker_area": 621}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 50, "group": "development", "ref_count": 23, "min_marker_area": 437}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 79, "group": "development", "ref_count": 20, "min_marker_area": 1277}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 80, "group": "development", "ref_count": 20, "min_marker_area": 1245}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 16, "group": "validation", "ref_count": 23, "min_marker_area": 145}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 25, "group": "validation", "ref_count": 24, "min_marker_area": 415}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 57, "group": "validation", "ref_count": 21, "min_marker_area": 1005}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 72, "group": "validation", "ref_count": 21, "min_marker_area": 889}
+{"ts": "2026-12-06T18:49:59.122", "kind": "reference", "frame": 91, "group": "validation", "ref_count": 20, "min_marker_area": 1040}
+{"ts": "2026-12-06T18:49:59.519", "kind": "reference_notes", "border_total": 0, "notes": [{"frame": 0, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 4, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 36, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 37, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 42, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 46, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 47, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 50, "group": "development", "n_border": 0, "small_markers(<500px)": [9]}, {"frame": 79, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 80, "group": "development", "n_border": 0, "small_markers(<500px)": []}, {"frame": 16, "group": "validation", "n_border": 0, "small_markers(<500px)": [16]}, {"frame": 25, "group": "validation", "n_border": 0, "small_markers(<500px)": [22]}, {"frame": 57, "group": "validation", "n_border": 0, "small_markers(<500px)": []}, {"frame": 72, "group": "validation", "n_border": 0, "small_markers(<500px)": []}, {"frame": 91, "group": "validation", "n_border": 0, "small_markers(<500px)": []}]}
+{"ts": "2026-12-06T18:50:10.395", "kind": "run_end", "status": "ok", "duration_s": 11.952}
