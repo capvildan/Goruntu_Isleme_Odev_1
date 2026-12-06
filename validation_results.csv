@@ -1,0 +1,5 @@
+Pipeline,Validation MAE,Validation RMSE,Ortalama süre (ms),Seçim,Validation Bias,Exact Acc,F1,Adım sayısı,Dev MAE,Dev RMSE,Yoğunluk,Filtre,Segment.,Morfoloji,Ayırma,Min alan,Param.
+Pipeline A,1.2000,1.5492,639.5259,✓ Seçildi,0.0000,0.2000,0.8750,6,1.0000,1.2649,Histogram eşitleme,Yok,Adaptif eşik,Açma(r=3) → Delik doldurma,Mesafe dönüşümü + watershed,100,"threshold_adaptive: block_size=151, c=0.05, method=gaussian; watershed_split: min_distance=25"
+Pipeline B,1.8000,2.1448,393.8274,,-0.2000,0.0000,0.8799,5,1.1000,1.4491,Histogram eşitleme,Yok,Adaptif eşik,Açma(r=3) → Delik doldurma,Yok,100,"threshold_adaptive: block_size=151, c=0.05, method=gaussian"
+Pipeline C,1.8000,1.9494,361.2288,,0.6000,0.0000,0.8971,6,1.2000,1.6125,Histogram eşitleme,Yok,Sabit eşik,Açma(r=3) → Delik doldurma,Mesafe dönüşümü + watershed,100,threshold_fixed: t=0.78; watershed_split: min_distance=25
+"Baseline (referans, aday değil)",2.4000,2.5298,49.9739,-,-1.2000,0.0000,0.6907,2,5.8000,6.7528,Yok,Yok,Otsu,Yok,Yok,50,

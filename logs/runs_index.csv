@@ -6,3 +6,4 @@ run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
 20261206-175202_s04_baseline,s04_baseline,2026-12-06T17:52:02,10.479,ok,a2c4a8e,11,40,31027
 20261206-175410_s05_experiments,s05_experiments,2026-12-06T17:54:10,245.461,error:ValueError,dbb2ce2,93,2620,31027
 20261206-175853_s05_experiments,s05_experiments,2026-12-06T17:58:53,795.623,ok,dbb2ce2,177,3740,31027
+20261206-181353_s06_validation,s06_validation,2026-12-06T18:13:53,39.813,ok,e03e908,8,140,31027

@@ -1,0 +1,7 @@
+2026-12-06 18:13:53 | INFO    | Koşu başladı: 20261206-181353_s06_validation (seed=31027, commit=e03e908)
+2026-12-06 18:14:10 | INFO    | Pipeline A   val MAE=1.20 RMSE=1.55 Bias=+0.00 t=640 ms | dev MAE=1.00
+2026-12-06 18:14:21 | INFO    | Pipeline B   val MAE=1.80 RMSE=2.14 Bias=-0.20 t=394 ms | dev MAE=1.10
+2026-12-06 18:14:31 | INFO    | Pipeline C   val MAE=1.80 RMSE=1.95 Bias=+0.60 t=361 ms | dev MAE=1.20
+2026-12-06 18:14:33 | INFO    | Baseline     val MAE=2.40 RMSE=2.53 Bias=-1.20 t=50 ms | dev MAE=5.80
+2026-12-06 18:14:33 | INFO    | Seçilen: Pipeline A (en düşük doğrulama MAE)
+2026-12-06 18:14:33 | INFO    | Koşu bitti: durum=ok, süre=39.81 s, olay=8, iz=140
