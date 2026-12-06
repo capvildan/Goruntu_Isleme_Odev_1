@@ -1,0 +1,21 @@
+{
+  "name": "Baseline",
+  "steps": [
+    {
+      "op": "to_float"
+    },
+    {
+      "op": "threshold_otsu"
+    },
+    {
+      "op": "label"
+    },
+    {
+      "op": "count",
+      "params": {
+        "min_area": 50
+      }
+    }
+  ],
+  "selected_by": "geliştirme MAE (s04 sweep)"
+}

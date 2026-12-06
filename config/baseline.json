@@ -1,0 +1,10 @@
+{
+  "name": "Baseline",
+  "description": "Gri seviye okuma -> Otsu eşikleme (ham görüntü) -> 8-komşu bağlı bileşen etiketleme -> sayım. Min. alan eşiği s04'te yalnız geliştirme kümesiyle belirlenir.",
+  "steps": [
+    {"op": "to_float"},
+    {"op": "threshold_otsu"},
+    {"op": "label"},
+    {"op": "count", "params": {"min_area": "__FROM_DEV_SWEEP__"}}
+  ]
+}
